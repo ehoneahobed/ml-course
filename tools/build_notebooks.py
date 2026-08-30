@@ -147,7 +147,7 @@ print(sorted(df["month"].unique()))
 No code is given here. Find a real table about something near you, run the
 checker on it, and write the one page.
 
-    python3 tools/check_my_table.py path/to/your.csv name_of_the_column_to_guess
+    python3 tools/check_my_table.py path/to/your.csv the_column_to_guess --i-may-use-this
 
 **Use new names.** Call your table `mine`, not `df`.
 

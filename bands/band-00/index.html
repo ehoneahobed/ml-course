@@ -113,6 +113,20 @@
     .words dt{padding-top:10px}
   }
 </style>
+<style>
+  .onward{margin-top:52px;border-top:2px solid var(--ink);padding-top:22px;
+    display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .onward a{text-decoration:none}
+  .onward .prev{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted)}
+  .onward .prev:hover{color:var(--accent)}
+  .onward .next{font-family:var(--display);font-weight:600;font-size:17px;color:var(--accent);text-align:right}
+  .onward .next span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:2px}
+  .onward .next:hover{opacity:.75}
+  .onward .soon{font-size:15px;color:var(--muted);text-align:right;max-width:380px}
+  .onward a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+</style>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
 
 <div class="wrap">
@@ -121,7 +135,7 @@
   <div class="kicker">Step 0</div>
   <h1>The table is not the truth</h1>
   <p class="standfirst">No model in this step. Just a table, and everything that is wrong with it.</p>
-  <div class="meta"><span>About 2 hours</span><span>9 parts</span><span>Start here</span></div>
+  <div class="meta"><span>About 2 hours</span><span>10 parts</span><span>Start here</span></div>
 </header>
 
 <section class="part">
@@ -146,11 +160,11 @@
     <li>Watch the standard tool for finding missing values report zero, on a table where one column is 82% missing.</li>
     <li>Learn to tell a fault from a fact. This is harder than it sounds and it is mostly judgement.</li>
     <li>Find the thing about this table that can never be fixed by anybody.</li>
-    <li>Sign up a table of your own, about something you care about, and carry it through the eight steps after this one.</li>
+    <li>Sign up a table of your own, about something you care about, and carry it through the twenty-six steps after this one.</li>
   </ol>
 
   <h3>What you need before you start</h3>
-  <p>Python and JupyterLab, on your own laptop. If you have never installed either, or do not know what they are, stop and do the <a href="/setup">setup page</a> first. It assumes you have never installed anything in your life, and it takes about an hour.</p>
+  <p>Python and JupyterLab, on your own laptop. If you have never installed either, or do not know what they are, stop and do the <a href="../../setup.html">setup page</a> first. It assumes you have never installed anything in your life, and it takes about an hour.</p>
   <p>You do not need to know how to code. You will not write a line of your own until Step 1.</p>
 </section>
 
@@ -245,7 +259,7 @@
   </div>
 
   <p>Open <code>band-00.ipynb</code>. It sits in the course folder, in the file list down the left of JupyterLab.</p>
-  <p>If none of that means anything yet, stop and do the <a href="/setup">setup page</a> first. It takes about an hour and it assumes you have never installed anything in your life.</p>
+  <p>If none of that means anything yet, stop and do the <a href="../../setup.html">setup page</a> first. It takes about an hour and it assumes you have never installed anything in your life.</p>
   <p>Then run the cells from the top. Do not skip any.</p>
   <div class="iff">
     <span class="lbl">If JupyterLab is not open in your browser</span>
@@ -261,7 +275,7 @@
 df = pd.read_csv("data/bank.csv", sep=";")
 
 print(df.shape)</code></pre>
-      <p>Four small things are happening. Read them once now. You will see all four in every step from here on.</p>
+      <p>Five small things are happening. Read them once now. You will see them in every step from here on.</p>
       <ul>
         <li><code>import pandas as pd</code> brings in pandas, the library that handles tables, and gives it the short name <code>pd</code> so you do not have to type the whole word. Every notebook in this course starts with this line.</li>
         <li><code>pd.read_csv</code> means ask pandas to read a file of this kind. CSV is the plainest way to save a table.</li>
@@ -534,15 +548,15 @@ print(sorted(df["month"].unique()))</code></pre>
     <h2>Sign up your own table</h2>
   </div>
 
-  <p>This part has no code in it and no answer at the end. It is also the most important thing you will do in this step, because the table you pick here is the table you carry through all eight steps after it.</p>
+  <p>This part has no code in it and no answer at the end. It is also the most important thing you will do in this step, because the table you pick here is the table you carry through every step after it.</p>
 
   <h3>Find a table about something you care about</h3>
   <p>It must be about a real thing near you. Your work, your town, your hobby, your family's business. Not a famous practice file.</p>
   <p>Good places to look: a spreadsheet somebody at your work already keeps, an open data site run by your city or government, a sports league's published results, the export button on an app you use every day.</p>
 
-  <h3>It must pass all five of these</h3>
+  <h3>It must pass all six of these</h3>
   <ol>
-    <li>Between 200 and 50,000 rows. Fewer than 200 and you cannot learn anything. More than 50,000 and your laptop gets slow in Step 3.</li>
+    <li>Between 200 and 50,000 rows. Fewer than 200 and you cannot learn anything. More than 50,000 and the later steps get slow on a plain laptop.</li>
     <li>At least four columns, not counting the one you want to guess.</li>
     <li>One column you would like to guess, with at least two different answers in it, and at least 30 rows holding the less common answer.</li>
     <li>You are allowed to have it. If it is about named people, somebody has to have said yes in writing.</li>
@@ -609,7 +623,7 @@ print(sorted(df["month"].unique()))</code></pre>
     <li>Your notebook, with the cells you ran to find the three faults still in it.</li>
   </ol>
 
-  <p>Keep the notebook even though it is messy. It is proof that you looked, and in Step 1 you will want to see how you looked.</p>
+  <p>Keep the notebook even though it is messy. It is proof that you looked, and every step after this one adds to it.</p>
 
   <div class="note">
     <span class="lbl">Then show it to one person</span>
@@ -684,17 +698,219 @@ print(sorted(df["month"].unique()))</code></pre>
 
 <div class="exit">
   <h2>Before you move on</h2>
-  <p>All four of these, or it is a not yet.</p>
+  <p>All five of these, or it is a not yet.</p>
   <ol>
     <li><strong>The thing you built.</strong> Your one page names three faults with a row count for each, and says who collected the data and why, or says plainly that you do not know.</li>
-    <li><strong>The build log.</strong> Your notebook still holds the cells where you looked, including the ones that found nothing.</li>
+    <li><strong>The build log.</strong> Your notebook still holds the cells where you looked, including the ones that found nothing, and it names one thing that surprised you and one guess you got wrong.</li>
     <li><strong>It still runs.</strong> In the top menu choose Kernel, then Restart Kernel and Run All Cells. Nothing should turn red except the cell you were told to break.</li>
     <li><strong>Check yourself.</strong> Five of six right against the answers above, and the marked one is one of them.</li>
     <li><strong>Your own table passes.</strong> <code>check_my_table.py</code> prints PASSED. This is the gate into Step 1 and there is no way around it.</li>
+    <li><strong>Explain it out loud.</strong> Record 90 seconds of yourself pointing at one of your three faults and saying why it matters. Do not record it twice. Watch it back tomorrow. Every step ends this way, and after a few of them it stops being frightening.</li>
   </ol>
   <p>Then look at your three piles of paper from Part 0. Pile three had a name all along. It is <code>pdays</code>.</p>
 </div>
 
-<p class="end">Step 0 of 27 &middot; Next: a rule you wrote yourself</p>
+<div class="onward"><a class="prev" href="../../setup.html">Setup</a><a class="next" href="../band-01/band-01.html"><span>Next</span>Step 1 &middot; A rule you wrote yourself</a></div>
 
 </div>
+
+<!--progress-->
+<style>
+  .rail{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ground);
+    border-bottom:1px solid var(--rule)}
+  .rail-bar{height:3px;background:var(--accent);width:0%;transition:width .12s linear}
+  .rail-in{max-width:720px;margin:0 auto;padding:7px 26px 8px;display:flex;gap:14px;
+    align-items:baseline;justify-content:space-between;font-family:var(--mono);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .rail-in b{color:var(--ink);font-weight:600;letter-spacing:.06em}
+  .rail-in .done{color:var(--accent);font-weight:600}
+  .rail.finished .rail-bar{background:var(--good)}
+  .rail.finished .done{color:var(--good)}
+  body{padding-top:34px}
+
+  .toc{border:1px solid var(--rule);border-radius:5px;background:var(--surface);
+    margin:30px 0 0;overflow:hidden}
+  .toc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:13px 18px;border-bottom:1px solid var(--rule);background:var(--code-bg);
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted)}
+  .toc-head b{color:var(--accent);font-weight:600}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:baseline;
+    padding:10px 18px;border-top:1px solid var(--rule-soft);font-size:15.5px}
+  .toc li:first-child{border-top:none}
+  .toc li.here{background:var(--accent-soft)}
+  .toc input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;
+    align-self:center}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{color:var(--accent)}
+  .toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  .toc li.ticked a{color:var(--muted);text-decoration:line-through}
+  .toc .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .toc.plain li{grid-template-columns:1fr auto}
+
+  .nextpart{display:block;margin:30px 0 0;padding:13px 0 0;border-top:1px solid var(--rule-soft);
+    font-family:var(--display);font-weight:600;font-size:15px;color:var(--accent);
+    text-decoration:none}
+  .nextpart:hover{opacity:.75}
+  .nextpart span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);display:block;font-weight:500;margin-bottom:2px}
+  @media (max-width:600px){ .rail-in{padding:7px 18px 8px} .rail-in .wide{display:none} }
+</style>
+<script>
+(function () {
+  var TICKS = true;
+
+  // Browsers block storage for pages opened straight off the disk, and in some
+  // private windows. Ticks that silently forget are worse than no ticks, so the
+  // boxes are only offered where they will actually be remembered.
+  var CAN_STORE = (function () {
+    // A page opened straight off the disk gets its own throwaway origin in some
+    // browsers: setItem succeeds and the value is gone by the next load. The
+    // probe below cannot tell the difference, so rule that case out by name.
+    if (location.protocol === "file:") return false;
+    try {
+      localStorage.setItem("ladder:probe", "1");
+      localStorage.removeItem("ladder:probe");
+      return true;
+    } catch (e) { return false; }
+  })();
+
+  function store(key, value) {
+    if (!CAN_STORE) return;
+    try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); }
+    catch (e) { /* nothing to do; the page still works */ }
+  }
+  function read(key) {
+    if (!CAN_STORE) return null;
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  var parts = [].slice.call(document.querySelectorAll("section.part"))
+    .filter(function (s) { return s.querySelector(".part-head h2"); });
+  var exit = document.querySelector(".exit");
+  if (exit) parts.push(exit);
+  if (parts.length < 3) return;
+
+  var key = "ladder:" + location.pathname + ":";
+  var wrap = document.querySelector(".wrap");
+  var mast = document.querySelector(".mast");
+  if (!wrap || !mast) return;
+
+  // the bar across the top
+  var rail = document.createElement("div");
+  rail.className = "rail";
+  rail.innerHTML = '<div class="rail-bar"></div><div class="rail-in">' +
+    '<span class="where">&nbsp;</span><span class="done wide"></span></div>';
+  document.body.insertBefore(rail, document.body.firstChild);
+  var bar = rail.querySelector(".rail-bar");
+  var where = rail.querySelector(".where");
+  var doneOut = rail.querySelector(".done");
+
+  // the contents panel
+  var toc = document.createElement("div");
+  toc.className = "toc" + (TICKS ? "" : " plain");
+  var list = document.createElement("ol");
+  var total = parts.length;
+
+  // "Part 4 of 10" must count the numbered parts, not every section on the page.
+  var numbered = parts.filter(function (part) {
+    var line = part.querySelector(".part-line span");
+    return line && /^Part \d+$/.test(line.textContent.trim());
+  }).length;
+
+  parts.forEach(function (part, i) {
+    if (!part.id) part.id = "part-" + i;
+    var head = part.querySelector(".part-head h2") || part.querySelector("h2");
+    var line = part.querySelector(".part-line span");
+    var label = line ? line.textContent.trim() : (part === exit ? "Finish" : "");
+    if (/^Part \d+$/.test(label)) {
+      label = label + " of " + numbered;
+      line.textContent = label;
+    }
+
+    var li = document.createElement("li");
+    var box = "";
+    if (TICKS && CAN_STORE) {
+      box = '<input type="checkbox" aria-label="Mark this part done" data-i="' + i + '">';
+    }
+    li.innerHTML = box + '<a href="#' + part.id + '">' +
+      (head ? head.textContent.trim() : "Section") + '</a>' +
+      '<span class="lab">' + label + '</span>';
+    list.appendChild(li);
+  });
+
+  if (TICKS && !CAN_STORE) toc.className += " plain";
+  toc.innerHTML = '<div class="toc-head"><span>' +
+    (TICKS ? "What is in this step" : "What is on this page") +
+    '</span><b class="count"></b></div>';
+  toc.appendChild(list);
+  mast.insertAdjacentElement("afterend", toc);
+
+  var rows = [].slice.call(list.children);
+  var count = toc.querySelector(".count");
+
+  function paint() {
+    var done = 0;
+    rows.forEach(function (row, i) {
+      var on = TICKS && read(key + i) === "1";
+      row.classList.toggle("ticked", !!on);
+      var box = row.querySelector("input");
+      if (box) box.checked = !!on;
+      if (on) done++;
+    });
+    if (TICKS && CAN_STORE) {
+      count.textContent = done + " of " + total + " ticked";
+      doneOut.textContent = done + " of " + total + " ticked";
+      rail.classList.toggle("finished", done === total);
+      if (done === total) doneOut.textContent = "All parts ticked";
+    } else if (TICKS) {
+      count.textContent = total + " parts";
+      doneOut.textContent = "Open on the web to tick parts off";
+    } else {
+      count.textContent = total + " sections";
+    }
+  }
+
+  list.addEventListener("change", function (e) {
+    var box = e.target.closest("input[type=checkbox]");
+    if (!box) return;
+    store(key + box.dataset.i, box.checked ? "1" : null);
+    paint();
+  });
+
+  // a pointer at the foot of each part
+  parts.forEach(function (part, i) {
+    if (i + 1 >= parts.length) return;
+    var next = parts[i + 1];
+    var head = next.querySelector(".part-head h2") || next.querySelector("h2");
+    if (!head) return;
+    var a = document.createElement("a");
+    a.className = "nextpart";
+    a.href = "#" + next.id;
+    a.innerHTML = "<span>Next</span>" + head.textContent.trim();
+    part.appendChild(a);
+  });
+
+  function onScroll() {
+    var top = window.scrollY || document.documentElement.scrollTop;
+    var height = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (height > 0 ? Math.min(100, (top / height) * 100) : 0) + "%";
+    var current = 0;
+    parts.forEach(function (part, i) {
+      if (part.getBoundingClientRect().top <= 80) current = i;
+    });
+    rows.forEach(function (row, i) { row.classList.toggle("here", i === current); });
+    var lab = rows[current].querySelector(".lab").textContent;
+    var name = rows[current].querySelector("a").textContent;
+    where.innerHTML = "<b>" + (lab ? lab + " &middot; " : "") + name + "</b>";
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  paint();
+  onScroll();
+})();
+</script>
+<!--/progress-->

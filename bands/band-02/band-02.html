@@ -113,6 +113,20 @@
     .words dt{padding-top:10px}
   }
 </style>
+<style>
+  .onward{margin-top:52px;border-top:2px solid var(--ink);padding-top:22px;
+    display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .onward a{text-decoration:none}
+  .onward .prev{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted)}
+  .onward .prev:hover{color:var(--accent)}
+  .onward .next{font-family:var(--display);font-weight:600;font-size:17px;color:var(--accent);text-align:right}
+  .onward .next span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:2px}
+  .onward .next:hover{opacity:.75}
+  .onward .soon{font-size:15px;color:var(--muted);text-align:right;max-width:380px}
+  .onward a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+</style>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
 
 <div class="wrap">
@@ -120,7 +134,7 @@
 <header class="mast">
   <div class="kicker">Step 2</div>
   <h1>Rules the computer works out</h1>
-  <p class="standfirst">You hand it seven columns and let it find its own rule. What it finds first is the one you wrote by hand.</p>
+  <p class="standfirst">You hand it seven columns and let it find its own rule. What it finds first is the one you scored by hand in Step 1.</p>
   <div class="meta"><span>About 2 hours</span><span>10 parts</span><span>Your first model</span></div>
 </header>
 
@@ -209,7 +223,7 @@
     <h2>Words to know</h2>
   </div>
 
-  <p>Five words. Read them once, then write each in your own words in your notebook.</p>
+  <p>Six words. Read them once, then write each in your own words in your notebook.</p>
 
   <div class="words">
     <dl>
@@ -233,12 +247,12 @@
 
   <div class="iff">
     <span class="lbl">If JupyterLab is not open in your browser</span>
-    <p>It does not stay running. Open a terminal, move into the course folder, type <code>jupyter lab</code> and press Enter. Parts 4 and 6 of the setup page show you how.</p>
+    <p>It does not stay running. Open a terminal, move into the course folder, type <code>jupyter lab</code> and press Enter. Parts 4 and 6 of <a href="../../setup.html">the setup page</a> show you how.</p>
   </div>
 
   <div class="note">
     <span class="lbl">One new thing to install, once</span>
-    <p>The tree lives in a library you may not have yet. Open a second terminal, move into the course folder the way setup Part 6 shows, and run this. Use <code>python</code> instead of <code>python3</code> on Windows.</p>
+    <p>The setup page installed this for you, so most likely you already have it and the command below will just say so. Open a second terminal, move into the course folder the way <a href="../../setup.html">setup</a> Part 6 shows, and run it. Use <code>python</code> instead of <code>python3</code> on Windows.</p>
     <p><code>python3 -m pip install scikit-learn</code></p>
     <p>You should see a line starting <code>Successfully installed</code>, or <code>Requirement already satisfied</code>, which is just as good. Then in JupyterLab choose Kernel, then Restart Kernel.</p>
     <p>The name you install is <strong>scikit-learn</strong>. The name you type to use it is <strong>sklearn</strong>. Two names, one thing, and nobody ever warns you.</p>
@@ -300,7 +314,7 @@ print(X.shape, y.sum())</code></pre>
       <div class="note">
         <span class="lbl">Two honest notes about those seven columns</span>
         <p><code>pdays</code> still has its 3,705 minus ones in it, from Step 0. A tree does not mind, because all it ever asks is whether a number is below some cut. Step 4 deals with them properly.</p>
-        <p><code>duration</code> is missing on purpose. It is the length of the call, so you only know it once the call has ended. Step 1's Silver task asked you to write down why the bank could never use it. Step 6 comes back to it.</p>
+        <p><code>duration</code> is missing on purpose. It is the length of the call, so you only know it once the call has ended. Step 1's Silver task, if you did it, asked you to write down why the bank could never use it. Step 6 comes back to it.</p>
       </div>
     </li>
   </ol>
@@ -327,7 +341,7 @@ tree.fit(X, y)
 
 print(round(tree.score(X, y), 4))</code></pre>
 
-  <p>Three new things, one line each.</p>
+  <p>Four new things, one line each.</p>
   <ul>
     <li><code>from sklearn.tree import DecisionTreeClassifier</code> brings in somebody else's work. Scikit-learn is a free library of models, and this is the tree one.</li>
     <li><code>max_depth=1</code> means one question and then answer. <code>random_state=0</code> means do it the same way every time, so your numbers match mine.</li>
@@ -382,7 +396,7 @@ print(((guess == 1) & (y == 0)).sum())</code></pre>
     <span class="lbl">One cell in this notebook is wrong on purpose</span>
     <p>Somewhere below, a cell works out a score and prints <code>0.0</code>. It does not crash. A score of zero would mean the model got every single row wrong, which cannot be true of a model that just scored 0.8929.</p>
     <p>Find it. It is comparing two things that are not the same kind of thing. Write one line on what those two things are, then fix it so it agrees with the 0.8929 above.</p>
-    <p><strong>The fix is four characters.</strong> The mended cell still ends in <code>.mean()</code> and prints <code>0.8929</code>. Replacing the whole thing with <code>tree.score(X, y)</code> does not count, because the point is seeing what the two sides were.</p>
+    <p><strong>The fix is to change one name.</strong> The mended cell still ends in <code>.mean()</code> and prints <code>0.8929</code>. Replacing the whole thing with <code>tree.score(X, y)</code> does not count, because the point is seeing what the two sides were.</p>
     <p>One thing you have not met: <code>.mean()</code> on a column of True and False gives the share that are True, because True counts as 1. So <code>(a == b).mean()</code> asks what fraction of the time a and b agreed. That is another way of writing a score, and you will use it constantly.</p>
   </div>
 </section>
@@ -514,7 +528,7 @@ print(big.get_n_leaves())
 print(big.tree_.max_depth)</code></pre>
 
   <p>Look at what is <em>not</em> in that first line. Last time you wrote <code>max_depth=2</code>. Leave it out and there is no limit at all: it keeps asking questions until it cannot usefully ask another. Leaving a setting out does not mean off, it means use the usual, and here the usual is as deep as you like.</p>
-  <p>Two more new things. <code>get_n_leaves()</code> has brackets because it is a job you are asking the tree to do, counting its endings. <code>tree_.max_depth</code> has none, because it is not a job, it is a fact the tree wrote down while it trained. Add brackets to it and you get the <code>&lt;bound method</code> line from Step 0.</p>
+  <p>Two more new things. <code>get_n_leaves()</code> has brackets because it is a job you are asking the tree to do, counting its endings. <code>tree_.max_depth</code> has none, because it is not a job, it is a fact the tree wrote down while it trained. This is the mirror of Step 0's planted bug, where brackets were missing from a job and you got a <code>&lt;bound method</code> line instead of a number. Brackets on a job, none on a fact.</p>
 
   <div class="see">
     <span class="lbl">You should see</span>
@@ -647,7 +661,7 @@ except ValueError as error:
     <h2>Write it up</h2>
   </div>
 
-  <p>Add to the README you started in Step 1.</p>
+  <p>Add to the README you started in Step 0 and extended in Step 1.</p>
   <ol>
     <li>Your three-line table: lazy rule, hand rule, tree. Score and catches for each.</li>
     <li>Your tree written out in words, as questions. Not a picture. Words.</li>
@@ -742,6 +756,207 @@ except ValueError as error:
   <p>And keep the note you wrote in Part 5, about why you do not believe 0.9998. Step 3 opens by asking you to read it back to yourself.</p>
 </div>
 
-<p class="end">Step 2 of 27 &middot; Next: you cheat on purpose, and watch what it costs</p>
+<div class="onward"><a class="prev" href="../band-01/band-01.html">Step 1</a><span class="soon">Step 3 is being built. It opens by asking you to read back what you wrote in Part 5.</span></div>
 
 </div>
+
+<!--progress-->
+<style>
+  .rail{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ground);
+    border-bottom:1px solid var(--rule)}
+  .rail-bar{height:3px;background:var(--accent);width:0%;transition:width .12s linear}
+  .rail-in{max-width:720px;margin:0 auto;padding:7px 26px 8px;display:flex;gap:14px;
+    align-items:baseline;justify-content:space-between;font-family:var(--mono);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .rail-in b{color:var(--ink);font-weight:600;letter-spacing:.06em}
+  .rail-in .done{color:var(--accent);font-weight:600}
+  .rail.finished .rail-bar{background:var(--good)}
+  .rail.finished .done{color:var(--good)}
+  body{padding-top:34px}
+
+  .toc{border:1px solid var(--rule);border-radius:5px;background:var(--surface);
+    margin:30px 0 0;overflow:hidden}
+  .toc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:13px 18px;border-bottom:1px solid var(--rule);background:var(--code-bg);
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted)}
+  .toc-head b{color:var(--accent);font-weight:600}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:baseline;
+    padding:10px 18px;border-top:1px solid var(--rule-soft);font-size:15.5px}
+  .toc li:first-child{border-top:none}
+  .toc li.here{background:var(--accent-soft)}
+  .toc input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;
+    align-self:center}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{color:var(--accent)}
+  .toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  .toc li.ticked a{color:var(--muted);text-decoration:line-through}
+  .toc .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .toc.plain li{grid-template-columns:1fr auto}
+
+  .nextpart{display:block;margin:30px 0 0;padding:13px 0 0;border-top:1px solid var(--rule-soft);
+    font-family:var(--display);font-weight:600;font-size:15px;color:var(--accent);
+    text-decoration:none}
+  .nextpart:hover{opacity:.75}
+  .nextpart span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);display:block;font-weight:500;margin-bottom:2px}
+  @media (max-width:600px){ .rail-in{padding:7px 18px 8px} .rail-in .wide{display:none} }
+</style>
+<script>
+(function () {
+  var TICKS = true;
+
+  // Browsers block storage for pages opened straight off the disk, and in some
+  // private windows. Ticks that silently forget are worse than no ticks, so the
+  // boxes are only offered where they will actually be remembered.
+  var CAN_STORE = (function () {
+    // A page opened straight off the disk gets its own throwaway origin in some
+    // browsers: setItem succeeds and the value is gone by the next load. The
+    // probe below cannot tell the difference, so rule that case out by name.
+    if (location.protocol === "file:") return false;
+    try {
+      localStorage.setItem("ladder:probe", "1");
+      localStorage.removeItem("ladder:probe");
+      return true;
+    } catch (e) { return false; }
+  })();
+
+  function store(key, value) {
+    if (!CAN_STORE) return;
+    try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); }
+    catch (e) { /* nothing to do; the page still works */ }
+  }
+  function read(key) {
+    if (!CAN_STORE) return null;
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  var parts = [].slice.call(document.querySelectorAll("section.part"))
+    .filter(function (s) { return s.querySelector(".part-head h2"); });
+  var exit = document.querySelector(".exit");
+  if (exit) parts.push(exit);
+  if (parts.length < 3) return;
+
+  var key = "ladder:" + location.pathname + ":";
+  var wrap = document.querySelector(".wrap");
+  var mast = document.querySelector(".mast");
+  if (!wrap || !mast) return;
+
+  // the bar across the top
+  var rail = document.createElement("div");
+  rail.className = "rail";
+  rail.innerHTML = '<div class="rail-bar"></div><div class="rail-in">' +
+    '<span class="where">&nbsp;</span><span class="done wide"></span></div>';
+  document.body.insertBefore(rail, document.body.firstChild);
+  var bar = rail.querySelector(".rail-bar");
+  var where = rail.querySelector(".where");
+  var doneOut = rail.querySelector(".done");
+
+  // the contents panel
+  var toc = document.createElement("div");
+  toc.className = "toc" + (TICKS ? "" : " plain");
+  var list = document.createElement("ol");
+  var total = parts.length;
+
+  // "Part 4 of 10" must count the numbered parts, not every section on the page.
+  var numbered = parts.filter(function (part) {
+    var line = part.querySelector(".part-line span");
+    return line && /^Part \d+$/.test(line.textContent.trim());
+  }).length;
+
+  parts.forEach(function (part, i) {
+    if (!part.id) part.id = "part-" + i;
+    var head = part.querySelector(".part-head h2") || part.querySelector("h2");
+    var line = part.querySelector(".part-line span");
+    var label = line ? line.textContent.trim() : (part === exit ? "Finish" : "");
+    if (/^Part \d+$/.test(label)) {
+      label = label + " of " + numbered;
+      line.textContent = label;
+    }
+
+    var li = document.createElement("li");
+    var box = "";
+    if (TICKS && CAN_STORE) {
+      box = '<input type="checkbox" aria-label="Mark this part done" data-i="' + i + '">';
+    }
+    li.innerHTML = box + '<a href="#' + part.id + '">' +
+      (head ? head.textContent.trim() : "Section") + '</a>' +
+      '<span class="lab">' + label + '</span>';
+    list.appendChild(li);
+  });
+
+  if (TICKS && !CAN_STORE) toc.className += " plain";
+  toc.innerHTML = '<div class="toc-head"><span>' +
+    (TICKS ? "What is in this step" : "What is on this page") +
+    '</span><b class="count"></b></div>';
+  toc.appendChild(list);
+  mast.insertAdjacentElement("afterend", toc);
+
+  var rows = [].slice.call(list.children);
+  var count = toc.querySelector(".count");
+
+  function paint() {
+    var done = 0;
+    rows.forEach(function (row, i) {
+      var on = TICKS && read(key + i) === "1";
+      row.classList.toggle("ticked", !!on);
+      var box = row.querySelector("input");
+      if (box) box.checked = !!on;
+      if (on) done++;
+    });
+    if (TICKS && CAN_STORE) {
+      count.textContent = done + " of " + total + " ticked";
+      doneOut.textContent = done + " of " + total + " ticked";
+      rail.classList.toggle("finished", done === total);
+      if (done === total) doneOut.textContent = "All parts ticked";
+    } else if (TICKS) {
+      count.textContent = total + " parts";
+      doneOut.textContent = "Open on the web to tick parts off";
+    } else {
+      count.textContent = total + " sections";
+    }
+  }
+
+  list.addEventListener("change", function (e) {
+    var box = e.target.closest("input[type=checkbox]");
+    if (!box) return;
+    store(key + box.dataset.i, box.checked ? "1" : null);
+    paint();
+  });
+
+  // a pointer at the foot of each part
+  parts.forEach(function (part, i) {
+    if (i + 1 >= parts.length) return;
+    var next = parts[i + 1];
+    var head = next.querySelector(".part-head h2") || next.querySelector("h2");
+    if (!head) return;
+    var a = document.createElement("a");
+    a.className = "nextpart";
+    a.href = "#" + next.id;
+    a.innerHTML = "<span>Next</span>" + head.textContent.trim();
+    part.appendChild(a);
+  });
+
+  function onScroll() {
+    var top = window.scrollY || document.documentElement.scrollTop;
+    var height = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (height > 0 ? Math.min(100, (top / height) * 100) : 0) + "%";
+    var current = 0;
+    parts.forEach(function (part, i) {
+      if (part.getBoundingClientRect().top <= 80) current = i;
+    });
+    rows.forEach(function (row, i) { row.classList.toggle("here", i === current); });
+    var lab = rows[current].querySelector(".lab").textContent;
+    var name = rows[current].querySelector("a").textContent;
+    where.innerHTML = "<b>" + (lab ? lab + " &middot; " : "") + name + "</b>";
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  paint();
+  onScroll();
+})();
+</script>
+<!--/progress-->

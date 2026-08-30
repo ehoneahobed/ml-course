@@ -22,62 +22,63 @@ purpose and watching it fail.
 | 0 | The table is not the truth | built, reviewed twice |
 | 1 | A rule you wrote yourself | built, reviewed twice |
 | 2 | Rules the computer works out | built, reviewed twice |
-| 3 | The split, and the lie | question written |
-| 4 | The model will not take your table | question written |
-| 5 | Columns you make yourself | question written |
-| 6 | Which columns matter, and which one cheats | question written |
-| 7 | The right score, and who pays for it | question written |
+| 3 | Cheating, on purpose | question written |
+| 4 | Getting the file into a usable shape | question written |
+| 5 | Making columns that were not there | question written |
+| 6 | Which columns are pulling their weight | question written |
+| 7 | Marking it properly, and who pays | question written |
 | **Part two** | *The models themselves* | |
-| 8 | Predicting a number, not a group | question written |
-| 9 | How sure are you? | question written |
-| 10 | Who does this look like? | question written |
-| 11 | Many weak models beat one clever one | question written |
+| 8 | Predicting a number instead of a yes or no | question written |
+| 9 | Answering with a chance | question written |
+| 10 | Guessing from whoever is most similar | question written |
+| 11 | Many poor guesses beat one good one | question written |
 | 12 | Learning from your own mistakes | question written |
-| 13 | When nobody gives you the answers | question written |
-| 14 | Choosing without fooling yourself | question written |
-| 15 | One pipe, no leaks | question written |
+| 13 | When nobody tells you the answers | question written |
+| 14 | Trying forty things without kidding yourself | question written |
+| 15 | Wrapping it so it cannot cheat | question written |
 | **Part three** | *Real data, in the shape it arrives* | |
-| 16 | Getting the data yourself, with SQL | question written |
-| 17 | Time, and why yesterday's model is wrong today | question written |
-| 18 | Input that is not a table | question written |
+| 16 | Fetching the data yourself, with SQL | question written |
+| 17 | Yesterday's model is wrong today | question written |
+| 18 | Working with writing, not numbers | question written |
 | 19 | Explaining it to somebody who will not take your word | question written |
 | **Part four** | *Engineering* | |
-| 20 | Out of the notebook, into code | question written |
-| 21 | Tests, and the pipeline that still works next month | question written |
-| 22 | Something a program can call | question written |
-| 23 | Running where your laptop is not | question written |
-| 24 | Watching it in the wild | question written |
+| 20 | Out of the notebook, into proper files | question written |
+| 21 | Checks that catch it when it breaks | question written |
+| 22 | Something other software can ask | question written |
+| 23 | Running somewhere that is not your laptop | question written |
+| 24 | Watching it once it is out there | question written |
 | **Part five** | *Employment* | |
 | 25 | Your own problem, start to finish | question written |
-| 26 | The portfolio, the take-home and the interview | question written |
+| 26 | What to show an employer, and the test they set | question written |
 
-Bands 4 and 5 were added after reading the full transcript of a competing
+Steps 4 and 5 were added after reading the full transcript of a competing
 course. They are the two things that course does well and this one had missed
 entirely: the mechanical steps between a CSV and `.fit()`, and making columns
 that were not in the file. See `docs/toolkit-checklist.md` for the call-by-call
 list every band gets held against.
 
-Every band has its deciding question written before any content, per section 2.6
-of the brief. A band that could not carry one was cut rather than padded. Two
+Every step has its deciding question written before any content, per section 2.6
+of the brief. A step that could not carry one was cut rather than padded.
+The names above are pulled straight from the home page, so the two cannot drift. Two
 were cut on that test: support vector machines and dimension reduction, which
 become Swap pages and a Gold stretch instead.
 
 ## Build it in versions, not in one line
 
-Twenty-seven bands at this standard is roughly a quarter of a million words plus
-notebooks, checkers and a review pass each. Two exist. The most likely way this
+Twenty-seven steps at this standard is roughly a quarter of a million words plus
+notebooks, checkers and a review pass each. Three exist. The most likely way this
 project fails is not that it is designed wrong. It is that it never ships.
 
 So each version should be useful on its own:
 
-1. **Version one: bands 0 to 7 and a cut-down capstone.** Six bands of work from
-   here. Already a complete, honest course, and after bands 4 and 5 a learner can
+1. **Version one: steps 0 to 7 and a cut-down capstone.** Five steps of work from
+   here. Already a complete, honest course, and after steps 4 and 5 a learner can
    take a real messy file all the way to a scored model.
 2. **Version two: part two.** Now they can build things and choose between them.
 3. **Version three: parts three, four and five.** Now they are employable.
 
 What learners struggle with in version one changes how version two gets written.
-Building all twenty-five first throws that information away.
+Building all twenty-seven first throws that information away.
 
 ## Layout
 
@@ -96,15 +97,18 @@ Building all twenty-five first throws that information away.
 
 ## Running the checks
 
-    python3 tools/build_notebooks.py                      # must run clean
-    python3 tools/check_numbers.py                        # prose against data
+    python3 tools/build_notebooks.py                      # every notebook runs clean
+    python3 tools/check_numbers.py                        # prose against the data
     python3 tools/check_snippets.py                       # code against its claimed output
+    python3 tools/check_ladder.py                         # home page ladder vs README ladder
     python3 tools/sync_page_copies.py --check             # deployed copies match the pages
+    python3 tools/progress.py --check                     # every long page has the rail
     python3 tools/reading_level.py                        # grade 6 ceiling
     python3 tools/verify_spine.py data/bank.csv           # the spine's claims
     python3 tools/check_my_table.py FILE COLUMN --i-may-use-this
 
-All of them currently pass. CI runs the lot on every push.
+All of them currently pass, and CI runs every one on every push. Each has been
+tested by reintroducing the defect it exists for and watching it fail.
 
 ### What each one guards
 
@@ -115,7 +119,7 @@ ran out of order. Any error or anything written to stderr fails the build.
 **check_numbers.py** computes every number the pages promise, then looks for it
 in the prose. It fails in both directions: when the data stops producing a
 number, and when somebody edits the number out of a page. It covers the two band
-pages and the home page: 89 numbers in total.
+step pages and the home page: 89 numbers in total.
 
 **check_snippets.py** executes the code the pages show and compares the output
 to what the page claims appears on screen. It exists because of a real mistake:
@@ -128,7 +132,19 @@ strips code blocks on purpose.
 grade 6. It also fails when it matches no files, because a checker that can
 succeed by checking nothing is worse than no checker.
 
-**check_my_table.py** is the gate between Band 0 and Band 1. Five mechanical
+**check_ladder.py** compares the ladder on the home page with the ladder in this
+file, step by step. They drifted once: twenty-one of twenty-seven steps had
+different names in the two places and two described a different subject. The
+README table is now generated from the home page, and this catches any hand edit
+that pulls them apart again.
+
+**sync_page_copies.py** keeps `bands/band-NN/index.html` a byte-for-byte copy of
+the page beside it. See the cleanUrls trap below.
+
+**progress.py** writes the progress rail into every long page and, with
+`--check`, fails when a page is missing it or carrying an old copy.
+
+**check_my_table.py** is the gate between Step 0 and Step 1. Five mechanical
 checks on a learner's own dataset, and one about permission that no script can
 test, so it asks the learner to confirm it explicitly.
 
@@ -141,13 +157,10 @@ page, add it to the checker in the same commit or it is unguarded.
 
 ### Known faults, in the open
 
-Two rounds of outside review on the two finished steps found 48 faults. Forty
-are fixed. These are the ones that are not:
+Seven rounds of outside review, each hunting one defect class only, have found
+roughly 130 faults across the finished pages. These are the ones still open:
 
-1. The home page has no author. No name, no background, no reason the course is
-   free. A cold reader called this the biggest hole on the page and they were
-   right. Only the owner can fill it.
-2. The GitHub URL in `setup.html` is a placeholder, so a learner cannot actually
+1. The GitHub URL in `setup.html` is a placeholder, so a learner cannot actually
    download the course folder.
 3. Step 1 asks the learner to write code alone in Part 7 without ever having
    asked them to type a line before it.

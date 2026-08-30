@@ -33,7 +33,7 @@ def claim(label, got, want, tol=0.0):
 df = pd.read_csv(PATH, sep=";")
 target = (df["y"] == "yes").astype(int)
 
-print("\nBand 0 -- the data is not the truth")
+print("\nStep 0 -- the data is not the truth")
 claim("row count", len(df), 4521)
 claim("column count", df.shape[1], 17)
 claim("pandas sees no missing values at all", int(df.isna().sum().sum()), 0)
@@ -43,7 +43,7 @@ claim("mean pdays, sentinel included", round(float(df["pdays"].mean()), 2), 39.7
 claim("mean pdays, sentinel removed",
       round(float(df.loc[df["pdays"] != -1, "pdays"].mean()), 2), 224.87, 0.005)
 
-print("\nBand 1 -- a score means nothing without a baseline")
+print("\nStep 1 -- a score means nothing without a baseline")
 claim("yes rows", int(target.sum()), 521)
 claim("baseline, always say no", round(float((target == 0).mean()), 4), 0.8848, 5e-5)
 
@@ -58,7 +58,7 @@ claim("wider rule accuracy (worse)", round(float((rule_b == target).mean()), 4),
 claim("wider rule catches (better)", int(((rule_b == 1) & (target == 1)).sum()), 141)
 claim("wider rule wrong calls", int(((rule_b == 1) & (target == 0)).sum()), 153)
 
-print("\nBands 2 and 3 -- the tree, and the lie")
+print("\nSteps 2 and 3 -- the tree, and the lie")
 X = pd.get_dummies(df.drop(columns=["y", "duration"]))
 Xtr, Xte, ytr, yte = train_test_split(
     X, target, test_size=0.2, random_state=0, stratify=target)
@@ -81,7 +81,7 @@ claim("rescaled balance, same score", round(float(rescaled.score(Xte2, yte)), 4)
 claim("rescaled balance, same tree",
       bool((shallow.tree_.feature == rescaled.tree_.feature).all()), True)
 
-print("\nBand 4 -- the column that cheats")
+print("\nStep 6 -- the column that cheats")
 by_y = df.groupby("y")["duration"].mean().round(1)
 claim("mean call length, said yes", float(by_y["yes"]), 552.7, 0.05)
 claim("mean call length, said no", float(by_y["no"]), 226.3, 0.05)

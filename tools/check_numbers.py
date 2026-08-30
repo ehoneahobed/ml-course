@@ -29,6 +29,12 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "bank.csv"
 
+WORDS = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four",
+         "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine",
+         "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen",
+         "14": "fourteen", "15": "fifteen", "16": "sixteen",
+         "17": "seventeen", "18": "eighteen", "19": "nineteen", "20": "twenty"}
+
 df = pd.read_csv(DATA, sep=";")
 truth = df["y"] == "yes"
 lazy = pd.Series(False, index=df.index)
@@ -189,12 +195,21 @@ def check(name, claims, page=None):
         print(f"  {name}: no page at {page.relative_to(ROOT)}")
         return False
     # The prose is what we check. Code blocks are the learner's, not a claim.
-    prose = re.sub(r"<pre\b.*?</pre>", " ", page.read_text(encoding="utf-8"), flags=re.S)
+    raw = page.read_text(encoding="utf-8")
+    # Scripts and styles are machinery, not promises. Numbers inside them must
+    # not be able to satisfy a claim the prose no longer makes.
+    raw = re.sub(r"<(script|style)\b.*?</\1>", " ", raw, flags=re.S)
+    prose = re.sub(r"<pre\b.*?</pre>", " ", raw, flags=re.S)
 
     print(f"\n{name}")
     failed = 0
     for label, value in claims.items():
         spellings = {value, value.replace(",", "")}
+        # A page may reasonably write a small number as a word. "twelve short
+        # month names" is better prose than "12 short month names", and the
+        # claim is guarded just as well either way.
+        if value in WORDS:
+            spellings.add(WORDS[value])
         found = any(v in prose for v in spellings)
         print(f"  [{'ok  ' if found else 'FAIL'}] {label:<28} {value:>22}"
               f"{'' if found else '   not found in the prose'}")

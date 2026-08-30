@@ -3,6 +3,9 @@ name: checks
 # Every promise this course makes to a learner is checked here.
 # A number in the prose that the code no longer produces should fail the build
 # on the day it stops being true, not on the day a learner notices.
+#
+# Every one of these has been tested by reintroducing the defect it exists for
+# and watching it fail. A checker that has never failed is not known to work.
 
 on:
   push:
@@ -26,17 +29,28 @@ jobs:
       - name: Every notebook runs clean in a fresh kernel
         run: python3 tools/build_notebooks.py
 
+      - name: No notebook was left with uncommitted output drift
+        run: |
+          git diff --exit-code --stat -- '*.ipynb' \
+            || (echo "A notebook's output changed. Commit the rebuilt notebook." && exit 1)
+
       - name: Every promised number holds
         run: python3 tools/check_numbers.py
 
       - name: The code the pages show prints what they claim
         run: python3 tools/check_snippets.py
 
+      - name: Every page reads below grade 6
+        run: python3 tools/reading_level.py
+
+      - name: The two ladders have not drifted apart
+        run: python3 tools/check_ladder.py
+
       - name: The deployed page copies match the pages
         run: python3 tools/sync_page_copies.py --check
 
-      - name: Every page reads below grade 6
-        run: python3 tools/reading_level.py
+      - name: Every long page has the current progress rail
+        run: python3 tools/progress.py --check
 
       - name: The spine is what the course says it is
         run: python3 tools/verify_spine.py data/bank.csv

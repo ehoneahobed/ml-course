@@ -1,15 +1,15 @@
 """check_my_table.py
 
-The gate between Band 0 and Band 1.
+The gate between Step 0 and Step 1.
 
-A learner signs up their own table in Band 0 and carries it through all eight
-bands after it. A table that is too small, too big, or has no answer worth
-guessing will not fail today. It will fail in Band 3, after the learner has put
-a fortnight into it, and they will think the failure is theirs.
+A learner signs up their own table in Step 0 and carries it through every step
+after it. A table that is too small, too big, or has no answer worth guessing
+will not fail today. It will fail four steps in, after they have put a fortnight
+into it, and they will think the failure is theirs.
 
 So this checks the table before that happens.
 
-Four of the five tests are mechanical. The fifth is about permission, which no
+Five of the six tests are mechanical. The sixth is about permission, which no
 script can check, so it asks you to say it out loud instead.
 
 Run from the repo root:
@@ -69,7 +69,7 @@ def main():
          f"Between {MIN_ROWS} and {MAX_ROWS:,} rows",
          f"you have {len(df):,}" + (
              ". Too few to learn anything from." if len(df) < MIN_ROWS else
-             ". Too many for a laptop in Band 3. Cut it down." if len(df) > MAX_ROWS else ""))
+             ". Too many for a plain laptop later on. Cut it down." if len(df) > MAX_ROWS else ""))
 
     if target not in df.columns:
         test(False, f"A column called '{target}'",
@@ -95,7 +95,7 @@ def main():
     elif distinct > 20:
         test(False, "At least two different answers to guess between",
              f"'{target}' has {distinct} different values. That is a number to "
-             "predict, not an answer to choose. Bands 0 to 5 need two or a few.")
+             "predict, not an answer to choose. The early steps need two, or a few.")
     else:
         test(True, "At least two different answers to guess between",
              f"{distinct} values: " + ", ".join(f"{v} ({n})" for v, n in counts.head(4).items()))
@@ -145,7 +145,7 @@ def main():
         print(f"NOT YET. {failed} of {len(results)} checks did not pass. "
               "Fix them, or find a different table.\n")
         return 1
-    print(f"PASSED. All {len(results)} checks. This table can carry you to Band 8.\n")
+    print(f"PASSED. All {len(results)} checks. This table can carry you to the end.\n")
     return 0
 
 
