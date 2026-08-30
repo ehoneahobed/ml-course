@@ -43,7 +43,7 @@ print(df.shape)
 def band_00():
     return [
         md("""
-# Band 0 · The table is not the truth
+# Step 0 · The table is not the truth
 
 Run every cell from the top. Do not skip any.
 
@@ -169,7 +169,7 @@ The setup page asks you to break something on purpose. Use the empty cell below.
 def band_01():
     return [
         md("""
-# Band 1 · A rule you wrote yourself
+# Step 1 · A rule you wrote yourself
 
 Run every cell from the top. Do not skip any.
 
@@ -358,7 +358,205 @@ numbers that look fine and are wrong.
     ]
 
 
-BANDS = {"band-00": band_00, "band-01": band_01}
+def band_02():
+    return [
+        md("""
+# Step 2 · Rules the computer works out
+
+Run every cell from the top. Do not skip any.
+
+Write your predictions in this notebook **before** you run the cell below them.
+A prediction you did not write down is not a prediction.
+"""),
+        md("""
+## Part 2 · Turn your rule into a column
+
+The cell below is the health check again. Two version numbers should appear.
+"""),
+        code(PREAMBLE),
+        code(LOAD),
+        code("""
+df["said_yes_before"] = (df["poutcome"] == "success").astype(int)
+
+print(df["said_yes_before"].value_counts())
+"""),
+        code("""
+cols = ["age", "balance", "day", "campaign",
+        "pdays", "previous", "said_yes_before"]
+
+X = df[cols]
+y = (df["y"] == "yes").astype(int)
+
+print(X.shape, y.sum())
+"""),
+
+        md("""
+## Part 3 · Let it choose
+
+**Predict first.** Which column will it pick, where will it cut, and what will it score?
+
+Your hand rule got 0.8929. The lazy rule got 0.8848.
+
+> My prediction:
+"""),
+        code("""
+from sklearn.tree import DecisionTreeClassifier
+
+tree = DecisionTreeClassifier(max_depth=1, random_state=0)
+tree.fit(X, y)
+
+print(round(tree.score(X, y), 4))
+"""),
+        code("""
+from sklearn.tree import export_text
+
+print(export_text(tree, feature_names=cols))
+"""),
+        code("""
+guess = tree.predict(X)
+
+print(guess.sum())
+print(((guess == 1) & (y == 1)).sum())
+print(((guess == 1) & (y == 0)).sum())
+"""),
+        md("""
+The cell below is wrong on purpose. It prints 0.0 and does not crash. A score of
+zero cannot be true of a model that just scored 0.8929. It is comparing two
+things that are not the same kind of thing.
+
+The fix is four characters. Mended, it still ends in `.mean()` and prints 0.8929.
+"""),
+        code("""
+print((tree.predict(X) == df["y"]).mean())
+"""),
+        md("""
+> The two things that cell was comparing, and what it prints once fixed:
+
+> How the depth 1 tree compares to the rule I read in Step 1:
+"""),
+
+        md("""
+## Part 4 · One more question
+
+**Predict first.** Two questions instead of one. What score, and how many of the 521 caught?
+
+> My prediction:
+"""),
+        code("""
+tree2 = DecisionTreeClassifier(max_depth=2, random_state=0)
+tree2.fit(X, y)
+
+print(round(tree2.score(X, y), 4))
+print(export_text(tree2, feature_names=cols))
+"""),
+        code("""
+guess2 = tree2.predict(X)
+
+print(guess2.sum())
+print(((guess2 == 1) & (y == 1)).sum())
+print(((guess2 == 1) & (y == 0)).sum())
+"""),
+        code("""
+older = (df["said_yes_before"] == 0) & (df["age"] > 60.5)
+
+print(older.sum())
+print(y[older].sum())
+"""),
+        code("""
+yes_before = df["said_yes_before"] > 0.5
+old = df["age"] > 60.5
+rich = df["balance"] > 10537.5
+
+print((~yes_before & ~old).sum(), (~yes_before & old).sum())
+print((yes_before & ~rich).sum(), (yes_before & rich).sum())
+"""),
+        md("""
+> Why the tree said no to a group that is one in three yes:
+"""),
+
+        md("""
+## Part 5 · Take the lid off
+
+**Predict first.** No limit on the number of questions. What will it score?
+
+> My prediction:
+"""),
+        code("""
+big = DecisionTreeClassifier(random_state=0)
+big.fit(X, y)
+
+print(round(big.score(X, y), 4))
+print(big.get_n_leaves())
+print(big.tree_.max_depth)
+"""),
+        code("""
+guess3 = big.predict(X)
+
+print(((guess3 == 1) & (y == 1)).sum())
+print(((guess3 == 1) & (y == 0)).sum())
+"""),
+        md("""
+> Why I do not believe that 0.9998. Do not look anything up. Step 3 opens by
+> asking you to read this back.
+"""),
+
+        md("""
+## Part 6 · Change the money
+
+**Predict first.** Same table, but every balance is in cents instead of euros,
+so a hundred times bigger. What happens to the tree, and to its score?
+
+> My prediction:
+"""),
+        code("""
+X_cents = X.copy()
+X_cents["balance"] = X_cents["balance"] * 100
+
+cents_tree = DecisionTreeClassifier(max_depth=2, random_state=0)
+cents_tree.fit(X_cents, y)
+
+print(round(cents_tree.score(X_cents, y), 4))
+print(export_text(cents_tree, feature_names=cols))
+"""),
+        md("""
+### Now hand it a column of words
+
+This is the whole of Step 4, in one error message.
+"""),
+        code("""
+try:
+    DecisionTreeClassifier().fit(df[["age", "job"]], y)
+except ValueError as error:
+    print("ValueError:", error)
+"""),
+
+        md("""
+## Part 7 · Your own table, your own tree
+
+No code is given here. Use the table you signed up in Step 0.
+
+**Use new names.** `mine`, not `df`. `my_X` and `my_y`, not `X` and `y`.
+
+Every column you hand it must be numbers. For a words column with two answers,
+compare to one of them first and then convert, the way you did in Part 2:
+`mine["new"] = (mine["old"] == "yes").astype(int)`. Calling `.astype(int)` on the
+words themselves gives you the ValueError from Part 6. A column with more than
+two answers goes on a list for Step 4.
+
+The cells below start with a `#`. That marks the rest of the line as a note for a
+human, so Python skips it and the cell does nothing. Delete the `#` and write
+your own code in its place.
+
+> The columns I chose, and why I left the others out:
+"""),
+        code("# mine = pd.read_csv(...)\n"),
+        code("# my_X and my_y go here\n"),
+        code("# my depth 2 tree goes here\n"),
+        code("# the four leaf counts, which must add up to len(mine)\n"),
+    ]
+
+
+BANDS = {"band-00": band_00, "band-01": band_01, "band-02": band_02}
 
 
 def build(name, make_cells):

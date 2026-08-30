@@ -21,7 +21,7 @@ purpose and watching it fail.
 | **Part one** | *Judgement, and getting data into shape* | |
 | 0 | The table is not the truth | built, reviewed twice |
 | 1 | A rule you wrote yourself | built, reviewed twice |
-| 2 | A model that writes its own rules | question written |
+| 2 | Rules the computer works out | built, reviewed twice |
 | 3 | The split, and the lie | question written |
 | 4 | The model will not take your table | question written |
 | 5 | Columns you make yourself | question written |
@@ -85,6 +85,7 @@ Building all twenty-five first throws that information away.
     setup.html                   the on-ramp: install Python, run a first cell
     band-00.ipynb                the learner's notebook, generated, with outputs
     band-01.ipynb
+    band-02.ipynb
     bands/band-00/band-00.html   the band's pages
     data/bank.csv                the spine: UCI Bank Marketing, 4,521 rows
     data/bank-names.txt          what the people who made it wrote about it
@@ -98,6 +99,7 @@ Building all twenty-five first throws that information away.
     python3 tools/build_notebooks.py                      # must run clean
     python3 tools/check_numbers.py                        # prose against data
     python3 tools/check_snippets.py                       # code against its claimed output
+    python3 tools/sync_page_copies.py --check             # deployed copies match the pages
     python3 tools/reading_level.py                        # grade 6 ceiling
     python3 tools/verify_spine.py data/bank.csv           # the spine's claims
     python3 tools/check_my_table.py FILE COLUMN --i-may-use-this
@@ -113,7 +115,7 @@ ran out of order. Any error or anything written to stderr fails the build.
 **check_numbers.py** computes every number the pages promise, then looks for it
 in the prose. It fails in both directions: when the data stops producing a
 number, and when somebody edits the number out of a page. It covers the two band
-pages and the home page: 62 numbers in total.
+pages and the home page: 89 numbers in total.
 
 **check_snippets.py** executes the code the pages show and compares the output
 to what the page claims appears on screen. It exists because of a real mistake:
@@ -157,8 +159,13 @@ are fixed. These are the ones that are not:
 7. No page explains what a README is until Step 0's Part 8, after the word has
    already been used.
 8. The AST checker that would mechanically enforce the per-step Python
-   vocabulary does not exist. Both of the worst faults found so far would have
-   been caught by it automatically.
+   vocabulary does not exist. Every one of the worst faults found so far would
+   have been caught by it automatically, including Step 2 shipping `try`/`except`
+   and `export_text` unexplained until a reviewer caught them.
+9. Steps 0 and 1 were written when the course had nine bands and called them
+   bands. The prose now says Step everywhere, but the file names are still
+   `band-00`, `band-01`, `band-02`. Step 2 carries a note explaining that;
+   renaming the files would break every link.
 
 ### Two rules learned by getting them wrong
 
@@ -178,6 +185,22 @@ Static. No build step.
 2. In Vercel, import it. Framework preset **Other**, build command empty,
    output directory `.`.
 3. `vercel.json` handles clean URLs, so `/bands/band-00` serves the band.
+
+`.vercelignore` keeps the notebooks, tools and docs off the public site, so the
+deployed pages are the reading material only. Learners get the notebooks from
+the GitHub download, which is what `setup.html` Part 6 tells them to do.
+
+### The trap in cleanUrls, and the checker for it
+
+With `cleanUrls` on, a folder containing an `index.html` is served from that
+file in preference to any rewrite rule. So `bands/band-NN/index.html` must stay
+a byte-for-byte copy of the page beside it, or the live site quietly serves a
+stale page while every check in this repo passes, because the checks all read
+`band-NN.html`.
+
+That happened once: the copies still said "Band 0 of 9" a whole rename after the
+pages had become "Step 0 of 27". `tools/sync_page_copies.py` now writes the
+copies, and `--check` fails the build when they drift.
 
 ## Why the notebooks sit at the repo root
 

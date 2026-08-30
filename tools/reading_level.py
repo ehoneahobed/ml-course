@@ -24,8 +24,16 @@ def syll(w):
 args = sys.argv[1:] or ["*.html", "bands/*/*.html"]
 tw = ts = ty = 0
 over = []
+seen = set()
 for f in sorted(sum((glob.glob(a) for a in args), [])):
     s = open(f, encoding="utf-8").read()
+    # bands/band-NN/index.html is a byte-for-byte copy of the page beside it,
+    # kept for the host's clean URLs. Measuring it twice would flatter the
+    # overall figure and hide a page that had drifted over the ceiling.
+    fingerprint = hash(s)
+    if fingerprint in seen:
+        continue
+    seen.add(fingerprint)
     s = re.sub(r'<(script|style|svg|pre|nav|thead)\b.*?</\1>', '', s, flags=re.S)
     s = re.sub(r'<table\b.*?</table>', '', s, flags=re.S)
     txt = re.sub(r'<[^>]+>', ' ', s)

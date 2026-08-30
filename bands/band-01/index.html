@@ -1,0 +1,757 @@
+<title>Step 1 · A Rule You Wrote Yourself</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root{
+    --ground:#F1F2EC;--surface:#F8F9F4;--ink:#181F1C;--muted:#5C6660;
+    --rule:#D2D6C9;--rule-soft:#E3E6DC;--accent:#1F5B5E;--accent-soft:#DCE7E4;
+    --warn:#A03B1D;--warn-soft:#F5E6DE;--good:#3F6B36;--good-soft:#E2ECDA;
+    --code-bg:#EAECE3;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+      --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+      --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+      --code-bg:#1E2522;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+    --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+    --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+    --code-bg:#1E2522;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ground);color:var(--ink);font-family:var(--body);
+    font-size:17.5px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:700px;margin:0 auto;padding:0 26px 120px}
+  .mast{padding:60px 0 30px;border-bottom:2px solid var(--ink)}
+  .kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.5vw,50px);
+    line-height:1.03;letter-spacing:-.02em;margin:14px 0 0;text-wrap:balance}
+  .standfirst{font-size:19px;color:var(--muted);margin:14px 0 0}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:18px 0 0;
+    display:flex;gap:18px;flex-wrap:wrap}
+
+  .part{padding-top:52px}
+  .part-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:18px}
+  .part-line{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+  .beat{color:var(--accent);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.3vw,31px);
+    line-height:1.14;letter-spacing:-.015em;margin:8px 0 0;text-wrap:balance}
+  h3{font-family:var(--display);font-weight:600;font-size:18px;margin:28px 0 8px}
+  p{margin:0 0 15px}
+  ul,ol{margin:0 0 15px;padding-left:22px}
+  li{margin-bottom:8px}
+  strong{font-weight:600}
+
+  pre{background:var(--code-bg);border-radius:4px;padding:15px 17px;overflow-x:auto;
+    margin:16px 0;border:1px solid var(--rule-soft)}
+  pre code{font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);background:none;padding:0}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1.5px 5px;border-radius:3px}
+
+  .see,.iff,.note,.bug{border-radius:4px;padding:16px 18px;margin:18px 0;font-size:16.5px}
+  .see{background:var(--good-soft);border-left:3px solid var(--good)}
+  .iff{background:var(--warn-soft);border-left:3px solid var(--warn)}
+  .note{background:var(--surface);border:1px solid var(--rule)}
+  .bug{background:var(--surface);border:1px dashed var(--warn)}
+  .lbl{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;display:block;margin-bottom:7px}
+  .see .lbl{color:var(--good)}
+  .iff .lbl{color:var(--warn)}
+  .note .lbl{color:var(--accent)}
+  .bug .lbl{color:var(--warn)}
+  .see p:last-child,.iff p:last-child,.note p:last-child,.bug p:last-child,
+  .see ul:last-child,.note ol:last-child,.note ul:last-child{margin-bottom:0}
+
+  .words{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:18px 0;margin:20px 0}
+  .words dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;margin:0;font-size:16.5px}
+  .words dt{font-family:var(--display);font-weight:600;font-size:15.5px;padding-top:2px}
+  .words dd{margin:0}
+
+  .steps{counter-reset:s;padding-left:0;list-style:none}
+  .steps > li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:26px}
+  .steps > li::before{content:counter(s);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-weight:600;font-size:14px;color:var(--accent);
+    background:var(--accent-soft);width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center}
+
+  .qs{padding-left:0;list-style:none;counter-reset:q}
+  .qs li{counter-increment:q;padding:15px 0;border-bottom:1px solid var(--rule-soft)}
+  .qs li::before{content:"Q" counter(q);font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px}
+  .qs li.marked{background:var(--warn-soft);border-left:3px solid var(--warn);
+    padding-left:16px;padding-right:16px;border-radius:4px;border-bottom:none;margin:8px 0}
+  .qs li.marked::before{content:"The one that counts";color:var(--warn)}
+
+  details{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:16px 18px;margin:22px 0}
+  summary{font-family:var(--display);font-weight:600;font-size:16px;cursor:pointer;color:var(--accent)}
+  details[open] summary{margin-bottom:12px}
+  details ol{margin-bottom:0}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .tier{border-top:1px solid var(--rule);padding:16px 0}
+  .tier h3{margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+  .tier h3 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+
+  .exit{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:24px 26px;margin-top:36px}
+  .exit h2{margin-top:0;font-size:25px}
+  .end{margin-top:52px;border-top:2px solid var(--ink);padding-top:20px;
+    font-family:var(--mono);font-size:12px;color:var(--muted)}
+  @media (max-width:600px){
+    body{font-size:16.5px}.wrap{padding:0 18px 80px}
+    .words dl{grid-template-columns:1fr;gap:2px}
+    .words dt{padding-top:10px}
+  }
+</style>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Step 1</div>
+  <h1>A rule you wrote yourself</h1>
+  <p class="standfirst">You will write a rule by hand. Then you will find out if it is any good.</p>
+  <div class="meta"><span>About 2 hours</span><span>9 parts</span><span>No model yet</span></div>
+</header>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Read this first</span><span>3 min</span></div>
+    <h2>What this step gives you</h2>
+  </div>
+
+  <p>By the end of this step you will be able to hear anybody say <em>my model is 94% accurate</em> and know, immediately, that they have told you nothing. You will know the two questions that turn that sentence into a fact, and you will have asked them of your own work first.</p>
+
+  <p>You will also have made a prediction machine. Not a model. A rule, written by you, in words, that takes a row of a table and guesses an answer. It is the simplest possible version of the thing this whole course is about, and you will build it in an afternoon.</p>
+
+  <h3>Why you write the rule by hand</h3>
+  <p>Almost every course starts by handing you a model. You type one line, a number appears, and you have no way of knowing whether that number is good, bad or meaningless.</p>
+  <p>If you write the rule yourself, you know exactly what it does, because you decided. So when you score it, the score is the only new thing in the room. That is the only way to learn what a score actually is.</p>
+  <p>In Step 2 a model does this for you, and by then you will know what it is doing for you and why it is not magic.</p>
+
+  <h3>What you actually do, in order</h3>
+  <ol>
+    <li>Guess ten things on paper, twice, two different ways, and count.</li>
+    <li>Open the same table you met in Step 0 and count the answers in it.</li>
+    <li>Build the laziest rule there is and score it. This number is the one everything else has to beat.</li>
+    <li>Read a rule somebody else wrote, and work out what it believes about people.</li>
+    <li>Score it two ways, because one way is not enough.</li>
+    <li>Change one thing in it, and watch the score go down while the rule gets better. This is the part people remember.</li>
+    <li>Write your own rule on your own table, with no help and no answer given.</li>
+  </ol>
+
+  <h3>What you need before you start</h3>
+  <p>Step 0 finished, including the table of your own that you signed up in Part 7 of it. If you skipped that, go back. This band asks you to use it.</p>
+  <p>You will write code in this step, but not much, and never before you have read and run the same idea first.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 0</span><span class="beat">Unplug</span><span>15 min</span><span>Away from the screen</span></div>
+    <h2>Guess ten times, two ways</h2>
+  </div>
+
+  <p><strong>Read this whole part first.</strong> Then go and do it with a pen, away from the laptop. It takes about ten minutes.</p>
+
+  <p>You are about to build a prediction machine on paper, score it, and then discover something about the score that most people never find out.</p>
+
+  <h3>Set it up</h3>
+  <p>Draw four columns on a page: <strong>name</strong>, <strong>clue</strong>, <strong>my guess</strong>, <strong>truth</strong>.</p>
+  <p>Now think of ten people you know well. Write their names down the first column.</p>
+  <p>Pick something about them that has only two answers. Do they drink tea, yes or no. Do they own a car, yes or no. Anything with two answers where you know the truth for all ten.</p>
+  <p>Fill in the <strong>truth</strong> column for all ten. Then fold the page over so you cannot see that column, or cover it with a book.</p>
+
+  <h3>Round one: use a clue</h3>
+  <p>Pick one clue. Just one. Their age, or where they live, or their job. Write it in the <strong>clue</strong> column for each person.</p>
+  <p>Now make a rule out of it, in words, and write the rule at the top of the page. Something like: <em>if they are over 40, I say yes.</em></p>
+  <p>Follow your own rule for all ten and fill in <strong>my guess</strong>. Follow it even when you think it is about to be wrong. That is the point of having a rule.</p>
+  <p>Uncover the truth column. Count how many you got right, out of ten. That is your <strong>clue score</strong>.</p>
+
+  <h3>Round two: do not think at all</h3>
+  <p>Count how many of your ten drink tea. Count how many do not. Take whichever group is bigger, and write that same answer for all ten people.</p>
+  <p>Count how many that got right, out of ten. That is your <strong>lazy score</strong>.</p>
+
+  <div class="note">
+    <span class="lbl">A worked example, so you know what this looks like</span>
+    <p>Say seven of my ten drink tea. My clue is age, and my rule is: over 40 means tea.</p>
+    <p>My rule gets 6 out of 10. I feel quite good about that, because I invented it.</p>
+    <p>Then I write tea for all ten people. That gets 7 out of 10, because seven of them drink tea.</p>
+    <p>My rule, which I thought about, lost to a rule that thought about nothing.</p>
+  </div>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>Two scores on your paper, both out of ten, and a rule written in words at the top of the page.</p>
+    <p><strong>Your lazy score must equal the size of the bigger group.</strong> If six of your ten drink tea and you wrote tea ten times, your lazy score is exactly 6. It can never be below 5, because the bigger group is always at least half.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If your lazy score came out below 5</span>
+    <p>You wrote down the smaller group. Cross it out and do that round again with the other answer.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Now write one line, and keep the page</span>
+    <p>Which score was higher, and by how many?</p>
+    <p>If the lazy score won, you have just found the thing this step is about, on paper, before touching a computer.</p>
+    <p>If your clue won, note the gap. With only ten people a gap of one or two is luck, not skill. Part 3 shows you the same contest with 4,521 people, where luck runs out.</p>
+    <p>Either way, keep the page. The last line of this step asks you to put it next to what your laptop produced.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 1</span><span class="beat">Words</span><span>5 min</span></div>
+    <h2>Words to know</h2>
+  </div>
+
+  <p>Five words. Read them once. Then write each one in your own words in your notebook.</p>
+
+  <div class="words">
+    <dl>
+      <dt>Row</dt><dd>One line in the table. One person, one sale, one day.</dd>
+      <dt>Column</dt><dd>One thing you know about every row. Age is a column.</dd>
+      <dt>Target</dt><dd>The column you want to guess. In this file it is called <code>y</code>.</dd>
+      <dt>Rule</dt><dd>A test you can run on a row that gives you a guess.</dd>
+      <dt>Baseline</dt><dd>The score you get by not thinking at all. Your rule has to beat it.</dd>
+    </dl>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Do this now</span>
+    <p>Write your five lines. Do not copy mine. If you cannot write one in your own words, you do not know it yet, and Part 2 will feel harder than it is.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 2</span><span class="beat">Run</span><span class="beat">Investigate</span><span>25 min</span></div>
+    <h2>Look at the table first</h2>
+  </div>
+
+  <p>Open <code>band-01.ipynb</code>, in the course folder. Run the cells from the top. Do not skip any.</p>
+  <div class="iff">
+    <span class="lbl">If JupyterLab is not open in your browser</span>
+    <p>It does not stay running. You start it fresh every time you sit down to work, and after a break it will be gone.</p>
+    <p>Open a terminal the way Part 4 of the setup page shows. Move into the course folder the way Part 6 shows. Then type <code>jupyter lab</code> and press Enter.</p>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <p><strong>Load the file.</strong></p>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("data/bank.csv", sep=";")
+
+print(df.shape)</code></pre>
+      <p>Four small things are happening. Read them once now. You will see all four in every step from here on.</p>
+      <ul>
+        <li><code>import pandas as pd</code> brings in pandas, the library that handles tables, and gives it the short name <code>pd</code> so you do not have to type the whole word. Every notebook in this course starts with this line.</li>
+        <li><code>pd.read_csv</code> means ask pandas to read a file of this kind. CSV is the plainest way to save a table.</li>
+        <li><code>sep=";"</code> tells it that this file separates its columns with a semicolon. Most files use a comma, so most of the time you leave this off. Leave it off here and all 17 columns get squashed into one.</li>
+        <li><code>df</code> is the name we are giving the table. It is short for data frame, which is what pandas calls a table. Everybody in this field calls it <code>df</code>, so you may as well start now.</li>
+      </ul>
+      <p>This is the same first cell you ran in Step 0, so you already know what it does.</p>
+      <p>What changes in this step: from Part 3 on, every line of code is short enough that you are meant to follow all of it. Where a line is not, the page says so and tells you to run it anyway. If a page has not excused a line, you should be able to read it, and if you cannot, that is a fault in the page rather than in you.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p><code>(4521, 17)</code></p>
+        <p>That is 4,521 rows and 17 columns. If you see <code>(4521, 1)</code> you left out the <code>sep</code>.</p>
+      </div>
+      <div class="iff">
+        <span class="lbl">If you get ModuleNotFoundError: No module named 'pandas'</span>
+        <p>Pandas is not installed where this notebook is running. Put <code>%pip install pandas</code> in a cell and run it. The <code>%</code> matters. Then restart the kernel and run from the top.</p>
+      </div>
+      <div class="iff">
+        <span class="lbl">If you get FileNotFoundError</span>
+        <p>Python looked for <code>data/bank.csv</code> and it was not there. That means JupyterLab was started somewhere other than the course folder.</p>
+        <p>Save your notebook. Close the browser tab. Go to the terminal window you started Jupyter from and press Control and C together to stop it. Then follow Part 6 of the setup page again, so your terminal is standing in the course folder, and start <code>jupyter lab</code> from there.</p>
+        <p>Do not move the notebook to a different folder to make the error go away. It will come back in the next band.</p>
+      </div>
+    </li>
+
+    <li>
+      <p><strong>Read what the file says about itself.</strong></p>
+<pre><code>print(open("data/bank-names.txt").read()[:1500])</code></pre>
+      <p>Somebody wrote notes about this data. Read them before you trust a single number.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p>Notes from a Portuguese bank. One line says the goal is to guess if a client will <strong>subscribe a term deposit</strong>.</p>
+        <p>So that is what <code>y</code> means. Not a savings account. A term deposit, which is money locked away for a fixed time. You did not have to take my word for it, and you should not have.</p>
+      </div>
+    </li>
+
+    <li>
+      <p><strong>Look at three rows.</strong></p>
+<pre><code>df.head(3)</code></pre>
+      <p>Read them. Do not skim. Each row is one phone call to one client.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p>Three rows and 17 columns. Row <code>0</code> begins <code>30  unemployed  married  primary</code>. Row <code>2</code> begins <code>35  management  single  tertiary</code>.</p>
+        <p>The last column, <code>y</code>, says <code>no</code> for all three.</p>
+        <p>If your first row is not the 30 year old, you have opened a different file. Check step 1.</p>
+      </div>
+    </li>
+
+    <li>
+      <p><strong>Count the answers.</strong></p>
+<pre><code>print(df["y"].value_counts())</code></pre>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p><code>no  4000</code> and <code>yes  521</code></p>
+        <p>So 521 people said yes. The rest said no. That is about 11 in every 100.</p>
+      </div>
+    </li>
+  </ol>
+
+  <h3>Think before you go on</h3>
+  <p>Write the answers in your notebook. One line each.</p>
+  <ul>
+    <li>How many rows say yes? How many say no?</li>
+    <li>Out of every 100 calls, roughly how many end in a yes?</li>
+    <li>If you had to guess one row's answer with no clues at all, what would you say?</li>
+  </ul>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 3</span><span class="beat">Predict</span><span class="beat">Run</span><span>15 min</span></div>
+    <h2>The lazy rule</h2>
+  </div>
+
+  <p>Here is the laziest rule there is. Say <strong>no</strong> to every single row. Never say yes. Not once.</p>
+
+  <div class="note">
+    <span class="lbl">Predict first. Write it down.</span>
+    <p>Out of 4,521 rows, how many will the lazy rule get right?</p>
+    <p>Write a number in your notebook now. Not a range. One number. You cannot get this wrong in a way that costs you anything, and writing it is the whole point.</p>
+  </div>
+
+  <p>Now build the lazy rule properly, and score it the same way you will score every rule from here on.</p>
+  <p>Two new pieces in the next cell, both worth a sentence.</p>
+  <ul>
+    <li><code>df["y"] == "yes"</code> does not give you one answer. It goes down all 4,521 rows and asks the question of each one, and hands back a column of True and False, the same height as the table. We are calling that column <code>truth</code>.</li>
+    <li><code>pd.Series(False, index=df.index)</code> makes a column of the word False, one for every row. That column <em>is</em> the lazy rule. A False on every row means I say no to this one, every time. <code>index=df.index</code> just means line it up with the table, row for row.</li>
+  </ul>
+
+<pre><code>truth = df["y"] == "yes"
+lazy = pd.Series(False, index=df.index)
+
+lazy_right = (lazy == truth).sum()
+lazy_catches = (lazy &amp; truth).sum()
+
+print(lazy_right)
+print(round(lazy_right / len(df), 4))
+print(lazy_catches)</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>4000</code>, then <code>0.8848</code>, then <code>0</code></p>
+    <p>The lazy rule gets 4,000 out of 4,521 right. That is 88.48 out of every 100. And it finds nobody at all.</p>
+  </div>
+
+  <p>Look at your prediction. Write down the gap between your number and 4,000.</p>
+
+  <div class="note">
+    <span class="lbl">This number has a name</span>
+    <p>0.8848 is your <strong>baseline</strong>. Write it at the top of a fresh page and keep it there for the rest of the step.</p>
+    <p>From now on, any rule that scores less than 0.8848 is worse than not thinking.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 4</span><span class="beat">Run</span><span class="beat">Investigate</span><span>25 min</span></div>
+    <h2>Read a rule you did not write</h2>
+  </div>
+
+  <p>You will write your own rule in Part 7. First you read one that works.</p>
+  <p>One column is called <code>poutcome</code>. The notes you read in Part 2 say it holds the outcome of the last campaign, which means what happened last time the bank called this person.</p>
+
+<pre><code>print(df["poutcome"].value_counts())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>Four groups. <code>unknown</code> has 3,705 rows. <code>failure</code> has 490. <code>other</code> has 197. <code>success</code> has 129.</p>
+  </div>
+
+  <p>Do not take my word for what <code>unknown</code> means. Check it. There is another column, <code>previous</code>, that counts how many times this person was called before.</p>
+
+<pre><code>print(df.groupby("poutcome")["previous"].mean().round(2))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>unknown</code> is <code>0.0</code>. The other three are near 3.</p>
+    <p>So <code>unknown</code> is not a lost record. Those 3,705 people had never been called before. There was no last time.</p>
+  </div>
+
+  <p>Only 129 people said yes last time. Here is the rule someone wrote:</p>
+
+<pre><code>rule = df["poutcome"] == "success"
+
+print(rule.sum())
+print(rule.dtype, len(rule))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>129</code>, then <code>bool 4521</code></p>
+    <p><code>rule</code> is a list of True and False, one for every row. True means the rule says yes.</p>
+    <p>The second line should read <code>bool 4521</code>. <code>bool</code> means the column holds only True and False. 4521 means there is one for every row.</p>
+    <p>If you see a different word, or a length of 129, you have typed an extra <code>df[</code> and <code>]</code> around it, which gives you a smaller table instead of a column of True and False. Retype the line as exactly <code>rule = df["poutcome"] == "success"</code>.</p>
+  </div>
+
+  <h3>Explain this line</h3>
+  <p>Write these in your notebook before you go on.</p>
+  <ul>
+    <li>What does <code>rule.sum()</code> count? Why does adding True and False give a number at all?</li>
+    <li>The rule says yes to 129 rows. There are 521 real yes rows. Even if all 129 were right, how many real ones must it still miss <strong>at fewest</strong>?</li>
+    <li>In plain words, what does this rule believe about people?</li>
+  </ul>
+
+  <div class="note">
+    <span class="lbl">The answer to the second one, because you cannot look it up</span>
+    <p>Python counts True as 1 and False as 0. So adding up a column of True and False gives you the number of Trues.</p>
+    <p><code>rule.sum()</code> means: how many rows did the rule say yes to. You will use that fact constantly.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">The idea under the rule</span>
+    <p>People who said yes before will say yes again. That is all it is. You could have thought of it. That is the point.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 5</span><span class="beat">Investigate</span><span>25 min</span></div>
+    <h2>Score it honestly</h2>
+  </div>
+
+  <p>Now you find out if the rule is any good. You need two numbers, not one.</p>
+
+  <ol class="steps">
+    <li>
+      <p><strong>Check the true answers.</strong> You made <code>truth</code> in Part 3.</p>
+<pre><code>print(truth.sum())</code></pre>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p><code>521</code></p>
+      </div>
+      <div class="iff">
+        <span class="lbl">If you get NameError: name 'truth' is not defined</span>
+        <p>Your kernel was restarted, or you skipped a cell. Nothing is broken. Run every cell from the top, in order, then come back here.</p>
+      </div>
+      <div class="bug">
+        <span class="lbl">One cell in this notebook is wrong on purpose</span>
+        <p>Somewhere below, a cell counts the yes rows and prints <code>0</code>. It should print 521. It does not crash. It prints a lie and moves on.</p>
+        <p>Find it and fix it. <strong>The fix is one character.</strong> When it is right, the cell still reads <code>df["y"] == "..."</code> and prints 521.</p>
+        <p>Deleting the cell does not count. Setting it equal to <code>truth</code> does not count. The point is the one character, not the number.</p>
+        <p>Then run <code>print(df["y"].unique())</code> and read what the file actually holds.</p>
+      </div>
+    </li>
+
+    <li>
+      <p><strong>Count how many the rule got right.</strong></p>
+<pre><code>rule_right = (rule == truth).sum()
+
+print(rule_right)
+print(round(rule_right / len(df), 4))</code></pre>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p><code>4037</code>, then <code>0.8929</code></p>
+      </div>
+    </li>
+
+    <li>
+      <p><strong>Count the catches and the bad calls.</strong></p>
+<pre><code>catches = (rule &amp; truth).sum()
+bad_calls = (rule &amp; ~truth).sum()
+missed = (~rule &amp; truth).sum()
+
+print(catches, bad_calls, missed)</code></pre>
+      <p>Three symbols to learn here, and you will use them for the rest of the course.</p>
+      <p>The <code>&amp;</code> means and. The <code>~</code> means not. And in Part 6 you will meet <code>|</code>, which means or. It is the tall straight line, usually above the backslash key on your keyboard, and it is not the letter l.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p><code>83 46 438</code></p>
+        <p>The rule found 83 real clients. It rang 46 people who said no. It walked past 438 people who would have said yes.</p>
+      </div>
+    </li>
+  </ol>
+
+  <p>In Part 4 you worked out the rule must miss at least 392. It missed 438. The gap is the 46 bad calls, because every bad call is one of the 129 that was not a real yes.</p>
+
+  <h3>Put the two rules side by side</h3>
+  <p>Copy this into your notebook by hand. Do not paste it.</p>
+
+  <ul>
+    <li>Lazy rule: score 0.8848. Catches 0 out of 521.</li>
+    <li>The rule you read: score 0.8929. Catches 83 out of 521.</li>
+  </ul>
+
+  <p>The rule beat the baseline by 0.0081. That is less than one point in a hundred. A month of work for that would be a bad month.</p>
+  <p>But look at the second number. The lazy rule finds nobody. The real rule finds 83 people. The bank can ring 83 clients it would never have rung.</p>
+
+  <div class="note">
+    <span class="lbl">The rule of this step</span>
+    <p>One number cannot tell you if a rule is good. Always write two: how often you were right, and how many real ones you caught.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 6</span><span class="beat">Predict</span><span class="beat">Modify</span><span>30 min</span></div>
+    <h2>Change one thing</h2>
+  </div>
+
+  <p>Some months are better than others. Run this and look at the counts.</p>
+
+<pre><code>year = ["jan", "feb", "mar", "apr", "may", "jun",
+        "jul", "aug", "sep", "oct", "nov", "dec"]
+
+for m in year:
+    rows = df[df["month"] == m]
+    print(m, len(rows), (rows["y"] == "yes").sum())</code></pre>
+
+  <p>The first line is a list of the twelve months, written out in full so you never have to work out which is which. The loop then does the same three things once for each month: take only the rows from that month, count them, and count how many of those said yes.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>Twelve lines, one per month, each with three things on it: the month, how many calls, how many said yes.</p>
+    <p><code>oct</code> is 37 yes out of 80 calls. <code>dec</code> is 9 out of 20. <code>mar</code> is 21 out of 49. <code>sep</code> is 17 out of 52.</p>
+    <p>Those four run from about a third to nearly a half. In the file as a whole it is about 11 in 100. Every other month is nowhere near.</p>
+  </div>
+
+  <p>So make the rule wider. Say yes if they said yes before, <strong>or</strong> if the call was in one of those four months.</p>
+
+  <div class="note">
+    <span class="lbl">Predict first. Write both numbers.</span>
+    <p>The old rule scored 0.8929 and caught 83.</p>
+    <p>Write down what you think the new rule will score. Then write how many it will catch. Two numbers, in your notebook, before you run the cell.</p>
+  </div>
+
+<pre><code>months = ["mar", "sep", "oct", "dec"]
+rule2 = (df["poutcome"] == "success") | (df["month"].isin(months))
+
+right2 = (rule2 == truth).sum()
+catches2 = (rule2 &amp; truth).sum()
+bad2 = (rule2 &amp; ~truth).sum()
+
+print(right2, round(right2 / len(df), 4))
+print(catches2, bad2)</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>3988 0.8821</code>, then <code>141 153</code></p>
+  </div>
+
+  <p>Read that twice.</p>
+  <p>The new rule catches 141 people. The old one caught 83. It found 58 more.</p>
+  <p>And it got fewer rows right. 3,988 instead of 4,037. That is 49 rows worse, so the score drops from 0.8929 to 0.8821. It is now below the lazy rule, which scores 0.8848.</p>
+
+  <h3>So which rule is better?</h3>
+  <p>You cannot say yet. Not from these numbers alone. It depends on what a wasted call costs, and what a won client is worth.</p>
+  <p>So put numbers on it. Pick a price for a call and a price for a client. These are made up. Say so.</p>
+
+<pre><code>call_cost = 1
+client_worth = 50
+
+narrow = catches * client_worth - rule.sum() * call_cost
+wide = catches2 * client_worth - rule2.sum() * call_cost
+
+print(narrow, wide)</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>4021 6756</code></p>
+    <p>At those two prices the wide rule wins by 2,735 euros, even though its score is worse.</p>
+  </div>
+
+  <p>Now change the two prices. Make a call cost 10 and a client worth 12. Run it again and see which rule wins.</p>
+
+  <div class="note">
+    <span class="lbl">What just happened</span>
+    <p>The better rule changed when the prices changed. The data did not move at all.</p>
+    <p>So the question was never only about the numbers in the file. Your job is to hand the bank both scores and both counts, and let them pick the prices.</p>
+  </div>
+
+  <h3>Watch me get this wrong</h3>
+  <p>The first time I wrote the wide rule, I wrote this:</p>
+
+<pre><code>rule2 = df["poutcome"] == "success" | df["month"].isin(months)</code></pre>
+
+  <p>It crashed. There is a cell in the notebook that runs it so you can read the real message for yourself.</p>
+  <p>That cell catches the error and prints it as ordinary black text, so the rest of the notebook still works. This is the one place in the course where an error does not turn the screen red. The words after <code>TypeError:</code> are exactly what you would have seen.</p>
+  <p>Python does the <code>|</code> before the <code>==</code>. So it tried to compare the word success with a list of True and False. Brackets fix it. Both sides need their own.</p>
+  <p>Then I ran the fixed version and got 0.8821. I thought I had broken something else, because the score had gone down. I spent ten minutes hunting a bug that was not there. The score really does go down. That is how this part of the step came to be written.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 7</span><span class="beat">Make</span><span>40 min</span><span>No answer given</span></div>
+    <h2>Your own rule, your own table</h2>
+  </div>
+
+  <p>This part has no code in it and no answer at the end. You have done every piece already.</p>
+  <p>Use the table you signed up in Step 0. Not the bank file.</p>
+
+  <h3>The brief</h3>
+  <p>Write one rule by hand that guesses your target column. Then score it the way you scored the bank rule.</p>
+
+  <div class="note">
+    <span class="lbl">Use new names</span>
+    <p>Call your table <code>mine</code>, not <code>df</code>. Call your rule <code>my_rule</code>, not <code>rule</code>.</p>
+    <p>If you reuse the old names, the cells above will still run and will print numbers that look fine and are wrong. That is the worst kind of wrong.</p>
+  </div>
+
+  <h3>It is done when</h3>
+  <ul>
+    <li>Your rule is written in plain words first, in your notebook, before any code.</li>
+    <li>You know your baseline. You can say it out loud without running a cell.</li>
+    <li>You have three numbers for your rule: the score, the catches, and the bad calls.</li>
+    <li>All four numbers sit in one small table in your README, with the baseline in it.</li>
+    <li>You have written one line saying who a bad call hurts, and how.</li>
+  </ul>
+
+  <div class="note">
+    <span class="lbl">Check your four numbers before you write them down</span>
+    <p>Run these three lines. They work on any table.</p>
+    <ul>
+      <li><code>print(my_catches + my_missed, my_truth.sum())</code> must print the same number twice. If not, your catches are counting rows your rule said yes to, not rows it got right.</li>
+      <li><code>print(my_catches + my_bad, my_rule.sum())</code> must print the same number twice.</li>
+      <li>Your baseline must be the share of the <strong>bigger</strong> group. If your target is yes in 20 rows out of 100, your baseline is 0.80 and not 0.20.</li>
+    </ul>
+    <p>If any of these fails, your table is wrong however good the score looks.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If your rule cannot beat the baseline</span>
+    <p>That is a real result and you should keep it. Write it down. Then try one more column and stop.</p>
+    <p>A rule that fails to beat the lazy way is worth more to you than a rule you fiddled with until the number looked good.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Working alone</span>
+    <p>Put this away for a day. Come back and read your own README cold.</p>
+    <p>Write what a stranger would ask you about it. Then answer them. That is your review, and it works better than you expect.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 8</span><span class="beat">Ship</span><span>15 min</span></div>
+    <h2>Write it up</h2>
+  </div>
+
+  <p>Your README needs five things. No more.</p>
+  <ol>
+    <li>What you are trying to guess, in one line.</li>
+    <li>Where the table came from, and who made it.</li>
+    <li>Your baseline number.</li>
+    <li>Your rule in plain words, then your three numbers.</li>
+    <li>What is wrong with all of this. Be honest. This part is not optional.</li>
+  </ol>
+
+  <p>Point five is the one people skip. It is the one that gets read.</p>
+
+  <div class="note">
+    <span class="lbl">Then show it to one person</span>
+    <p>Print your table of numbers. One page. Show it to somebody who does not code.</p>
+    <p>Ask them one question: which rule would you pay for? Write down what they say, word for word.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 9</span><span class="beat">Check</span><span>15 min</span></div>
+    <h2>Check yourself</h2>
+  </div>
+
+  <p>Six questions. Answer them in writing, in your notebook. Do not open the answers until all six are written down.</p>
+  <p>One of them counts more than the other five. You can get five right and still not pass this step.</p>
+
+  <ol class="qs">
+    <li>You load the file and forget <code>sep=";"</code>. What does <code>df.shape</code> print, and why?</li>
+    <li>A file has 900 rows. 810 of them say no. What does the lazy rule score?</li>
+    <li>Your rule says yes to 129 rows. 83 of those really said yes. How many people did you ring for nothing?</li>
+    <li class="marked">
+      <p>Your file is 88.5 out of 100 "no". You write a rule and it scores 89.3.</p>
+      <p>Your friend writes no rule at all. They answer "no" to every row.</p>
+      <p><strong>What does your friend score? And what has your extra 0.8 actually bought you?</strong></p>
+    </li>
+    <li>Why does the wide rule in Part 6 catch more people and still score worse?</li>
+    <li>Someone shows you a rule that is right 97 times in 100. What is the first thing you ask them?</li>
+  </ol>
+
+  <details>
+    <summary>Open the answers, once all six are written down</summary>
+    <ol>
+      <li><code>(4521, 1)</code>. Every row lands in one column, because the file uses a semicolon and pandas was looking for a comma. Nothing crashes.</li>
+      <li>0.90. The bigger group is the 810 no rows, and 810 out of 900 is 0.90.</li>
+      <li>46. That is 129 minus 83.</li>
+      <li><strong>Your friend scores 0.8848, or 88.5.</strong> Your extra 0.8 bought you 83 catches out of 521, and 46 wasted calls. Mark yourself right only if your answer has both parts: a number for your friend, <em>and</em> what the gap bought in catches. If you wrote that your rule is better and did not name the catches, mark it wrong. If you wrote only the friend's score, that is half.</li>
+      <li>It says yes to 294 rows instead of 129. It catches 58 more real clients and makes 107 more bad calls, so it gets 49 more rows wrong overall. Catches went up, right answers went down.</li>
+      <li>Any of these counts: what is the baseline? How many real ones did it catch? What is in the other 3?</li>
+    </ol>
+  </details>
+
+  <div class="iff">
+    <span class="lbl">If you got the marked one wrong</span>
+    <p>Do not move on. Go back to Part 3 and Part 5, and do them again with a fresh page.</p>
+    <p>Every band after this one leans on it. There is no failing here, only not yet, and this is a not yet.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Stretch</span><span>Optional</span><span>Harder</span></div>
+    <h2>If you want more</h2>
+  </div>
+
+  <div class="tier">
+    <h3><span>Bronze</span></h3>
+    <p>Find a second rule on the bank file that scores above 0.8848 <strong>and</strong> catches at least 30 of the 521. Write both numbers down.</p>
+    <p>You need the second number because the first one is easy to cheat. Try <code>df["age"] &gt; 83</code>. It scores 0.8850, so it beats the baseline. It catches 2 people. It is a useless rule with a winning score.</p>
+  </div>
+  <div class="tier">
+    <h3><span>Silver</span></h3>
+    <p>Now try <code>df["duration"] &gt; 500</code>. It catches 230 of the 521, which is far more than anything else you have built.</p>
+    <p>Then read what the notes say <code>duration</code> is. Write one line on why the bank could never use this rule to decide who to ring.</p>
+    <p>Keep that line. Step 6 is built on it.</p>
+  </div>
+  <div class="tier">
+    <h3><span>Gold</span></h3>
+    <p>Go back to the two prices in Part 6. Find the price of a call, in whole euros, at which the narrow rule starts to beat the wide one. Keep a client worth 50.</p>
+    <p>Write the sum out in full, and say what that price means in plain words.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">A warning about Gold</span>
+    <p>Once you have done Gold, you will find it hard to trust any score again without asking what it costs. Good. That is the whole point of the next four steps.</p>
+  </div>
+</section>
+
+<div class="exit">
+  <h2>Before you move on</h2>
+  <p>All four of these, or it is a not yet.</p>
+  <ol>
+    <li><strong>The thing you built.</strong> Your notebook runs from top to bottom with nothing remembered from before. In the top menu choose Kernel, then Restart Kernel and Run All Cells. Nothing should turn red. Your README has all five parts, and part five is not empty.</li>
+    <li><strong>The build log.</strong> It names one thing that broke and what fixed it. It names one guess you got wrong.</li>
+    <li><strong>Check yourself.</strong> Five of six right against the answers above, and the marked one is one of them.</li>
+    <li><strong>Explain it out loud.</strong> Record 90 seconds. Point at your baseline and say why it is there and what would go wrong without it. Do not record it twice. Watch it back tomorrow.</li>
+  </ol>
+  <p>Then take your paper from Part 0 and put it beside your table of numbers. Write one line: do they say the same thing? If your clue beat the lazy way on ten people, write down why ten people was never enough to know that.</p>
+</div>
+
+<p class="end">Step 1 of 27 &middot; Next: a model that writes its own rules</p>
+
+</div>

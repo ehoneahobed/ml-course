@@ -1,0 +1,700 @@
+<title>Step 0 · The Table Is Not the Truth</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root{
+    --ground:#F1F2EC;--surface:#F8F9F4;--ink:#181F1C;--muted:#5C6660;
+    --rule:#D2D6C9;--rule-soft:#E3E6DC;--accent:#1F5B5E;--accent-soft:#DCE7E4;
+    --warn:#A03B1D;--warn-soft:#F5E6DE;--good:#3F6B36;--good-soft:#E2ECDA;
+    --code-bg:#EAECE3;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+      --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+      --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+      --code-bg:#1E2522;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+    --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+    --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+    --code-bg:#1E2522;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ground);color:var(--ink);font-family:var(--body);
+    font-size:17.5px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:700px;margin:0 auto;padding:0 26px 120px}
+  .mast{padding:60px 0 30px;border-bottom:2px solid var(--ink)}
+  .kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.5vw,50px);
+    line-height:1.03;letter-spacing:-.02em;margin:14px 0 0;text-wrap:balance}
+  .standfirst{font-size:19px;color:var(--muted);margin:14px 0 0}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:18px 0 0;
+    display:flex;gap:18px;flex-wrap:wrap}
+
+  .part{padding-top:52px}
+  .part-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:18px}
+  .part-line{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+  .beat{color:var(--accent);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.3vw,31px);
+    line-height:1.14;letter-spacing:-.015em;margin:8px 0 0;text-wrap:balance}
+  h3{font-family:var(--display);font-weight:600;font-size:18px;margin:28px 0 8px}
+  p{margin:0 0 15px}
+  ul,ol{margin:0 0 15px;padding-left:22px}
+  li{margin-bottom:8px}
+  strong{font-weight:600}
+
+  pre{background:var(--code-bg);border-radius:4px;padding:15px 17px;overflow-x:auto;
+    margin:16px 0;border:1px solid var(--rule-soft)}
+  pre code{font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);background:none;padding:0}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1.5px 5px;border-radius:3px}
+
+  .see,.iff,.note,.bug{border-radius:4px;padding:16px 18px;margin:18px 0;font-size:16.5px}
+  .see{background:var(--good-soft);border-left:3px solid var(--good)}
+  .iff{background:var(--warn-soft);border-left:3px solid var(--warn)}
+  .note{background:var(--surface);border:1px solid var(--rule)}
+  .bug{background:var(--surface);border:1px dashed var(--warn)}
+  .lbl{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;display:block;margin-bottom:7px}
+  .see .lbl{color:var(--good)}
+  .iff .lbl{color:var(--warn)}
+  .note .lbl{color:var(--accent)}
+  .bug .lbl{color:var(--warn)}
+  .see p:last-child,.iff p:last-child,.note p:last-child,.bug p:last-child,
+  .see ul:last-child,.note ol:last-child,.note ul:last-child{margin-bottom:0}
+
+  .words{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:18px 0;margin:20px 0}
+  .words dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;margin:0;font-size:16.5px}
+  .words dt{font-family:var(--display);font-weight:600;font-size:15.5px;padding-top:2px}
+  .words dd{margin:0}
+
+  .steps{counter-reset:s;padding-left:0;list-style:none}
+  .steps > li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:26px}
+  .steps > li::before{content:counter(s);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-weight:600;font-size:14px;color:var(--accent);
+    background:var(--accent-soft);width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center}
+
+  .qs{padding-left:0;list-style:none;counter-reset:q}
+  .qs li{counter-increment:q;padding:15px 0;border-bottom:1px solid var(--rule-soft)}
+  .qs li::before{content:"Q" counter(q);font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px}
+  .qs li.marked{background:var(--warn-soft);border-left:3px solid var(--warn);
+    padding-left:16px;padding-right:16px;border-radius:4px;border-bottom:none;margin:8px 0}
+  .qs li.marked::before{content:"The one that counts";color:var(--warn)}
+
+  details{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:16px 18px;margin:22px 0}
+  summary{font-family:var(--display);font-weight:600;font-size:16px;cursor:pointer;color:var(--accent)}
+  details[open] summary{margin-bottom:12px}
+  details ol{margin-bottom:0}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .tier{border-top:1px solid var(--rule);padding:16px 0}
+  .tier h3{margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+  .tier h3 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+
+  .exit{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:24px 26px;margin-top:36px}
+  .exit h2{margin-top:0;font-size:25px}
+  .end{margin-top:52px;border-top:2px solid var(--ink);padding-top:20px;
+    font-family:var(--mono);font-size:12px;color:var(--muted)}
+  @media (max-width:600px){
+    body{font-size:16.5px}.wrap{padding:0 18px 80px}
+    .words dl{grid-template-columns:1fr;gap:2px}
+    .words dt{padding-top:10px}
+  }
+</style>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Step 0</div>
+  <h1>The table is not the truth</h1>
+  <p class="standfirst">No model in this step. Just a table, and everything that is wrong with it.</p>
+  <div class="meta"><span>About 2 hours</span><span>9 parts</span><span>Start here</span></div>
+</header>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Read this first</span><span>3 min</span></div>
+    <h2>What this step gives you</h2>
+  </div>
+
+  <p>By the end of this step you will be able to do one thing, and it is a thing most people who work with data cannot do. You will be able to <strong>open a table you have never seen before and work out what is wrong with it, before you trust a single number in it.</strong></p>
+
+  <p>That is worth saying plainly, because from the outside this step looks like it is not teaching you machine learning at all. There is no model here. You train nothing. You read code rather than write it.</p>
+
+  <h3>Why the course starts here and not with a model</h3>
+  <p>A model is a machine for finding patterns. It cannot tell whether a pattern is real. Feed it a broken table and it will find the broken pattern, print a good score, and nobody will notice for months.</p>
+  <p>In Part 3 a number is going to lie to you. It has two decimal places. It looks exactly like every number you have ever trusted. It means nothing at all. Once that has happened to you once, you check. For the rest of your working life, you check.</p>
+
+  <h3>What you actually do, in order</h3>
+  <ol>
+    <li>Sort a pile of paper, away from the screen, and meet the trick this step is about.</li>
+    <li>Open a real table of 4,521 phone calls and count what is in it.</li>
+    <li>Take an average, believe it, then find out it was nonsense.</li>
+    <li>Watch the standard tool for finding missing values report zero, on a table where one column is 82% missing.</li>
+    <li>Learn to tell a fault from a fact. This is harder than it sounds and it is mostly judgement.</li>
+    <li>Find the thing about this table that can never be fixed by anybody.</li>
+    <li>Sign up a table of your own, about something you care about, and carry it through the eight steps after this one.</li>
+  </ol>
+
+  <h3>What you need before you start</h3>
+  <p>Python and JupyterLab, on your own laptop. If you have never installed either, or do not know what they are, stop and do the <a href="/setup">setup page</a> first. It assumes you have never installed anything in your life, and it takes about an hour.</p>
+  <p>You do not need to know how to code. You will not write a line of your own until Step 1.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 0</span><span class="beat">Unplug</span><span>15 min</span><span>Away from the screen</span></div>
+    <h2>Sort a pile of paper</h2>
+  </div>
+
+  <p><strong>Read this whole part first.</strong> Then go and do it away from the laptop. It takes about ten minutes.</p>
+
+  <p>Here is why you are doing it. Later today a number on your screen is going to fool you. This is so that when it does, you have already seen the trick with your own hands, in paper you can touch. Ideas about data are slippery. Paper is not.</p>
+
+  <h3>Find the paper</h3>
+  <p>You need ten to twenty pieces of paper of the same kind. Any one of these will do:</p>
+  <ul>
+    <li>Shop receipts out of a drawer or a wallet</li>
+    <li>Old bills, invoices or bank letters</li>
+    <li>Business cards</li>
+    <li>Filled in forms of any sort</li>
+    <li>If you have none of those, use the tins and packets in your kitchen, or ten pages of any printed list</li>
+  </ul>
+
+  <h3>Then do this</h3>
+  <ol class="steps">
+    <li>
+      <p><strong>Pick one thing that all of them should have.</strong> On a receipt, the total. On a business card, the phone number. On a tin, the weight. Write down which one you picked.</p>
+    </li>
+    <li>
+      <p><strong>Make two piles.</strong> Go through them one at a time. Pile one is where that thing is written in. Pile two is where the space is empty.</p>
+    </li>
+    <li>
+      <p><strong>Now pick pile one back up.</strong> Go through it again, slowly, looking for something different this time.</p>
+      <p>You want the ones where somebody did write something in the space, but what they wrote does not mean anything. Somebody had to put something, so they put anything.</p>
+      <p>This is what that looks like: a phone number of 000 000 0000. A total of 0.00 on a receipt for something that was not free. A date of birth of 01/01/1900. The word none. A dash. The letters n slash a. A weight of 0g.</p>
+      <p>Pull those out into a third pile.</p>
+    </li>
+    <li>
+      <p><strong>Count all three piles</strong> and write the three numbers down where you will still have them in an hour.</p>
+    </li>
+  </ol>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>Three piles and three numbers, and the three numbers add up to how much paper you started with.</p>
+    <p>Pile three is usually small. Two or three out of twenty is normal. It is the one that matters.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If pile three is empty</span>
+    <p>Two possible reasons. Either you skimmed rather than read every one, or your papers all came from one careful person or one careful machine.</p>
+    <p>Go back through pile one once more, and this time read the actual value in the space rather than checking that a value is there. If it is still empty, get a different kind of paper. Bank letters and forms filled in by hand are the richest.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">What the three piles are</span>
+    <p><strong>Pile two is easy.</strong> The space is blank. A computer finds blanks all day long, and it will tell you about every one.</p>
+    <p><strong>Pile three is the whole problem.</strong> Those spaces are filled in. To a computer they look exactly like real answers. It will count them, add them up, and take averages of them, and it will never once mention it.</p>
+    <p>Nobody in pile three was lying. Somebody just needed to put something in the box. That is how almost all bad data gets made.</p>
+    <p>Keep your three numbers. In Part 3 you are going to meet pile three again, and it will have 3,705 things in it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 1</span><span class="beat">Words</span><span>5 min</span></div>
+    <h2>Words to know</h2>
+  </div>
+
+  <p>Five words. Read them once. Then write each one in your own words in your notebook.</p>
+
+  <div class="words">
+    <dl>
+      <dt>Row</dt><dd>One line in the table. One person, one sale, one day.</dd>
+      <dt>Column</dt><dd>One thing you know about every row. Age is a column.</dd>
+      <dt>Missing</dt><dd>A value nobody wrote down. The space is empty.</dd>
+      <dt>Stand-in</dt><dd>A value somebody wrote to mean "no value here". A zero, a dash, a minus one, the word unknown. It looks like data. It is not.</dd>
+      <dt>Source</dt><dd>Who collected this, when, and why. If you cannot say, that is your first finding.</dd>
+    </dl>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Do this now</span>
+    <p>Write your five lines. Stand-in is the one that matters. If you cannot write that one in your own words, read Part 0 again.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 2</span><span class="beat">Run</span><span class="beat">Investigate</span><span>20 min</span></div>
+    <h2>Open it and count</h2>
+  </div>
+
+  <p>Open <code>band-00.ipynb</code>. It sits in the course folder, in the file list down the left of JupyterLab.</p>
+  <p>If none of that means anything yet, stop and do the <a href="/setup">setup page</a> first. It takes about an hour and it assumes you have never installed anything in your life.</p>
+  <p>Then run the cells from the top. Do not skip any.</p>
+  <div class="iff">
+    <span class="lbl">If JupyterLab is not open in your browser</span>
+    <p>It does not stay running. You start it fresh every time you sit down to work, and after a break it will be gone.</p>
+    <p>Open a terminal the way Part 4 of the setup page shows. Move into the course folder the way Part 6 shows. Then type <code>jupyter lab</code> and press Enter.</p>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <p><strong>Load the file.</strong></p>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("data/bank.csv", sep=";")
+
+print(df.shape)</code></pre>
+      <p>Four small things are happening. Read them once now. You will see all four in every step from here on.</p>
+      <ul>
+        <li><code>import pandas as pd</code> brings in pandas, the library that handles tables, and gives it the short name <code>pd</code> so you do not have to type the whole word. Every notebook in this course starts with this line.</li>
+        <li><code>pd.read_csv</code> means ask pandas to read a file of this kind. CSV is the plainest way to save a table.</li>
+        <li><code>sep=";"</code> tells it that this file separates its columns with a semicolon. Most files use a comma, so most of the time you leave this off. Leave it off here and all 17 columns get squashed into one.</li>
+        <li><code>df</code> is the name we are giving the table. It is short for data frame, which is what pandas calls a table. Everybody in this field calls it <code>df</code>, so you may as well start now.</li>
+        <li>Coming up in a moment you will see <code>df["age"]</code>. That means the column called age, out of the table called df. The square brackets mean reach inside. The quotes mean this is a name I am typing, not something for Python to go and look up. The name has to match the column exactly, capital letters and all.</li>
+      </ul>
+      <p>Nothing here is yours to invent yet. You are reading working code and running it, which is the whole of Step 0. You start writing in Step 1.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p><code>(4521, 17)</code></p>
+        <p>That is 4,521 rows and 17 columns. If you see <code>(4521, 1)</code> you left out the <code>sep</code>.</p>
+      </div>
+      <div class="iff">
+        <span class="lbl">If you get ModuleNotFoundError: No module named 'pandas'</span>
+        <p>Pandas is not installed where this notebook is running. Put <code>%pip install pandas</code> in a cell and run it. The <code>%</code> matters. Then restart the kernel and run from the top.</p>
+      </div>
+      <div class="iff">
+        <span class="lbl">If you get FileNotFoundError</span>
+        <p>Python looked for <code>data/bank.csv</code> and it was not there. That means JupyterLab was started somewhere other than the course folder.</p>
+        <p>Save your notebook. Close the browser tab. Go to the terminal window you started Jupyter from and press Control and C together to stop it. Then follow Part 6 of the setup page again, so your terminal is standing in the course folder, and start <code>jupyter lab</code> from there.</p>
+        <p>Do not move the notebook to a different folder to make the error go away. It will come back in Step 1.</p>
+      </div>
+    </li>
+
+    <li>
+      <p><strong>Name the columns.</strong></p>
+<pre><code>print(list(df.columns))</code></pre>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p>Seventeen names, starting <code>age</code>, <code>job</code>, <code>marital</code>, <code>education</code>.</p>
+        <p>Read all seventeen out loud. You will meet <code>pdays</code> in Part 3 and it is the reason this step exists.</p>
+      </div>
+    </li>
+
+    <li>
+      <p><strong>Look at three rows.</strong></p>
+<pre><code>df.head(3)</code></pre>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p>Three rows and 17 columns. Row <code>0</code> begins <code>30  unemployed  married  primary</code>. Row <code>2</code> begins <code>35  management  single  tertiary</code>.</p>
+        <p>If your first row is not the 30 year old, you have opened a different file. Check step 1.</p>
+      </div>
+    </li>
+
+    <li>
+      <p><strong>Take an average that is honest.</strong></p>
+<pre><code>print(round(df["age"].mean(), 2))
+print(df["age"].min(), df["age"].max())</code></pre>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p><code>41.17</code>, then <code>19 87</code></p>
+        <p>The youngest is 19 and the oldest is 87. An average age of 41.17 sits between them and makes sense. Hold on to that feeling. Part 3 takes it away.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 3</span><span class="beat">Predict</span><span class="beat">Run</span><span>30 min</span></div>
+    <h2>The average that lies</h2>
+  </div>
+
+  <p>There is a column called <code>pdays</code>. It holds how many days ago this person was last called.</p>
+
+  <div class="note">
+    <span class="lbl">Predict first. Write it down.</span>
+    <p>These are bank clients in a campaign that ran over a year or so. Some were called before, some were not.</p>
+    <p>What do you think the average of <code>pdays</code> is? Write one number in your notebook. A rough guess is fine. Writing it is the point.</p>
+  </div>
+
+<pre><code>print(round(df["pdays"].mean(), 2))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>39.77</code></p>
+    <p>So the average client was last called about 40 days ago. That sounds fine. It is completely wrong.</p>
+  </div>
+
+  <div class="bug">
+    <span class="lbl">One cell in this notebook is wrong on purpose</span>
+    <p>Somewhere below, a cell tries to print an average and prints something that starts <code>&lt;bound method</code> instead of a number.</p>
+    <p>It does not crash. It prints a thing that looks like output.</p>
+    <p>Find it. The fix is two characters. Then write one line on what you learn from the fact that Python did not complain.</p>
+  </div>
+
+  <p>Now look at the column instead of the average.</p>
+
+<pre><code>print(df["pdays"].min(), df["pdays"].max())
+print((df["pdays"] == -1).sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>-1 871</code>, then <code>3705</code></p>
+    <p>The smallest value is minus one. You cannot be called minus one days ago. And 3,705 of the 4,521 rows hold it.</p>
+  </div>
+
+  <p>Do not guess what minus one means. Go and read.</p>
+
+<pre><code>notes = open("data/bank-names.txt").read()
+
+for line in notes.split("\n"):
+    if "pdays" in line:
+        print(line)</code></pre>
+  <p>That opens the notes file, cuts it into lines, and prints only the lines with the word pdays in them. You are not expected to be able to write that yet. You are expected to run it and read what comes back.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>A line saying that <code>-1</code> means the client was not contacted before.</p>
+    <p>So minus one is not a number of days. It is a stand-in, exactly like pile three in Part 0. Somebody had to put something in the box, and they put minus one.</p>
+  </div>
+
+  <p>Now take the average again, this time of the people it actually applies to.</p>
+
+<pre><code>called_before = df["pdays"] != -1
+
+print(called_before.sum())
+print(round(df.loc[called_before, "pdays"].mean(), 2))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>816</code>, then <code>224.87</code></p>
+    <p>The real answer is 224.87 days, not 39.77. It is more than five times bigger.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">What your 39.77 actually was</span>
+    <p>It was 816 real day counts and 3,705 minus ones, all added up and divided by 4,521.</p>
+    <p>It is not a wrong average of the right thing. It is an average of two things that have nothing to do with each other. It has no meaning at all.</p>
+    <p>Nothing warned you. The number printed. It had two decimal places. It looked like every other number you have ever trusted.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 4</span><span class="beat">Investigate</span><span>20 min</span></div>
+    <h2>Missing that is not missing</h2>
+  </div>
+
+  <p>First, one new thing you will use constantly. To see what is actually inside a column of words, attach <code>.value_counts()</code> to it.</p>
+
+<pre><code>print(df["job"].value_counts())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>A list of jobs with a count beside each, biggest first. <code>management</code> is top with 969, then <code>blue-collar</code> with 946, then <code>technician</code> with 768.</p>
+    <p>Near the bottom, <code>unknown</code> with 38. Hold that thought.</p>
+  </div>
+
+  <p>Now, pandas has a tool for finding missing values. Run it.</p>
+
+<pre><code>print(df.isna().sum().sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0</code></p>
+    <p>Zero missing values in the whole table. Every box is filled. The data is clean.</p>
+    <p>It is not clean. You already know that, because you found 3,705 stand-ins in Part 3, and this said zero.</p>
+  </div>
+
+  <p>Now count the word unknown in every column that has it. This next one is a loop. It does the same thing once for each column, and only prints when it finds something.</p>
+
+<pre><code>for name in df.columns:
+    hits = (df[name] == "unknown").sum()
+    if hits > 0:
+        print(name, hits)</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>job 38</code>, <code>education 187</code>, <code>contact 1324</code>, <code>poutcome 3705</code></p>
+    <p>That is 5,254 boxes holding the word unknown, in a table that just told you nothing was missing.</p>
+  </div>
+
+<pre><code>has_unknown = (df[["job", "education", "contact", "poutcome"]] == "unknown").any(axis=1)
+
+print(has_unknown.sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>3757</code></p>
+    <p>So 3,757 of your 4,521 rows have at least one thing nobody knew. That is five rows in every six.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">The rule of this step</span>
+    <p><code>isna()</code> finds empty boxes. It does not find lies.</p>
+    <p>Before you trust any column, look at what is actually in it. <code>value_counts()</code> for words. <code>min()</code> and <code>max()</code> for numbers. Every time.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 5</span><span class="beat">Investigate</span><span>20 min</span></div>
+    <h2>Odd is not always wrong</h2>
+  </div>
+
+  <p>You are now looking for problems, so you will start seeing them everywhere. Some of them are not problems. This part is how you tell.</p>
+
+<pre><code>print(df["balance"].min(), df["balance"].max())
+print((df["balance"] &lt; 0).sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>-3313 71188</code>, then <code>366</code></p>
+    <p>366 people have less than nothing in the bank.</p>
+  </div>
+
+  <p>Is that broken data? No. It is an overdraft. People really do owe the bank money. This one is fine.</p>
+
+<pre><code>print(df["campaign"].max())
+print((df["campaign"] &gt; 10).sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>50</code>, then <code>130</code></p>
+    <p>Somebody was rung 50 times in one campaign. 130 people were rung more than ten times.</p>
+  </div>
+
+  <p>Is that broken data? Probably not. It is probably true, and that is worse. Stop and picture the person who answered the phone on the fiftieth call.</p>
+  <p>You will build things that decide who gets rung. Write that number down now, while it still bothers you.</p>
+
+  <div class="note">
+    <span class="lbl">How to tell a fault from a fact</span>
+    <p>You cannot tell by looking at the number. Minus 3,313 and minus 1 look equally strange, and one is real.</p>
+    <p>You tell by asking what the column means, and whether the strange value could happen in the world. Minus 3,313 euros can happen. Minus 1 days cannot.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 6</span><span class="beat">Investigate</span><span>15 min</span></div>
+    <h2>The thing you cannot fix</h2>
+  </div>
+
+  <p>There is a column for the day of the month and a column for the month.</p>
+
+<pre><code>print(df["day"].min(), df["day"].max())
+print(sorted(df["month"].unique()))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>1 31</code>, then twelve short month names, in alphabetical order.</p>
+  </div>
+
+  <p>Now look for a year.</p>
+
+<pre><code>print([name for name in df.columns if "year" in name])</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>[]</code></p>
+    <p>An empty list. There is no year column. There is no date column either.</p>
+  </div>
+
+  <p>The campaign ran over more than one year. Two rows saying 5 May could be twelve months apart, and nothing in the table can tell you which came first.</p>
+  <p>So you cannot put these calls in order. You cannot ask whether the bank got better over time. You cannot split the old calls from the new ones.</p>
+
+  <div class="note">
+    <span class="lbl">This is a limitation, not a bug</span>
+    <p>You cannot fix it. There is no clever code that puts the year back.</p>
+    <p>What you do instead is write it down, in the part of your README that says what is wrong. Then anybody who reads your work knows the question you could not answer.</p>
+    <p>Half of doing this job well is saying clearly what your data cannot tell you.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 7</span><span class="beat">Make</span><span>45 min</span><span>No answer given</span></div>
+    <h2>Sign up your own table</h2>
+  </div>
+
+  <p>This part has no code in it and no answer at the end. It is also the most important thing you will do in this step, because the table you pick here is the table you carry through all eight steps after it.</p>
+
+  <h3>Find a table about something you care about</h3>
+  <p>It must be about a real thing near you. Your work, your town, your hobby, your family's business. Not a famous practice file.</p>
+  <p>Good places to look: a spreadsheet somebody at your work already keeps, an open data site run by your city or government, a sports league's published results, the export button on an app you use every day.</p>
+
+  <h3>It must pass all five of these</h3>
+  <ol>
+    <li>Between 200 and 50,000 rows. Fewer than 200 and you cannot learn anything. More than 50,000 and your laptop gets slow in Step 3.</li>
+    <li>At least four columns, not counting the one you want to guess.</li>
+    <li>One column you would like to guess, with at least two different answers in it, and at least 30 rows holding the less common answer.</li>
+    <li>You are allowed to have it. If it is about named people, somebody has to have said yes in writing.</li>
+    <li>You can open it and scroll the whole thing. If you cannot, cut it down until you can.</li>
+    <li>It is a CSV file, which means the file name ends in <code>.csv</code>. If yours is a spreadsheet ending in <code>.xlsx</code>, open it, choose File then Save As, and pick CSV from the list of formats. In Google Sheets it is File, then Download, then CSV. A CSV is the same table with the colours and the formulas stripped out, which is all you need.</li>
+  </ol>
+
+  <p>Run the checker on it. It makes six checks. Five of them it can test on its own. The sixth is the permission one, and only you can answer that, so you say it out loud by adding <code>--i-may-use-this</code> at the end.</p>
+
+  <div class="note">
+    <span class="lbl">This one does not go in a notebook</span>
+    <p>It is a terminal command. Your first terminal is busy running JupyterLab, so leave that one alone and open a second one, the same way Part 4 of the setup page shows. Then move it into the course folder the way Part 6 shows.</p>
+    <p>To fill in the path to your file without typing it, type the command up to the space, then drag your file onto the terminal window and let go. The path appears by itself.</p>
+  </div>
+
+<pre><code>python3 tools/check_my_table.py path/to/your.csv name_of_the_column_to_guess --i-may-use-this</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>Six lines, each starting <code>[ok]</code>, and then <code>PASSED. All 6 checks.</code></p>
+    <p>If any line says <code>[no]</code>, it tells you what is wrong and why it matters. Fix it or find a different table. Do not carry a failing table into Step 1.</p>
+    <p>Under the checks it prints a list headed <strong>Things to look at</strong>. That is not pass or fail. It is a head start on your three faults, and it is only a head start. It will miss some.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Do not add the flag without meaning it</span>
+    <p>The checker cannot tell whether you have permission. It takes your word.</p>
+    <p>If your table names real people, somebody has to have actually said yes, in writing, before you type that flag. If they have not, this is not the table.</p>
+  </div>
+
+  <h3>Then write the one page</h3>
+  <p>One page. Not two. It says:</p>
+  <ol>
+    <li>What each row is. One row is one what?</li>
+    <li>Where it came from, who collected it, and why they bothered.</li>
+    <li>How many rows and how many columns.</li>
+    <li>What you want to guess, and how often each answer comes up.</li>
+    <li><strong>Three things wrong with it.</strong> Named, with the number of rows affected for each.</li>
+  </ol>
+
+  <div class="iff">
+    <span class="lbl">If you cannot find three things wrong</span>
+    <p>You have not looked properly. Every real table has three. Go through the columns one at a time and run <code>value_counts()</code> or <code>min()</code> and <code>max()</code> on every single one.</p>
+    <p>If you still cannot, one of your three is this: nobody wrote down where this data came from, so you do not know what it leaves out.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Working alone</span>
+    <p>Put the one page away for a day. Come back and read it cold.</p>
+    <p>Then ask it one question: if somebody used this table to make a decision about a person, who would that decision be unfair to? Write the answer at the bottom.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 8</span><span class="beat">Ship</span><span>15 min</span></div>
+    <h2>Put it where you can find it</h2>
+  </div>
+
+  <p>Make a folder for your own work. Put three things in it.</p>
+  <ol>
+    <li>Your table, as a file. The one that passed the checker.</li>
+    <li>Your one page, as a text file called <code>README.md</code>. A README is just a plain text file saying what is in a folder. The <code>.md</code> stands for Markdown, which is plain text with a few symbols in it for headings and lists. The easiest way to make one: in JupyterLab's file list, click the plus button, choose Text File, type your page, then right click the file and rename it to <code>README.md</code>.</li>
+    <li>Your notebook, with the cells you ran to find the three faults still in it.</li>
+  </ol>
+
+  <p>Keep the notebook even though it is messy. It is proof that you looked, and in Step 1 you will want to see how you looked.</p>
+
+  <div class="note">
+    <span class="lbl">Then show it to one person</span>
+    <p>Print the one page. Show it to somebody who has never seen your table.</p>
+    <p>Ask them one question: after reading this, would you trust the table? Write down what they say, word for word.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 9</span><span class="beat">Check</span><span>15 min</span></div>
+    <h2>Check yourself</h2>
+  </div>
+
+  <p>Six questions. Answer them in writing, in your notebook. Do not open the answers until all six are written down.</p>
+  <p>One of them counts more than the other five. You can get five right and still not pass this step.</p>
+
+  <ol class="qs">
+    <li>What does <code>df.shape</code> tell you, and in what order?</li>
+    <li><code>df.isna().sum().sum()</code> prints 0. Name two ways the table could still be full of holes.</li>
+    <li>A column of prices has a minimum of 0. Is that a fault or a fact? What would you do to find out?</li>
+    <li class="marked">
+      <p>Your file has 4,521 rows. You print the average of <code>pdays</code> and get 39.8.</p>
+      <p>Then you notice 3,705 of those rows hold <code>-1</code>, and the file's notes say <code>-1</code> means the client was never called before.</p>
+      <p><strong>What was your 39.8? Say what it is an average of.</strong></p>
+    </li>
+    <li>Why is a negative bank balance fine and a negative number of days not?</li>
+    <li>The table has a day and a month but no year. Name one question you can no longer answer.</li>
+  </ol>
+
+  <details>
+    <summary>Open the answers, once all six are written down</summary>
+    <ol>
+      <li>Rows first, then columns. <code>(4521, 17)</code> is 4,521 rows and 17 columns.</li>
+      <li>Any two of: stand-in values like <code>-1</code>; the word unknown or none or n/a written in as text; a zero standing in for nothing; a made up default date. <code>isna()</code> only finds empty boxes.</li>
+      <li>You cannot tell from the number. Go and read what the column means, and ask whether a price of zero could really happen. A free item is a fact. A price nobody recorded, written as zero, is a fault.</li>
+      <li><strong>It is 816 real day counts and 3,705 minus ones, added together and divided by 4,521.</strong> It is not a wrong average of days. It is an average of two different things mixed together, so it is an average of nothing. The real figure for people who were called before is 224.87. Mark yourself right only if your answer says the 3,705 stand-ins were counted as if they were day counts. Saying only "it is wrong" or "it is too low" is not enough.</li>
+      <li>Because a person really can owe the bank money, and no event can happen minus one days ago. You judge it against what could happen in the world, not against how odd the number looks.</li>
+      <li>Any question about time order: did the campaign improve, were later calls better than earlier ones, which call came first for a client who was rung twice on the same date in different years.</li>
+    </ol>
+  </details>
+
+  <div class="iff">
+    <span class="lbl">If you got the marked one wrong</span>
+    <p>Do not move on. Go back to Part 3 and do it again with a fresh page.</p>
+    <p>Step 1 asks you to trust a score you worked out yourself. You cannot do that until you know how a number can look right and mean nothing.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Stretch</span><span>Optional</span><span>Harder</span></div>
+    <h2>If you want more</h2>
+  </div>
+
+  <div class="tier">
+    <h3><span>Bronze</span></h3>
+    <p>Go through all 17 columns of the bank file, one at a time. Use <code>value_counts()</code> on the word columns and <code>min()</code> and <code>max()</code> on the number ones.</p>
+    <p>Write a list of every column you would not trust, with the reason. You should find more than the four in Part 4.</p>
+  </div>
+  <div class="tier">
+    <h3><span>Silver</span></h3>
+    <p>The 3,705 rows with <code>pdays</code> of minus one are the same 3,705 rows where <code>poutcome</code> is unknown. Prove it in one line of code.</p>
+    <p>Then say what that tells you about how the file was built.</p>
+  </div>
+  <div class="tier">
+    <h3><span>Gold</span></h3>
+    <p>Write the sentence you would put at the top of this table if you were handing it to somebody else. One sentence, under 30 words, that stops them making the mistake you made in Part 3.</p>
+    <p>Then go and find a real table at your work or your school and write the same sentence for that one.</p>
+  </div>
+</section>
+
+<div class="exit">
+  <h2>Before you move on</h2>
+  <p>All four of these, or it is a not yet.</p>
+  <ol>
+    <li><strong>The thing you built.</strong> Your one page names three faults with a row count for each, and says who collected the data and why, or says plainly that you do not know.</li>
+    <li><strong>The build log.</strong> Your notebook still holds the cells where you looked, including the ones that found nothing.</li>
+    <li><strong>It still runs.</strong> In the top menu choose Kernel, then Restart Kernel and Run All Cells. Nothing should turn red except the cell you were told to break.</li>
+    <li><strong>Check yourself.</strong> Five of six right against the answers above, and the marked one is one of them.</li>
+    <li><strong>Your own table passes.</strong> <code>check_my_table.py</code> prints PASSED. This is the gate into Step 1 and there is no way around it.</li>
+  </ol>
+  <p>Then look at your three piles of paper from Part 0. Pile three had a name all along. It is <code>pdays</code>.</p>
+</div>
+
+<p class="end">Step 0 of 27 &middot; Next: a rule you wrote yourself</p>
+
+</div>

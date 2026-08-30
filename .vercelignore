@@ -1,0 +1,13 @@
+.github
+.venv
+venv
+__pycache__
+.ipynb_checkpoints
+.DS_Store
+context.md
+tools
+docs
+README.md
+requirements.txt
+.gitignore
+*.ipynb

@@ -32,6 +32,9 @@ jobs:
       - name: The code the pages show prints what they claim
         run: python3 tools/check_snippets.py
 
+      - name: The deployed page copies match the pages
+        run: python3 tools/sync_page_copies.py --check
+
       - name: Every page reads below grade 6
         run: python3 tools/reading_level.py
 

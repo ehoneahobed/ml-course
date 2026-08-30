@@ -111,6 +111,62 @@ def band_01():
     }
 
 
+def band_02():
+    """Step 2 trains on every row on purpose. There is no split until Step 3,
+    and the suspiciously good scores that produces are the point of the step."""
+    try:
+        from sklearn.tree import DecisionTreeClassifier
+    except ImportError:
+        print("\n  Step 2's numbers need scikit-learn and it is not installed here.")
+        print("  Install it with:  pip install -r requirements.txt")
+        print("  Skipping would be a vacuous pass, so this counts as a failure.")
+        sys.exit(2)
+    d2 = df.copy()
+    d2["said_yes_before"] = (d2["poutcome"] == "success").astype(int)
+    cols = ["age", "balance", "day", "campaign", "pdays", "previous", "said_yes_before"]
+    X, yy = d2[cols], truth.astype(int)
+
+    def fit(depth):
+        return DecisionTreeClassifier(max_depth=depth, random_state=0).fit(X, yy)
+
+    t1, t2, big = fit(1), fit(2), fit(None)
+    g1, g2, g3 = t1.predict(X), t2.predict(X), big.predict(X)
+    older = (d2["said_yes_before"] == 0) & (d2["age"] > 60.5)
+    thresh = float(t2.tree_.threshold[list(t2.tree_.feature).index(cols.index("balance"))])
+
+    return {
+        "row count": f"{len(df):,}",
+        "column count": str(df.shape[1]),
+        "rule column ones": str(int(d2["said_yes_before"].sum())),
+        "rule column zeros": f"{int((d2['said_yes_before'] == 0).sum()):,}",
+        "real yes answers": str(int(yy.sum())),
+        "shape and target, as printed": f"({len(X)}, {len(cols)}) {int(yy.sum())}",
+        "depth 1 score": f"{t1.score(X, yy):.4f}",
+        "depth 1 says yes": str(int(g1.sum())),
+        "depth 1 catches": str(int(((g1 == 1) & (yy == 1)).sum())),
+        "depth 1 bad calls": str(int(((g1 == 1) & (yy == 0)).sum())),
+        "depth 2 score": f"{t2.score(X, yy):.4f}",
+        "depth 2 says yes": str(int(g2.sum())),
+        "depth 2 bad calls": str(int(((g2 == 1) & (yy == 0)).sum())),
+        "the money cut": f"{thresh:.2f}",
+        "the money cut in cents": f"{thresh * 100:.2f}",
+        "the age cut": "60.50",
+        "older leaf size": str(int(older.sum())),
+        "older leaf yes count": str(int(yy[older].sum())),
+        "leaf sizes, drawn on paper": f"{int((d2['said_yes_before'] == 0).sum()) - int(older.sum()):,}",
+        "leaf counts, left line": f"{int((~(d2['said_yes_before'] > 0.5) & ~(d2['age'] > 60.5)).sum())} "
+                                  f"{int((~(d2['said_yes_before'] > 0.5) & (d2['age'] > 60.5)).sum())}",
+        "leaf counts, right line": f"{int(((d2['said_yes_before'] > 0.5) & ~(d2['balance'] > 10537.5)).sum())} "
+                                   f"{int(((d2['said_yes_before'] > 0.5) & (d2['balance'] > 10537.5)).sum())}",
+        "unlimited score": f"{big.score(X, yy):.4f}",
+        "unlimited leaves": str(int(big.get_n_leaves())),
+        "unlimited depth": str(int(big.tree_.max_depth)),
+        "unlimited catches": str(int(((g3 == 1) & (yy == 1)).sum())),
+        "baseline it must beat": f"{(lazy == truth).mean():.4f}",
+        "the hand rule it matched": f"{(rule == truth).mean():.4f}",
+    }
+
+
 def home():
     """The home page makes numeric promises too. Guard them the same way."""
     return {
@@ -123,7 +179,7 @@ def home():
     }
 
 
-BANDS = {"band-00": band_00, "band-01": band_01}
+BANDS = {"band-00": band_00, "band-01": band_01, "band-02": band_02}
 PAGES = {"index.html": home}
 
 

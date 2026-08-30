@@ -118,7 +118,7 @@
 <div class="wrap">
 
 <header class="mast">
-  <div class="kicker">Before Band 0</div>
+  <div class="kicker">Before Step 0</div>
   <h1>Get your laptop ready</h1>
   <p class="standfirst">You do not need to know how to code. You need a laptop, about an hour, and the willingness to type things you do not understand yet.</p>
   <div class="meta"><span>About 1 hour</span><span>8 parts</span><span>Do this once</span></div>
@@ -155,7 +155,8 @@
       <dt>Program</dt><dd>A list of instructions your laptop follows, in order, from the top.</dd>
       <dt>Python</dt><dd>The language you write those instructions in. It is the one most people doing this work use.</dd>
       <dt>Library</dt><dd>Work somebody else already did, that you are allowed to use. You install it once and then it is there.</dd>
-      <dt>Pandas</dt><dd>The library for tables. It opens a table, counts it, and does sums on it. You will use it in every band.</dd>
+      <dt>Pandas</dt><dd>The library for tables. It opens a table, counts it, and does sums on it. You will use it in every step.</dd>
+      <dt>Scikit-learn</dt><dd>The library of models. You install it under that name and then type <code>sklearn</code> to use it. Two names, one thing, and nobody warns you.</dd>
       <dt>Terminal</dt><dd>A window where you type commands instead of clicking. You will use it three times on this page and then rarely again.</dd>
       <dt>Notebook</dt><dd>A page you can write in and run code in at the same time. Yours will be called <code>band-00.ipynb</code>.</dd>
       <dt>Cell</dt><dd>One box inside a notebook. You put code in it and run it. A notebook is a stack of cells.</dd>
@@ -245,7 +246,7 @@
     <h2>Open a terminal and prove Python is there</h2>
   </div>
 
-  <p>You installed something. Now you find out whether it worked. Do not skip this. Finding out now takes two minutes. Finding out in Band 0 costs you an evening.</p>
+  <p>You installed something. Now you find out whether it worked. Do not skip this. Finding out now takes two minutes. Finding out in Step 0 costs you an evening.</p>
 
   <h3>Open the terminal</h3>
   <ul>
@@ -298,17 +299,17 @@
     <h2>Install the two things you need</h2>
   </div>
 
-  <p>Python on its own cannot open a table. You need two libraries: pandas, which handles tables, and JupyterLab, which gives you notebooks to work in.</p>
+  <p>Python on its own cannot open a table. You need three libraries. Pandas handles tables. JupyterLab gives you the notebooks you work in. Scikit-learn holds the models, which you meet in Step 2.</p>
   <p>You install libraries with a tool called pip. It came with Python. Type this one line and press Enter.</p>
 
-<pre><code>python3 -m pip install pandas jupyterlab</code></pre>
+<pre><code>python3 -m pip install pandas jupyterlab scikit-learn</code></pre>
 
   <p>On Windows, use <code>python</code> instead of <code>python3</code>.</p>
   <p>Lots of text will scroll past. That is normal. It is downloading. Wait until the typing prompt comes back.</p>
 
   <div class="see">
     <span class="lbl">You should see</span>
-    <p>Near the end, a line starting <code>Successfully installed</code> followed by a long list of names, with <code>pandas</code> and <code>jupyterlab</code> among them.</p>
+    <p>Near the end, a line starting <code>Successfully installed</code> followed by a long list of names, with <code>pandas</code>, <code>jupyterlab</code> and <code>scikit-learn</code> among them.</p>
     <p>Then the prompt comes back and waits for you again.</p>
   </div>
 
@@ -325,7 +326,7 @@
   <div class="iff">
     <span class="lbl">If it says externally-managed-environment</span>
     <p>Some Linux and Mac systems protect their own Python. Run this instead, which puts the libraries in your own space rather than the system's.</p>
-    <p><code>python3 -m pip install --user pandas jupyterlab</code></p>
+    <p><code>python3 -m pip install --user pandas jupyterlab scikit-learn</code></p>
   </div>
 
   <div class="iff">
@@ -356,7 +357,7 @@
       <p>Move the unzipped folder somewhere you will find it again. Your Documents folder is fine. Do not leave it in Downloads, because you will delete it by accident.</p>
       <div class="see">
         <span class="lbl">You should see</span>
-        <p>A folder with <code>band-00.ipynb</code> and <code>band-01.ipynb</code> inside it, and a folder called <code>data</code>, and a folder called <code>bands</code>.</p>
+        <p>A folder with <code>band-00.ipynb</code> and <code>band-01.ipynb</code> inside it, and a folder called <code>data</code>, and a folder called <code>steps</code>.</p>
       </div>
     </li>
     <li>
@@ -432,15 +433,15 @@
   </ol>
 
   <h3>How to write in a notebook</h3>
-  <p>The bands keep telling you to write things down in your notebook. Here is how, because it is not obvious.</p>
+  <p>The steps keep telling you to write things down in your notebook. Here is how, because it is not obvious.</p>
   <p>Scroll down to a text cell that says <strong>My prediction</strong>. Double click on it. It turns into an editable box, and the neat writing turns into plain text with some symbols in it. Type your answer at the end.</p>
   <p>Then hold Shift and press Enter, the same as running a cell. It turns back into neat writing with your answer in it.</p>
   <div class="see">
     <span class="lbl">You should see</span>
     <p>Your own words sitting in the notebook, in the same style as the rest of the writing.</p>
-    <p>Do that now, once, on any text cell, so you know you can. The bands will ask for it about fifteen times.</p>
+    <p>Do that now, once, on any text cell, so you know you can. The steps will ask for it about fifteen times.</p>
   </div>
-  <p>Paper works too, and for the pen and paper parts it is better. When a band says notebook, either is fine. What is not fine is answering in your head.</p>
+  <p>Paper works too, and for the pen and paper parts it is better. When a step says notebook, either is fine. What is not fine is answering in your head.</p>
 
   <h3>What you just did</h3>
   <p>You wrote nothing. You pressed two keys, and your laptop read some instructions somebody else wrote, followed them in order, and told you the answer.</p>
@@ -497,16 +498,16 @@
 
 <div class="exit">
   <h2>Before you move on</h2>
-  <p>All four, or you will lose an evening in Band 0.</p>
+  <p>All four, or you will lose an evening in Step 0.</p>
   <ol>
     <li><code>python3 --version</code> prints 3.10 or higher.</li>
     <li><code>jupyter lab</code> opens in your browser.</li>
     <li>The first cell of <code>band-00.ipynb</code> runs and prints two lines.</li>
     <li>You have made an error on purpose, read the last line, and fixed it.</li>
   </ol>
-  <p>Point four is not padding. Band 0 has a broken cell hidden in it that you are meant to find, and a course that never showed you an error would be setting you up to fail at it.</p>
+  <p>Point four is not padding. Step 0 has a broken cell hidden in it that you are meant to find, and a course that never showed you an error would be setting you up to fail at it.</p>
 </div>
 
-<p class="end">Setup &middot; Next: Band 0, where the table turns out to be lying to you</p>
+<p class="end">Setup &middot; Next: Step 0, where the table turns out to be lying to you</p>
 
 </div>

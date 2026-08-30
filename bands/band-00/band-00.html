@@ -1,4 +1,4 @@
-<title>Band 0 · The Table Is Not the Truth</title>
+<title>Step 0 · The Table Is Not the Truth</title>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
   :root{
@@ -118,21 +118,21 @@
 <div class="wrap">
 
 <header class="mast">
-  <div class="kicker">Band 0</div>
+  <div class="kicker">Step 0</div>
   <h1>The table is not the truth</h1>
-  <p class="standfirst">No model in this band. Just a table, and everything that is wrong with it.</p>
+  <p class="standfirst">No model in this step. Just a table, and everything that is wrong with it.</p>
   <div class="meta"><span>About 2 hours</span><span>9 parts</span><span>Start here</span></div>
 </header>
 
 <section class="part">
   <div class="part-head">
     <div class="part-line"><span>Read this first</span><span>3 min</span></div>
-    <h2>What this band gives you</h2>
+    <h2>What this step gives you</h2>
   </div>
 
-  <p>By the end of this band you will be able to do one thing, and it is a thing most people who work with data cannot do. You will be able to <strong>open a table you have never seen before and work out what is wrong with it, before you trust a single number in it.</strong></p>
+  <p>By the end of this step you will be able to do one thing, and it is a thing most people who work with data cannot do. You will be able to <strong>open a table you have never seen before and work out what is wrong with it, before you trust a single number in it.</strong></p>
 
-  <p>That is worth saying plainly, because from the outside this band looks like it is not teaching you machine learning at all. There is no model here. You train nothing. You read code rather than write it.</p>
+  <p>That is worth saying plainly, because from the outside this step looks like it is not teaching you machine learning at all. There is no model here. You train nothing. You read code rather than write it.</p>
 
   <h3>Why the course starts here and not with a model</h3>
   <p>A model is a machine for finding patterns. It cannot tell whether a pattern is real. Feed it a broken table and it will find the broken pattern, print a good score, and nobody will notice for months.</p>
@@ -140,18 +140,18 @@
 
   <h3>What you actually do, in order</h3>
   <ol>
-    <li>Sort a pile of paper, away from the screen, and meet the trick this band is about.</li>
+    <li>Sort a pile of paper, away from the screen, and meet the trick this step is about.</li>
     <li>Open a real table of 4,521 phone calls and count what is in it.</li>
     <li>Take an average, believe it, then find out it was nonsense.</li>
     <li>Watch the standard tool for finding missing values report zero, on a table where one column is 82% missing.</li>
     <li>Learn to tell a fault from a fact. This is harder than it sounds and it is mostly judgement.</li>
     <li>Find the thing about this table that can never be fixed by anybody.</li>
-    <li>Sign up a table of your own, about something you care about, and carry it through the eight bands after this one.</li>
+    <li>Sign up a table of your own, about something you care about, and carry it through the eight steps after this one.</li>
   </ol>
 
   <h3>What you need before you start</h3>
   <p>Python and JupyterLab, on your own laptop. If you have never installed either, or do not know what they are, stop and do the <a href="/setup">setup page</a> first. It assumes you have never installed anything in your life, and it takes about an hour.</p>
-  <p>You do not need to know how to code. You will not write a line of your own until Band 1.</p>
+  <p>You do not need to know how to code. You will not write a line of your own until Step 1.</p>
 </section>
 
 <section class="part">
@@ -261,7 +261,7 @@
 df = pd.read_csv("data/bank.csv", sep=";")
 
 print(df.shape)</code></pre>
-      <p>Four small things are happening. Read them once now. You will see all four in every band from here on.</p>
+      <p>Four small things are happening. Read them once now. You will see all four in every step from here on.</p>
       <ul>
         <li><code>import pandas as pd</code> brings in pandas, the library that handles tables, and gives it the short name <code>pd</code> so you do not have to type the whole word. Every notebook in this course starts with this line.</li>
         <li><code>pd.read_csv</code> means ask pandas to read a file of this kind. CSV is the plainest way to save a table.</li>
@@ -269,7 +269,7 @@ print(df.shape)</code></pre>
         <li><code>df</code> is the name we are giving the table. It is short for data frame, which is what pandas calls a table. Everybody in this field calls it <code>df</code>, so you may as well start now.</li>
         <li>Coming up in a moment you will see <code>df["age"]</code>. That means the column called age, out of the table called df. The square brackets mean reach inside. The quotes mean this is a name I am typing, not something for Python to go and look up. The name has to match the column exactly, capital letters and all.</li>
       </ul>
-      <p>Nothing here is yours to invent yet. You are reading working code and running it, which is the whole of Band 0. You start writing in Band 1.</p>
+      <p>Nothing here is yours to invent yet. You are reading working code and running it, which is the whole of Step 0. You start writing in Step 1.</p>
       <div class="see">
         <span class="lbl">You should see</span>
         <p><code>(4521, 17)</code></p>
@@ -283,7 +283,7 @@ print(df.shape)</code></pre>
         <span class="lbl">If you get FileNotFoundError</span>
         <p>Python looked for <code>data/bank.csv</code> and it was not there. That means JupyterLab was started somewhere other than the course folder.</p>
         <p>Save your notebook. Close the browser tab. Go to the terminal window you started Jupyter from and press Control and C together to stop it. Then follow Part 6 of the setup page again, so your terminal is standing in the course folder, and start <code>jupyter lab</code> from there.</p>
-        <p>Do not move the notebook to a different folder to make the error go away. It will come back in Band 1.</p>
+        <p>Do not move the notebook to a different folder to make the error go away. It will come back in Step 1.</p>
       </div>
     </li>
 
@@ -293,7 +293,7 @@ print(df.shape)</code></pre>
       <div class="see">
         <span class="lbl">You should see</span>
         <p>Seventeen names, starting <code>age</code>, <code>job</code>, <code>marital</code>, <code>education</code>.</p>
-        <p>Read all seventeen out loud. You will meet <code>pdays</code> in Part 3 and it is the reason this band exists.</p>
+        <p>Read all seventeen out loud. You will meet <code>pdays</code> in Part 3 and it is the reason this step exists.</p>
       </div>
     </li>
 
@@ -447,7 +447,7 @@ print(has_unknown.sum())</code></pre>
   </div>
 
   <div class="note">
-    <span class="lbl">The rule of this band</span>
+    <span class="lbl">The rule of this step</span>
     <p><code>isna()</code> finds empty boxes. It does not find lies.</p>
     <p>Before you trust any column, look at what is actually in it. <code>value_counts()</code> for words. <code>min()</code> and <code>max()</code> for numbers. Every time.</p>
   </div>
@@ -534,7 +534,7 @@ print(sorted(df["month"].unique()))</code></pre>
     <h2>Sign up your own table</h2>
   </div>
 
-  <p>This part has no code in it and no answer at the end. It is also the most important thing you will do in this band, because the table you pick here is the table you carry through all eight bands after it.</p>
+  <p>This part has no code in it and no answer at the end. It is also the most important thing you will do in this step, because the table you pick here is the table you carry through all eight steps after it.</p>
 
   <h3>Find a table about something you care about</h3>
   <p>It must be about a real thing near you. Your work, your town, your hobby, your family's business. Not a famous practice file.</p>
@@ -542,7 +542,7 @@ print(sorted(df["month"].unique()))</code></pre>
 
   <h3>It must pass all five of these</h3>
   <ol>
-    <li>Between 200 and 50,000 rows. Fewer than 200 and you cannot learn anything. More than 50,000 and your laptop gets slow in Band 3.</li>
+    <li>Between 200 and 50,000 rows. Fewer than 200 and you cannot learn anything. More than 50,000 and your laptop gets slow in Step 3.</li>
     <li>At least four columns, not counting the one you want to guess.</li>
     <li>One column you would like to guess, with at least two different answers in it, and at least 30 rows holding the less common answer.</li>
     <li>You are allowed to have it. If it is about named people, somebody has to have said yes in writing.</li>
@@ -563,7 +563,7 @@ print(sorted(df["month"].unique()))</code></pre>
   <div class="see">
     <span class="lbl">You should see</span>
     <p>Six lines, each starting <code>[ok]</code>, and then <code>PASSED. All 6 checks.</code></p>
-    <p>If any line says <code>[no]</code>, it tells you what is wrong and why it matters. Fix it or find a different table. Do not carry a failing table into Band 1.</p>
+    <p>If any line says <code>[no]</code>, it tells you what is wrong and why it matters. Fix it or find a different table. Do not carry a failing table into Step 1.</p>
     <p>Under the checks it prints a list headed <strong>Things to look at</strong>. That is not pass or fail. It is a head start on your three faults, and it is only a head start. It will miss some.</p>
   </div>
 
@@ -609,7 +609,7 @@ print(sorted(df["month"].unique()))</code></pre>
     <li>Your notebook, with the cells you ran to find the three faults still in it.</li>
   </ol>
 
-  <p>Keep the notebook even though it is messy. It is proof that you looked, and in Band 1 you will want to see how you looked.</p>
+  <p>Keep the notebook even though it is messy. It is proof that you looked, and in Step 1 you will want to see how you looked.</p>
 
   <div class="note">
     <span class="lbl">Then show it to one person</span>
@@ -625,7 +625,7 @@ print(sorted(df["month"].unique()))</code></pre>
   </div>
 
   <p>Six questions. Answer them in writing, in your notebook. Do not open the answers until all six are written down.</p>
-  <p>One of them counts more than the other five. You can get five right and still not pass this band.</p>
+  <p>One of them counts more than the other five. You can get five right and still not pass this step.</p>
 
   <ol class="qs">
     <li>What does <code>df.shape</code> tell you, and in what order?</li>
@@ -655,7 +655,7 @@ print(sorted(df["month"].unique()))</code></pre>
   <div class="iff">
     <span class="lbl">If you got the marked one wrong</span>
     <p>Do not move on. Go back to Part 3 and do it again with a fresh page.</p>
-    <p>Band 1 asks you to trust a score you worked out yourself. You cannot do that until you know how a number can look right and mean nothing.</p>
+    <p>Step 1 asks you to trust a score you worked out yourself. You cannot do that until you know how a number can look right and mean nothing.</p>
   </div>
 </section>
 
@@ -690,11 +690,11 @@ print(sorted(df["month"].unique()))</code></pre>
     <li><strong>The build log.</strong> Your notebook still holds the cells where you looked, including the ones that found nothing.</li>
     <li><strong>It still runs.</strong> In the top menu choose Kernel, then Restart Kernel and Run All Cells. Nothing should turn red except the cell you were told to break.</li>
     <li><strong>Check yourself.</strong> Five of six right against the answers above, and the marked one is one of them.</li>
-    <li><strong>Your own table passes.</strong> <code>check_my_table.py</code> prints PASSED. This is the gate into Band 1 and there is no way around it.</li>
+    <li><strong>Your own table passes.</strong> <code>check_my_table.py</code> prints PASSED. This is the gate into Step 1 and there is no way around it.</li>
   </ol>
   <p>Then look at your three piles of paper from Part 0. Pile three had a name all along. It is <code>pdays</code>.</p>
 </div>
 
-<p class="end">Band 0 of 9 &middot; Next: a rule you wrote yourself</p>
+<p class="end">Step 0 of 27 &middot; Next: a rule you wrote yourself</p>
 
 </div>

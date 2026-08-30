@@ -1,0 +1,747 @@
+<title>Step 2 · Rules the Computer Works Out</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root{
+    --ground:#F1F2EC;--surface:#F8F9F4;--ink:#181F1C;--muted:#5C6660;
+    --rule:#D2D6C9;--rule-soft:#E3E6DC;--accent:#1F5B5E;--accent-soft:#DCE7E4;
+    --warn:#A03B1D;--warn-soft:#F5E6DE;--good:#3F6B36;--good-soft:#E2ECDA;
+    --code-bg:#EAECE3;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+      --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+      --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+      --code-bg:#1E2522;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+    --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+    --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+    --code-bg:#1E2522;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ground);color:var(--ink);font-family:var(--body);
+    font-size:17.5px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:700px;margin:0 auto;padding:0 26px 120px}
+  .mast{padding:60px 0 30px;border-bottom:2px solid var(--ink)}
+  .kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.5vw,50px);
+    line-height:1.03;letter-spacing:-.02em;margin:14px 0 0;text-wrap:balance}
+  .standfirst{font-size:19px;color:var(--muted);margin:14px 0 0}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:18px 0 0;
+    display:flex;gap:18px;flex-wrap:wrap}
+
+  .part{padding-top:52px}
+  .part-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:18px}
+  .part-line{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+  .beat{color:var(--accent);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.3vw,31px);
+    line-height:1.14;letter-spacing:-.015em;margin:8px 0 0;text-wrap:balance}
+  h3{font-family:var(--display);font-weight:600;font-size:18px;margin:28px 0 8px}
+  p{margin:0 0 15px}
+  ul,ol{margin:0 0 15px;padding-left:22px}
+  li{margin-bottom:8px}
+  strong{font-weight:600}
+
+  pre{background:var(--code-bg);border-radius:4px;padding:15px 17px;overflow-x:auto;
+    margin:16px 0;border:1px solid var(--rule-soft)}
+  pre code{font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);background:none;padding:0}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1.5px 5px;border-radius:3px}
+
+  .see,.iff,.note,.bug{border-radius:4px;padding:16px 18px;margin:18px 0;font-size:16.5px}
+  .see{background:var(--good-soft);border-left:3px solid var(--good)}
+  .iff{background:var(--warn-soft);border-left:3px solid var(--warn)}
+  .note{background:var(--surface);border:1px solid var(--rule)}
+  .bug{background:var(--surface);border:1px dashed var(--warn)}
+  .lbl{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;display:block;margin-bottom:7px}
+  .see .lbl{color:var(--good)}
+  .iff .lbl{color:var(--warn)}
+  .note .lbl{color:var(--accent)}
+  .bug .lbl{color:var(--warn)}
+  .see p:last-child,.iff p:last-child,.note p:last-child,.bug p:last-child,
+  .see ul:last-child,.note ol:last-child,.note ul:last-child{margin-bottom:0}
+
+  .words{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:18px 0;margin:20px 0}
+  .words dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;margin:0;font-size:16.5px}
+  .words dt{font-family:var(--display);font-weight:600;font-size:15.5px;padding-top:2px}
+  .words dd{margin:0}
+
+  .steps{counter-reset:s;padding-left:0;list-style:none}
+  .steps > li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:26px}
+  .steps > li::before{content:counter(s);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-weight:600;font-size:14px;color:var(--accent);
+    background:var(--accent-soft);width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center}
+
+  .qs{padding-left:0;list-style:none;counter-reset:q}
+  .qs li{counter-increment:q;padding:15px 0;border-bottom:1px solid var(--rule-soft)}
+  .qs li::before{content:"Q" counter(q);font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px}
+  .qs li.marked{background:var(--warn-soft);border-left:3px solid var(--warn);
+    padding-left:16px;padding-right:16px;border-radius:4px;border-bottom:none;margin:8px 0}
+  .qs li.marked::before{content:"The one that counts";color:var(--warn)}
+
+  details{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:16px 18px;margin:22px 0}
+  summary{font-family:var(--display);font-weight:600;font-size:16px;cursor:pointer;color:var(--accent)}
+  details[open] summary{margin-bottom:12px}
+  details ol{margin-bottom:0}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .tier{border-top:1px solid var(--rule);padding:16px 0}
+  .tier h3{margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+  .tier h3 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+
+  .exit{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:24px 26px;margin-top:36px}
+  .exit h2{margin-top:0;font-size:25px}
+  .end{margin-top:52px;border-top:2px solid var(--ink);padding-top:20px;
+    font-family:var(--mono);font-size:12px;color:var(--muted)}
+  @media (max-width:600px){
+    body{font-size:16.5px}.wrap{padding:0 18px 80px}
+    .words dl{grid-template-columns:1fr;gap:2px}
+    .words dt{padding-top:10px}
+  }
+</style>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Step 2</div>
+  <h1>Rules the computer works out</h1>
+  <p class="standfirst">You hand it seven columns and let it find its own rule. What it finds first is the one you wrote by hand.</p>
+  <div class="meta"><span>About 2 hours</span><span>10 parts</span><span>Your first model</span></div>
+</header>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Read this first</span><span>3 min</span></div>
+    <h2>What this step gives you</h2>
+  </div>
+
+  <p>By the end you will have built a <strong>model</strong>, drawn it on paper, and been able to say exactly what it does. Not roughly. Exactly, question by question, the way you would explain a form.</p>
+  <p>That matters more than it sounds. Most people who use models cannot say what theirs does. They can say what it scored. You are going to be able to point at yours and read it out loud.</p>
+
+  <h3>The thing that happens in Part 3</h3>
+  <p>In Step 1 you read a rule, scored it yourself, and got 0.8929, with 83 people caught and 46 calls wasted. Step 1 said at the time that it was a rule you could have thought of.</p>
+  <p>In this step you give a computer seven columns and no instructions at all, and let it work out its own rule.</p>
+  <p>It picks that one. The same rule, to the same 83 people, with the same 46 wasted calls. Not close to it. Identical.</p>
+  <p>That is the best possible introduction to a model, and it is why Step 1 came first. A model is not a wiser thing than you. It is a very fast, very patient thing that tries every split of every column and keeps the best one.</p>
+
+  <h3>What you actually do, in order</h3>
+  <ol>
+    <li>Sort twenty objects by asking yes and no questions, on a table, with your hands.</li>
+    <li>Turn your Step 1 rule into a column of ones and zeros.</li>
+    <li>Let the computer choose its own rule, and watch it choose yours.</li>
+    <li>Let it go one level deeper, and find something you missed.</li>
+    <li>Let it go all the way down, and get a score that should worry you.</li>
+    <li>Change the units of a column, retrain, and find out something surprising about what a tree really is.</li>
+    <li>Try to hand it a column of words, and get told no. That refusal is the whole of Step 4.</li>
+  </ol>
+
+  <h3>Before you start</h3>
+  <p>Step 1 finished, including your own table. You will use the same file and the same laptop set-up.</p>
+  <p>One thing you will notice. The files are called <code>band-00.ipynb</code>, <code>band-01.ipynb</code> and so on. The steps were called bands while this was being written and the file names kept it. Same thing, and nothing you have done changes.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 0</span><span class="beat">Unplug</span><span>15 min</span><span>Away from the screen</span></div>
+    <h2>Sort twenty things by asking questions</h2>
+  </div>
+
+  <p><strong>Read this whole part first.</strong> Then do it on a table, with real objects. It takes about ten minutes and it is the only explanation of a tree you will need.</p>
+
+  <h3>Get twenty things</h3>
+  <p>Anything, as long as they are different from each other. Things off your desk. Things out of a kitchen drawer. Coins, keys, pens, fruit, cups, tins.</p>
+  <p>Now pick something you want to sort them into. Two piles. Things I would put in a bag versus things I would not. Things that are mine versus things that are not. It does not matter, as long as you know the answer for all twenty.</p>
+
+  <h3>Then do this</h3>
+  <ol class="steps">
+    <li>
+      <p><strong>Push them into one heap.</strong> Look at the heap and think of a single yes or no question you could ask about any one object. Is it made of metal. Is it bigger than my hand. Does it have writing on it.</p>
+      <p>Write your question on a piece of paper.</p>
+    </li>
+    <li>
+      <p><strong>Ask your question of every object</strong> and push the heap into two smaller heaps, yes and no.</p>
+      <p>Now look at your two heaps. You want each one to be as pure as possible. A heap that is all one answer is perfect. A heap that is half and half taught you nothing.</p>
+    </li>
+    <li>
+      <p><strong>Now do each heap again, separately.</strong> Pick a new question for the left heap, and a different new question for the right heap. Split each of them into two.</p>
+      <p>Write both questions on your paper underneath the first, joined to it by lines.</p>
+    </li>
+    <li>
+      <p><strong>Stop there.</strong> Three questions in total: one at the top and two underneath it. Do not go further, even though you will want to.</p>
+    </li>
+    <li>
+      <p><strong>Look at what you have drawn.</strong> One question at the top, splitting into more questions, ending in heaps. Turn the paper so it hangs downwards.</p>
+    </li>
+  </ol>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>A drawing that branches: one question, then two, then four. And at the bottom, four heaps of objects.</p>
+    <p>Count each heap. Write two numbers on each: how many things are in it, and how many of those were the answer you were looking for.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">What you just built</span>
+    <p>That drawing is a <strong>decision tree</strong>. It is upside down, with the root at the top, which is how everybody draws them and nobody explains why.</p>
+    <p>You chose your questions by looking at the heap and using judgement. In Part 3 a computer will choose its questions by trying every possible one and measuring which leaves the tidiest heaps. That is the only difference between you and it.</p>
+    <p>Keep the paper. Part 4 asks you to draw a second tree next to it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 1</span><span class="beat">Words</span><span>5 min</span></div>
+    <h2>Words to know</h2>
+  </div>
+
+  <p>Five words. Read them once, then write each in your own words in your notebook.</p>
+
+  <div class="words">
+    <dl>
+      <dt>Model</dt><dd>A set of rules a computer worked out from examples, instead of a person writing them.</dd>
+      <dt>Train</dt><dd>Show the computer the examples and let it work the rules out. It is also called fitting.</dd>
+      <dt>Split</dt><dd>One yes or no question that cuts a heap into two.</dd>
+      <dt>Leaf</dt><dd>A heap at the bottom with no more questions under it. Every leaf gives one answer.</dd>
+      <dt>Depth</dt><dd>How many questions get asked before you reach a leaf. Your paper tree from Part 0 has a depth of two.</dd>
+      <dt>Cut</dt><dd>The number a split turns on. In <code>balance &lt;= 10537.50</code> the split is the whole question, and 10537.50 is the cut. Some people say threshold. Same thing.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 2</span><span class="beat">Run</span><span>20 min</span></div>
+    <h2>Turn your rule into a column</h2>
+  </div>
+
+  <p>Open <code>band-02.ipynb</code>, in the course folder. Run the cells from the top.</p>
+
+  <div class="iff">
+    <span class="lbl">If JupyterLab is not open in your browser</span>
+    <p>It does not stay running. Open a terminal, move into the course folder, type <code>jupyter lab</code> and press Enter. Parts 4 and 6 of the setup page show you how.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">One new thing to install, once</span>
+    <p>The tree lives in a library you may not have yet. Open a second terminal, move into the course folder the way setup Part 6 shows, and run this. Use <code>python</code> instead of <code>python3</code> on Windows.</p>
+    <p><code>python3 -m pip install scikit-learn</code></p>
+    <p>You should see a line starting <code>Successfully installed</code>, or <code>Requirement already satisfied</code>, which is just as good. Then in JupyterLab choose Kernel, then Restart Kernel.</p>
+    <p>The name you install is <strong>scikit-learn</strong>. The name you type to use it is <strong>sklearn</strong>. Two names, one thing, and nobody ever warns you.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If you get ModuleNotFoundError: No module named 'sklearn'</span>
+    <p>The install did not take, or your kernel is still the old one. Put <code>%pip install scikit-learn</code> in a cell and run it. The <code>%</code> matters. Then Kernel, Restart Kernel, and run from the top.</p>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <p><strong>Load the file, the same way as before.</strong></p>
+<pre><code>import pandas as pd
+
+df = pd.read_csv("data/bank.csv", sep=";")
+
+print(df.shape)</code></pre>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p><code>(4521, 17)</code></p>
+      </div>
+    </li>
+
+    <li>
+      <p><strong>Turn your Step 1 rule into a column.</strong></p>
+      <p>In Step 1 the rule you scored was <code>df["poutcome"] == "success"</code>, which gives a column of True and False. A tree wants numbers, so put <code>.astype(int)</code> on the end. That turns every True into 1 and every False into 0.</p>
+<pre><code>df["said_yes_before"] = (df["poutcome"] == "success").astype(int)
+
+print(df["said_yes_before"].value_counts())</code></pre>
+      <p>The left hand side is new. <code>df["said_yes_before"] = ...</code> makes a brand new column in the table and fills it.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p><code>0    4392</code> and <code>1     129</code></p>
+        <p>129 ones. Those are the same 129 people your hand rule said yes to in Step 1.</p>
+      </div>
+    </li>
+
+    <li>
+      <p><strong>Choose the columns the tree is allowed to see.</strong></p>
+<pre><code>cols = ["age", "balance", "day", "campaign",
+        "pdays", "previous", "said_yes_before"]
+
+X = df[cols]
+y = (df["y"] == "yes").astype(int)
+
+print(X.shape, y.sum())</code></pre>
+      <p>Three things here.</p>
+      <ul>
+        <li><code>df[cols]</code>, with a <em>list</em> inside the brackets, gives you a smaller table: just those seven columns, all 4,521 rows. One name in brackets gives one column. A list of names gives a table.</li>
+        <li><strong><code>X</code></strong> is what the model may look at. <strong><code>y</code></strong> is the answer you want it to guess. Everybody uses those two letters, so you may as well start now.</li>
+        <li><code>y</code> holds 1 for yes and 0 for no, made with the same <code>.astype(int)</code> you used a moment ago.</li>
+      </ul>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p><code>(4521, 7) 521</code></p>
+        <p>Seven columns to look at, and 521 real yes answers to find.</p>
+      </div>
+      <div class="note">
+        <span class="lbl">Two honest notes about those seven columns</span>
+        <p><code>pdays</code> still has its 3,705 minus ones in it, from Step 0. A tree does not mind, because all it ever asks is whether a number is below some cut. Step 4 deals with them properly.</p>
+        <p><code>duration</code> is missing on purpose. It is the length of the call, so you only know it once the call has ended. Step 1's Silver task asked you to write down why the bank could never use it. Step 6 comes back to it.</p>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 3</span><span class="beat">Predict</span><span class="beat">Run</span><span>25 min</span></div>
+    <h2>Let it choose, and watch what it chooses</h2>
+  </div>
+
+  <p>You are going to allow the tree exactly one question. One split, then it must answer. It has seven columns to choose from and it may cut any of them anywhere.</p>
+
+  <div class="note">
+    <span class="lbl">Predict first. Write it down.</span>
+    <p>Which of the seven columns will it pick, and where will it cut?</p>
+    <p>Then write down what you think it will score. Your hand rule got 0.8929. The lazy rule got 0.8848.</p>
+  </div>
+
+<pre><code>from sklearn.tree import DecisionTreeClassifier
+
+tree = DecisionTreeClassifier(max_depth=1, random_state=0)
+tree.fit(X, y)
+
+print(round(tree.score(X, y), 4))</code></pre>
+
+  <p>Three new things, one line each.</p>
+  <ul>
+    <li><code>from sklearn.tree import DecisionTreeClassifier</code> brings in somebody else's work. Scikit-learn is a free library of models, and this is the tree one.</li>
+    <li><code>max_depth=1</code> means one question and then answer. <code>random_state=0</code> means do it the same way every time, so your numbers match mine.</li>
+    <li><code>tree.fit(X, y)</code> is the training. That one line is the whole of it. Everything else in this course is about whether to trust what comes out.</li>
+    <li><code>tree.score(X, y)</code> asks the tree to guess every row, then reports the share it got right. It is exactly the sum you did by hand in Step 1, right answers divided by rows, done for you in one word. That is why it sits straight beside your 0.8929.</li>
+  </ul>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.8929</code></p>
+  </div>
+
+  <p>Look at that number. Then look at Step 1's table, where you wrote your hand rule down.</p>
+
+  <p>Now find out exactly what it built.</p>
+
+<pre><code>from sklearn.tree import export_text
+
+print(export_text(tree, feature_names=cols))</code></pre>
+
+  <p><code>export_text</code> prints the tree as text. <code>feature_names=cols</code> hands it your column names, and without it the tree would call them feature_0, feature_1 and so on. It draws the tree lying on its side, using <code>|---</code> for a branch and indenting one level per question.</p>
+  <p>A line saying <code>class: 0</code> is a leaf, and the number is the answer given there. <strong>0 means no and 1 means yes</strong>, because that is what your <code>y</code> column holds.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>Two branches. <code>said_yes_before &lt;= 0.50</code> gives class 0, and above it gives class 1.</p>
+    <p>In plain words: if they said yes last time, say yes. Otherwise say no.</p>
+  </div>
+
+  <p>Now count what it caught. <code>tree.predict(X)</code> runs all 4,521 rows down the tree and hands back one answer each, a 1 or a 0, in the same order as the table. So <code>guess.sum()</code> is how many it said yes to, exactly the way <code>rule.sum()</code> worked in Step 1.</p>
+
+<pre><code>guess = tree.predict(X)
+
+print(guess.sum())
+print(((guess == 1) & (y == 1)).sum())
+print(((guess == 1) & (y == 0)).sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>129</code>, then <code>83</code>, then <code>46</code></p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Stop and take this in</span>
+    <p>Says yes to 129. Catches 83. Wastes 46 calls. Scores 0.8929.</p>
+    <p>Those are your four numbers from Step 1. Not close to them. The same four.</p>
+    <p>You were given a table and you thought about it. It was given the same table and tried every cut of every column, and it landed exactly where you did. A model is not cleverer than you. It is faster and more patient, and it never gets bored halfway through.</p>
+    <p>Write one line in your notebook: how does that make you feel about the rule you wrote in Step 1?</p>
+  </div>
+
+  <div class="bug">
+    <span class="lbl">One cell in this notebook is wrong on purpose</span>
+    <p>Somewhere below, a cell works out a score and prints <code>0.0</code>. It does not crash. A score of zero would mean the model got every single row wrong, which cannot be true of a model that just scored 0.8929.</p>
+    <p>Find it. It is comparing two things that are not the same kind of thing. Write one line on what those two things are, then fix it so it agrees with the 0.8929 above.</p>
+    <p><strong>The fix is four characters.</strong> The mended cell still ends in <code>.mean()</code> and prints <code>0.8929</code>. Replacing the whole thing with <code>tree.score(X, y)</code> does not count, because the point is seeing what the two sides were.</p>
+    <p>One thing you have not met: <code>.mean()</code> on a column of True and False gives the share that are True, because True counts as 1. So <code>(a == b).mean()</code> asks what fraction of the time a and b agreed. That is another way of writing a score, and you will use it constantly.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 4</span><span class="beat">Modify</span><span class="beat">Investigate</span><span>30 min</span></div>
+    <h2>Give it one more question</h2>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Predict first. Write two numbers.</span>
+    <p>You are about to allow it two questions instead of one. What will the score become, and how many of the 521 will it catch?</p>
+  </div>
+
+<pre><code>tree2 = DecisionTreeClassifier(max_depth=2, random_state=0)
+tree2.fit(X, y)
+
+print(round(tree2.score(X, y), 4))
+print(export_text(tree2, feature_names=cols))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.8938</code>, then a tree with four endings:</p>
+    <ul>
+      <li><code>said_yes_before &lt;= 0.50</code> then <code>age &lt;= 60.50</code> gives class 0</li>
+      <li><code>said_yes_before &lt;= 0.50</code> then <code>age &gt; 60.50</code> gives class 0</li>
+      <li><code>said_yes_before &gt; 0.50</code> then <code>balance &lt;= 10537.50</code> gives class 1</li>
+      <li><code>said_yes_before &gt; 0.50</code> then <code>balance &gt; 10537.50</code> gives class 0</li>
+    </ul>
+  </div>
+
+  <h3>Read what it found</h3>
+  <p>The second question on the yes side is about money. Among the 129 people who said yes last time, it has pulled out the ones with more than 10,537 euros in the bank and decided they will say no.</p>
+  <p>Check whether that was worth doing.</p>
+
+<pre><code>guess2 = tree2.predict(X)
+
+print(guess2.sum())
+print(((guess2 == 1) & (y == 1)).sum())
+print(((guess2 == 1) & (y == 0)).sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>125</code>, then <code>83</code>, then <code>42</code></p>
+    <p>It still catches all 83. It has stopped ringing 4 people who were never going to say yes. It kept every win and dropped four losses.</p>
+  </div>
+
+  <p>That is a real improvement and it is a small one. Write both numbers down. Nine ten-thousandths of a score, and four fewer wasted phone calls. Whether that is worth anything depends on what a phone call costs, which is the argument you had with yourself in Step 1.</p>
+
+  <h3>The split that changed nothing</h3>
+  <p>Look at the other side of the tree again. On the no side it asked whether age is over 60.5, and then answered <strong>no on both branches</strong>.</p>
+  <p>So why did it bother? Find out how many people are in each of those two heaps.</p>
+
+<pre><code>older = (df["said_yes_before"] == 0) &amp; (df["age"] &gt; 60.5)
+
+print(older.sum())
+print(y[older].sum())</code></pre>
+
+  <p><code>older</code> is a column of True and False, one per row, built the same way as your rules in Step 1. <code>y[older]</code> means take the answers column and keep only the rows where <code>older</code> is True. It lines up because <code>y</code> and <code>df</code> are still in the same row order.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>110</code>, then <code>38</code></p>
+    <p>110 people, of whom 38 said yes. That is more than one in three, in a file where the overall rate is about one in nine.</p>
+  </div>
+
+  <h3>Count all four boxes</h3>
+  <p>That was one box out of four. Here is the whole set. You will need this exact shape again on your own table in Part 7, so read it rather than just running it.</p>
+
+<pre><code>yes_before = df["said_yes_before"] &gt; 0.5
+old = df["age"] &gt; 60.5
+rich = df["balance"] &gt; 10537.5
+
+print((~yes_before &amp; ~old).sum(), (~yes_before &amp; old).sum())
+print((yes_before &amp; ~rich).sum(), (yes_before &amp; rich).sum())</code></pre>
+
+  <p>Each line of the tree becomes one True and False column, and then <code>&amp;</code> and <code>~</code> combine them into the four boxes, exactly the way you counted catches and bad calls in Step 1.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>4282 110</code>, then <code>125 4</code></p>
+    <p>Four boxes. Add them up: they must come to 4,521, because every person is in exactly one box.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">This is worth understanding properly</span>
+    <p>The tree found a group that is three times more likely than average to say yes, and then said no to all of them anyway.</p>
+    <p>It did that because 38 out of 110 is still fewer than half, and this tree gives each leaf whichever answer is commonest in it. It is being asked for one answer per heap, so it gives the safe one.</p>
+    <p>That is not a fault in the tree. It is a fault in the question we asked it. Step 9 is where you learn to ask for a chance instead of an answer, and Step 7 is where you learn to move the line. Write this leaf down. You will come back to it.</p>
+  </div>
+
+  <h3>Draw it</h3>
+  <p>On the same paper as your object tree from Part 0, draw this one by hand.</p>
+  <ul>
+    <li>Write the question at the top: <code>said_yes_before &lt;= 0.5</code>.</li>
+    <li>Two lines down to the two second questions: <code>age &lt;= 60.5</code> on the left, <code>balance &lt;= 10537.5</code> on the right.</li>
+    <li>Four boxes at the bottom. In each one write the answer it gives, and the number of people in it, from the cell you just ran.</li>
+  </ul>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>The two boxes under <code>said_yes_before &lt;= 0.5</code> holding thousands of people, and the two on the other side holding about a hundred between them. The box under <code>balance &gt; 10537.5</code> holding fewer than ten.</p>
+    <p>All four adding to 4,521. And only one of the four boxes saying yes.</p>
+    <p>If your two big heaps are on the right hand side, your branches are the wrong way round. <code>&lt;= 0.5</code> is the people who did <strong>not</strong> say yes before.</p>
+  </div>
+
+  <p>Now put it beside the tree you drew with your hands in Part 0. Same shape: one question, two questions, four boxes.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 5</span><span class="beat">Predict</span><span class="beat">Modify</span><span>20 min</span></div>
+    <h2>Take the lid off</h2>
+  </div>
+
+  <p>Two questions gave 0.8938. Now take the limit off entirely and let it ask as many questions as it likes.</p>
+
+  <div class="note">
+    <span class="lbl">Predict first. Write one number.</span>
+    <p>What will it score with no limit at all?</p>
+  </div>
+
+<pre><code>big = DecisionTreeClassifier(random_state=0)
+big.fit(X, y)
+
+print(round(big.score(X, y), 4))
+print(big.get_n_leaves())
+print(big.tree_.max_depth)</code></pre>
+
+  <p>Look at what is <em>not</em> in that first line. Last time you wrote <code>max_depth=2</code>. Leave it out and there is no limit at all: it keeps asking questions until it cannot usefully ask another. Leaving a setting out does not mean off, it means use the usual, and here the usual is as deep as you like.</p>
+  <p>Two more new things. <code>get_n_leaves()</code> has brackets because it is a job you are asking the tree to do, counting its endings. <code>tree_.max_depth</code> has none, because it is not a job, it is a fact the tree wrote down while it trained. Add brackets to it and you get the <code>&lt;bound method</code> line from Step 0.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.9998</code>, then <code>709</code>, then <code>30</code></p>
+  </div>
+
+<pre><code>guess3 = big.predict(X)
+
+print(((guess3 == 1) &amp; (y == 1)).sum())
+print(((guess3 == 1) &amp; (y == 0)).sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>520</code>, then <code>0</code></p>
+    <p>It found 520 of the 521 people who said yes, and it did not waste a single phone call.</p>
+  </div>
+
+  <p>Sit with that for a moment. It is nearly perfect. Every hard thing this course has told you is difficult, it has just done, in under a second, on a laptop.</p>
+
+  <div class="note">
+    <span class="lbl">Something is wrong and you should be able to feel it</span>
+    <p>Write down, in your own words, why you do not believe that 0.9998.</p>
+    <p>Do not look anything up. Do not ask anybody. Just write what bothers you. One or two sentences.</p>
+    <p>Here is one clue, and it is the only one you get. The tree has 709 endings for 4,521 people. Work out roughly how many people are sitting in each ending.</p>
+    <p>Keep what you wrote. The first page of Step 3 asks you to read it back.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 6</span><span class="beat">Modify</span><span>20 min</span></div>
+    <h2>Change the money and see what happens</h2>
+  </div>
+
+  <p>Your two-question tree cuts the money column at 10,537.50 euros. Suppose the bank had recorded every balance in cents instead of euros, so every number is a hundred times bigger. Nothing about any person has changed. Only the units.</p>
+
+  <div class="note">
+    <span class="lbl">Predict first, and be honest about it</span>
+    <p>Train the same tree on that table. Write down what happens to the tree, and what happens to its score.</p>
+    <p>Most people get this wrong, and getting it wrong here costs you nothing.</p>
+  </div>
+
+<pre><code>X_cents = X.copy()
+X_cents["balance"] = X_cents["balance"] * 100
+
+cents_tree = DecisionTreeClassifier(max_depth=2, random_state=0)
+cents_tree.fit(X_cents, y)
+
+print(round(cents_tree.score(X_cents, y), 4))
+print(export_text(cents_tree, feature_names=cols))</code></pre>
+
+  <p>Two new pieces in there. <code>X.copy()</code> makes a separate table holding the same things, so that changing the copy leaves <code>X</code> alone. Without it you would quietly damage the table Parts 3 to 5 were built on, and nothing would tell you. And <code>X_cents["balance"] * 100</code> multiplies all 4,521 balances at once. You do not have to go round them one at a time.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.8938</code>, and exactly the same tree, except that the money cut now reads <code>1053750.00</code> instead of <code>10537.50</code>.</p>
+    <p>Same questions, same order, same answers, same score. The cut moved to the same place in the new units.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Why nothing moved</span>
+    <p>A tree never adds, multiplies or compares one column against another. The only thing it ever asks is whether one number is below some cut.</p>
+    <p>Multiplying a column by a hundred does not change which people are below which other people. The order is untouched, so every possible cut is untouched, so the tree is untouched.</p>
+    <p>Remember this, because it is not true of every model. In Step 10 you meet one that this would completely destroy, and the contrast is the point.</p>
+  </div>
+
+  <h3>One last thing, and it is the whole of Step 4</h3>
+  <p>You gave the tree seven columns. The file has seventeen, and one of them is <code>y</code>, the answer. So there were sixteen it could have looked at. Try handing it one you left out.</p>
+
+<pre><code>try:
+    DecisionTreeClassifier().fit(df[["age", "job"]], y)
+except ValueError as error:
+    print("ValueError:", error)</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>ValueError: could not convert string to float: 'unemployed'</code></p>
+  </div>
+
+  <p>You are only running that one, not writing it, so do not worry about its shape. <code>try</code> and <code>except</code> mean: attempt this, and if it goes wrong, catch the complaint and print it as ordinary text instead of turning the screen red. It is written that way so the rest of your notebook still runs afterwards. The words after <code>ValueError:</code> are exactly what you would have seen in red.</p>
+
+  <p>There it is. The tree will not take a column of words. Not a single one.</p>
+  <p>You got around it once, by hand, for <code>poutcome</code>, using <code>.astype(int)</code> in Part 2. There are eight more columns of words in that file, and most of them have more than two answers, so that trick will not stretch.</p>
+  <p>Step 4 is nothing but this problem, solved properly.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 7</span><span class="beat">Make</span><span>40 min</span><span>No answer given</span></div>
+    <h2>Your own table, your own tree</h2>
+  </div>
+
+  <p>No code here and no answer at the end. Use the table you signed up in Step 0.</p>
+
+  <div class="note">
+    <span class="lbl">Use new names</span>
+    <p><code>mine</code>, not <code>df</code>. <code>my_X</code> and <code>my_y</code>, not <code>X</code> and <code>y</code>. If you reuse the old names the cells above will still run and print numbers that look fine and are wrong.</p>
+  </div>
+
+  <h3>The brief</h3>
+  <p>Train a tree of depth 2 on your own table, draw it by hand, and put its numbers next to the rule you wrote in Step 1.</p>
+
+  <h3>It is done when</h3>
+  <ul>
+    <li>You picked your columns on purpose, and can say in one line why you left each unused one out.</li>
+    <li>Every column you handed it is numbers. If a column of yours is words with only two answers, do not call <code>.astype(int)</code> on the words themselves, because that gives you the same <code>ValueError</code> you saw in Part 6. Compare to one of the two answers first, the way you did in Part 2: <code>mine["new_col"] = (mine["old_col"] == "yes").astype(int)</code>. If it has more than two answers, leave it out and put it on a list for Step 4.</li>
+    <li>Your tree is drawn by hand, with the real cuts on the branches and the number of rows in each box, counted with the masks from Part 4 rather than guessed.</li>
+    <li>Those numbers add up to the number of rows in your table. Check it. It is the fastest way to find out you have drawn it wrong.</li>
+    <li>You may get two or three boxes instead of four. That is normal and not a mistake. A tree drops a split it cannot use.</li>
+    <li>One table in your README with three lines: the lazy rule, your Step 1 rule, and your tree. Score and catches for all three.</li>
+    <li>One sentence saying whether the tree was worth the trouble on your data.</li>
+  </ul>
+
+  <div class="iff">
+    <span class="lbl">If your tree turns out to be a single box that says no to everything</span>
+    <p>That happens, and it is a real result, not a failure. It means no single cut of any column you gave it was good enough to be worth making.</p>
+    <p>Keep it and write it down. Then try adding one more column and see if the tree wakes up. If it does not, say so in your README. Step 5 is where you learn to build the column it needed.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Working alone</span>
+    <p>Put both drawings away for a day. The object tree from Part 0 and your own tree from this part.</p>
+    <p>Come back and explain one of them out loud to somebody who has never seen it, following the branches with your finger. If they can tell you what would happen to a new person, your drawing is right.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 8</span><span class="beat">Ship</span><span>15 min</span></div>
+    <h2>Write it up</h2>
+  </div>
+
+  <p>Add to the README you started in Step 1.</p>
+  <ol>
+    <li>Your three-line table: lazy rule, hand rule, tree. Score and catches for each.</li>
+    <li>Your tree written out in words, as questions. Not a picture. Words.</li>
+    <li>Which columns you gave it, and which you held back and why.</li>
+    <li>One line on what the tree found that you did not.</li>
+    <li>One line on what still worries you about the number at the bottom of Part 5.</li>
+  </ol>
+
+  <div class="note">
+    <span class="lbl">Then show the drawing to one person</span>
+    <p>Show your hand-drawn tree to somebody who does not code. Do not explain it first.</p>
+    <p>Ask them one question: what would this do with somebody like you? Write down what they say, word for word.</p>
+    <p>A tree you can draw is the only kind of model a stranger can check. That is worth more than a small number of extra points, and Step 19 is built on it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 9</span><span class="beat">Check</span><span>15 min</span></div>
+    <h2>Check yourself</h2>
+  </div>
+
+  <p>Six questions. Answer them in writing before you open the answers.</p>
+  <p>One counts more than the other five. You can get five right and still not pass this step.</p>
+
+  <ol class="qs">
+    <li>What does <code>.astype(int)</code> do to a column of True and False, and why did the tree need it?</li>
+    <li>Your depth 1 tree and your Step 1 hand rule gave the same four numbers. What does that tell you about what a model is?</li>
+    <li>A leaf holds 110 people and 38 of them said yes. The tree answers no for that leaf. Why?</li>
+    <li class="marked">
+      <p>Your tree's second question is <code>balance &lt;= 10537.50</code>.</p>
+      <p>You change every balance in the file from euros to cents, so 10537.50 becomes 1053750. Nothing about any person changes. You train the same tree again, with the same settings.</p>
+      <p><strong>What happens to the tree, and what happens to its score? Say why.</strong></p>
+    </li>
+    <li>The unlimited tree scored 0.9998 with 709 endings. Roughly how many people are in each ending, and why does that bother you?</li>
+    <li>You hand the tree a column of job titles and it refuses. In one sentence, what is it actually complaining about?</li>
+  </ol>
+
+  <details>
+    <summary>Open the answers, once all six are written down</summary>
+    <ol>
+      <li>It turns every True into 1 and every False into 0. The tree needed it because it only works with numbers, and it cannot compare a True to a cut.</li>
+      <li>That the model is not cleverer than you. Given the same table it tried every cut of every column and arrived where you arrived by thinking. It is faster and more patient, and that is all.</li>
+      <li>Because 38 is fewer than half of 110, and this kind of tree gives each leaf whichever answer is commonest in it. It is only allowed one answer per leaf, so it gives the safer one, even though that group is three times more likely to say yes than the file as a whole.</li>
+      <li><strong>Nothing happens. The tree is identical and the score is identical, 0.8938.</strong> The only visible change is that the cut is now written 1053750 instead of 10537.50, which is the same place in the new units. A tree only asks whether a number is below a cut, and multiplying a column by 100 does not change which people are below which. Mark yourself right only if your answer says the order of the people is unchanged. Saying "it stays the same" without saying why is half.</li>
+      <li>About six people per ending, and many endings will hold one person. A rule built around one person is not a rule, it is a note about that person. That is what should bother you, and it is the whole of Step 3.</li>
+      <li>That it cannot turn the word into a number. It has no way to ask whether "unemployed" is below a cut, because words do not sit in an order it can cut.</li>
+    </ol>
+  </details>
+
+  <div class="iff">
+    <span class="lbl">If you got the marked one wrong</span>
+    <p>Do not move on. Go back to Part 6 and run it again, and this time write down the two thresholds side by side before you read anything.</p>
+    <p>Step 10 depends on you knowing this one properly, because it shows you a model where the opposite is true and the contrast is the whole lesson.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Stretch</span><span>Optional</span><span>Harder</span></div>
+    <h2>If you want more</h2>
+  </div>
+
+  <div class="tier">
+    <h3><span>Bronze</span></h3>
+    <p>Train trees at depth 1 through 8, and write two columns: the score, and the number of people caught.</p>
+    <p>One of those columns rises at every single step. The other does not. Say which is which, and say what a number that only ever rises can and cannot tell you.</p>
+  </div>
+  <div class="tier">
+    <h3><span>Silver</span></h3>
+    <p>Take <code>said_yes_before</code> back out of the list and train a depth 2 tree on the six number columns alone.</p>
+    <p>It will say no to all 4,521 people and score 0.8848. Explain, in writing, why removing one column of ones and zeros did that.</p>
+  </div>
+  <div class="tier">
+    <h3><span>Gold</span></h3>
+    <p>Add <code>duration</code> to your list of columns. It has never been in it, so this is putting it in for the first time. Pass the same list to <code>export_text</code> or the tree will be labelled wrongly.</p>
+    <p>Train a depth 2 tree on all eight columns. Write down the score, what it splits on first, and how many of the 521 it catches. Compare that catch count with your 83.</p>
+    <p>Then write the sentence you would say to a manager who saw those catches and asked why you are not using it.</p>
+  </div>
+</section>
+
+<div class="exit">
+  <h2>Before you move on</h2>
+  <p>All five, or it is a not yet.</p>
+  <ol>
+    <li><strong>The thing you built.</strong> A hand-drawn depth 2 tree of your own, with real cuts and four row counts that add up to your table.</li>
+    <li><strong>The comparison.</strong> Three lines in your README: lazy rule, hand rule, tree. Score and catches for each.</li>
+    <li><strong>The build log.</strong> The cell that printed <code>0.0</code>, the two things it was comparing, and what it printed once you fixed it. Plus one prediction you wrote down that turned out wrong.</li>
+    <li><strong>Check yourself.</strong> Five of six right, including the marked one.</li>
+    <li><strong>It still runs.</strong> Kernel, then Restart Kernel and Run All Cells. <strong>Nothing should turn red at all.</strong> Two cells misbehave quietly on purpose: the one you were asked to find prints <code>0.0</code>, and the last cell of Part 6 prints a <code>ValueError</code> as ordinary black text. Quiet is the point of this step.</li>
+  </ol>
+  <p>And keep the note you wrote in Part 5, about why you do not believe 0.9998. Step 3 opens by asking you to read it back to yourself.</p>
+</div>
+
+<p class="end">Step 2 of 27 &middot; Next: you cheat on purpose, and watch what it costs</p>
+
+</div>
