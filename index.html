@@ -1,0 +1,269 @@
+<title>Nine Bands</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root{
+    --ground:#F1F2EC;--surface:#F8F9F4;--ink:#181F1C;--muted:#5C6660;
+    --rule:#D2D6C9;--rule-soft:#E3E6DC;--accent:#1F5B5E;--accent-soft:#DCE7E4;
+    --warn:#A03B1D;--warn-soft:#F5E6DE;--good:#3F6B36;--good-soft:#E2ECDA;
+    --code-bg:#EAECE3;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+      --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+      --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+      --code-bg:#1E2522;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+    --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+    --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+    --code-bg:#1E2522;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ground);color:var(--ink);font-family:var(--body);
+    font-size:17.5px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:700px;margin:0 auto;padding:0 26px 120px}
+  .mast{padding:60px 0 30px;border-bottom:2px solid var(--ink)}
+  .kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.5vw,50px);
+    line-height:1.03;letter-spacing:-.02em;margin:14px 0 0;text-wrap:balance}
+  .standfirst{font-size:19px;color:var(--muted);margin:14px 0 0}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:18px 0 0;
+    display:flex;gap:18px;flex-wrap:wrap}
+
+  .part{padding-top:52px}
+  .part-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:18px}
+  .part-line{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+  .beat{color:var(--accent);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.3vw,31px);
+    line-height:1.14;letter-spacing:-.015em;margin:8px 0 0;text-wrap:balance}
+  h3{font-family:var(--display);font-weight:600;font-size:18px;margin:28px 0 8px}
+  p{margin:0 0 15px}
+  ul,ol{margin:0 0 15px;padding-left:22px}
+  li{margin-bottom:8px}
+  strong{font-weight:600}
+
+  pre{background:var(--code-bg);border-radius:4px;padding:15px 17px;overflow-x:auto;
+    margin:16px 0;border:1px solid var(--rule-soft)}
+  pre code{font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);background:none;padding:0}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1.5px 5px;border-radius:3px}
+
+  .see,.iff,.note,.bug{border-radius:4px;padding:16px 18px;margin:18px 0;font-size:16.5px}
+  .see{background:var(--good-soft);border-left:3px solid var(--good)}
+  .iff{background:var(--warn-soft);border-left:3px solid var(--warn)}
+  .note{background:var(--surface);border:1px solid var(--rule)}
+  .bug{background:var(--surface);border:1px dashed var(--warn)}
+  .lbl{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;display:block;margin-bottom:7px}
+  .see .lbl{color:var(--good)}
+  .iff .lbl{color:var(--warn)}
+  .note .lbl{color:var(--accent)}
+  .bug .lbl{color:var(--warn)}
+  .see p:last-child,.iff p:last-child,.note p:last-child,.bug p:last-child,
+  .see ul:last-child,.note ol:last-child,.note ul:last-child{margin-bottom:0}
+
+  .words{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:18px 0;margin:20px 0}
+  .words dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;margin:0;font-size:16.5px}
+  .words dt{font-family:var(--display);font-weight:600;font-size:15.5px;padding-top:2px}
+  .words dd{margin:0}
+
+  .steps{counter-reset:s;padding-left:0;list-style:none}
+  .steps > li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:26px}
+  .steps > li::before{content:counter(s);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-weight:600;font-size:14px;color:var(--accent);
+    background:var(--accent-soft);width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center}
+
+  .qs{padding-left:0;list-style:none;counter-reset:q}
+  .qs li{counter-increment:q;padding:15px 0;border-bottom:1px solid var(--rule-soft)}
+  .qs li::before{content:"Q" counter(q);font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px}
+  .qs li.marked{background:var(--warn-soft);border-left:3px solid var(--warn);
+    padding-left:16px;padding-right:16px;border-radius:4px;border-bottom:none;margin:8px 0}
+  .qs li.marked::before{content:"The one that counts";color:var(--warn)}
+
+  details{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:16px 18px;margin:22px 0}
+  summary{font-family:var(--display);font-weight:600;font-size:16px;cursor:pointer;color:var(--accent)}
+  details[open] summary{margin-bottom:12px}
+  details ol{margin-bottom:0}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .tier{border-top:1px solid var(--rule);padding:16px 0}
+  .tier h3{margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+  .tier h3 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+
+  .exit{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:24px 26px;margin-top:36px}
+  .exit h2{margin-top:0;font-size:25px}
+  .end{margin-top:52px;border-top:2px solid var(--ink);padding-top:20px;
+    font-family:var(--mono);font-size:12px;color:var(--muted)}
+  @media (max-width:600px){
+    body{font-size:16.5px}.wrap{padding:0 18px 80px}
+    .words dl{grid-template-columns:1fr;gap:2px}
+    .words dt{padding-top:10px}
+  }
+</style>
+<style>
+  .ladder{margin:26px 0 0}
+  .rung{display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:baseline;
+    padding:15px 0;border-top:1px solid var(--rule-soft);text-decoration:none;color:var(--ink)}
+  .rung:first-of-type{border-top:1px solid var(--rule)}
+  a.rung:hover{color:var(--accent)}
+  a.rung:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
+  .rung .n{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--accent);line-height:1.2}
+  .rung.soon .n{color:var(--muted)}
+  .rung h3{font-family:var(--display);font-weight:600;font-size:17.5px;margin:0 0 3px}
+  .rung p{margin:0;font-size:15.5px;color:var(--muted)}
+  .rung .tag{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;padding:4px 9px;border-radius:99px;white-space:nowrap}
+  .rung .tag.live{background:var(--good-soft);color:var(--good)}
+  .rung .tag.soon{background:var(--surface);color:var(--muted);border:1px solid var(--rule)}
+  .rung.soon h3{color:var(--muted)}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px 26px;margin:20px 0}
+  .fact{padding:13px 0;border-top:1px solid var(--rule-soft)}
+  .fact b{display:block;font-family:var(--mono);font-size:21px;font-weight:600;color:var(--accent);
+    font-variant-numeric:tabular-nums;line-height:1.2}
+  .fact span{font-size:14px;color:var(--muted)}
+</style>
+
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">A machine learning course for people who have never built one</div>
+  <h1>Nine bands</h1>
+  <p class="standfirst">Each band adds one new thing. Each one ends with something you can hold up and show a person. You work alone, at your own pace, and you never have to ask anybody anything.</p>
+  <div class="meta"><span>Band 0 and Band 1 are ready</span><span>Free</span><span>Runs on a plain laptop</span></div>
+</header>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Start here</span></div>
+    <h2>What this is</h2>
+  </div>
+
+  <p>Most courses hand you a model on page one. You type <code>model.fit()</code>, a number appears, and you have no idea whether it is any good.</p>
+  <p>This one goes the other way. In Band 1 you write a rule by hand, on paper, and score it against the laziest rule there is. By the time you meet your first model you already know what a model is <em>for</em>.</p>
+  <p>There is no lecture on why bad data is bad. In Band 0 you take an average that looks perfectly normal and turns out to mean nothing at all. In Band 3 you build a leak on purpose and watch a score of 0.99 fall apart. You will not need telling twice.</p>
+
+  <h3>What you need</h3>
+  <ul>
+    <li>A laptop. Any laptop. Nothing here needs a fast machine or a graphics card.</li>
+    <li>Python and Jupyter. If you have never installed them, Band 0 tells you what to type.</li>
+    <li>Two hours a band, and a pen.</li>
+  </ul>
+
+  <h3>How to get it</h3>
+<pre><code>git clone &lt;this repo&gt;
+cd ml-course
+pip install -r requirements.txt
+jupyter lab</code></pre>
+  <p>Then open Band 0 below and read it beside the notebook.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>The ladder</span><span>Nine bands</span></div>
+    <h2>What you learn, in order</h2>
+  </div>
+
+  <div class="ladder">
+    <a class="rung" href="/bands/band-00">
+      <span class="n">0</span>
+      <span><h3>The table is not the truth</h3><p>No model at all. Find what is wrong with a real table, and sign up your own.</p></span>
+      <span class="tag live">Ready</span>
+    </a>
+    <a class="rung" href="/bands/band-01">
+      <span class="n">1</span>
+      <span><h3>A rule you wrote yourself</h3><p>Write a rule by hand. Score it. Put it next to the laziest rule there is.</p></span>
+      <span class="tag live">Ready</span>
+    </a>
+    <div class="rung soon">
+      <span class="n">2</span>
+      <span><h3>A model that writes its own rules</h3><p>A tree shallow enough to draw on paper, and proof it beats what you wrote.</p></span>
+      <span class="tag soon">Not yet</span>
+    </div>
+    <div class="rung soon">
+      <span class="n">3</span>
+      <span><h3>The split, and the lie</h3><p>Build the leak on purpose. Watch the score collapse. Twenty minutes that change how you work.</p></span>
+      <span class="tag soon">Not yet</span>
+    </div>
+    <div class="rung soon">
+      <span class="n">4</span>
+      <span><h3>Which columns matter, and which one cheats</h3><p>Find the column that knows the future, and delete it.</p></span>
+      <span class="tag soon">Not yet</span>
+    </div>
+    <div class="rung soon">
+      <span class="n">5</span>
+      <span><h3>The right score, and who pays for it</h3><p>Move a threshold. Watch the mistakes move onto a different group of people.</p></span>
+      <span class="tag soon">Not yet</span>
+    </div>
+    <div class="rung soon">
+      <span class="n">6</span>
+      <span><h3>Input that is not a table</h3><p>Text you collected yourself, and the word your model leans on that it should not.</p></span>
+      <span class="tag soon">Not yet</span>
+    </div>
+    <div class="rung soon">
+      <span class="n">7</span>
+      <span><h3>Somewhere a person can use it</h3><p>Out of the notebook. Somebody else uses it while you sit on your hands.</p></span>
+      <span class="tag soon">Not yet</span>
+    </div>
+    <div class="rung soon">
+      <span class="n">8</span>
+      <span><h3>Your own problem, start to finish</h3><p>Your data, your user, and criteria you wrote down before you began.</p></span>
+      <span class="tag soon">Not yet</span>
+    </div>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>The promise</span></div>
+    <h2>Every number here was run, not remembered</h2>
+  </div>
+
+  <p>When a page says you should see 0.8848, that is not a guess. A script works it out from the data and then looks for it in the page. If the two ever disagree, the build fails.</p>
+  <p>You can run those checks yourself. They are in the repo.</p>
+
+  <div class="facts">
+    <div class="fact"><b>52</b><span>numbers checked against the data</span></div>
+    <div class="fact"><b>1.9</b><span>reading grade, Band 1</span></div>
+    <div class="fact"><b>3.2</b><span>reading grade, Band 0</span></div>
+    <div class="fact"><b>0</b><span>errors or warnings in the notebooks</span></div>
+  </div>
+
+  <p>Two more things you are owed, and can check:</p>
+  <ul>
+    <li>Every notebook runs top to bottom in a fresh kernel. They are generated by a script and never edited by hand, so none of them depends on a cell somebody ran out of order.</li>
+    <li>Every checker has been tested by breaking something on purpose and watching it fail. A checker that has never failed is not known to work.</li>
+  </ul>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>The data</span></div>
+    <h2>What you work on</h2>
+  </div>
+
+  <p>Bands 0 to 5 use one small file of 4,521 phone calls made by a Portuguese bank. It is real, it is public, and it is full of exactly the faults this course is about.</p>
+  <p>You also bring your own table. You sign it up in Band 0, and it goes with you all the way to Band 8. That is the one that will keep you going, because it is about something you actually care about.</p>
+
+  <ul>
+    <li><a href="/data/bank.csv">The data file</a>, 4,521 rows</li>
+    <li><a href="/data/bank-names.txt">What the people who made it wrote about it</a></li>
+  </ul>
+
+  <p class="end">Moro, S., Laureano, R. and Cortez, P. (2011). Using Data Mining for Bank Direct Marketing. Proceedings of the European Simulation and Modelling Conference, 117-121. EUROSIS.</p>
+</section>
+
+</div>

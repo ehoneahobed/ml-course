@@ -1,0 +1,46 @@
+name: checks
+
+# Every promise this course makes to a learner is checked here.
+# A number in the prose that the code no longer produces should fail the build
+# on the day it stops being true, not on the day a learner notices.
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install
+        run: |
+          pip install -r requirements.txt
+          pip install nbformat nbclient ipykernel
+
+      - name: Every notebook runs clean in a fresh kernel
+        run: python3 tools/build_notebooks.py
+
+      - name: Every promised number holds
+        run: python3 tools/check_numbers.py
+
+      - name: Every page reads below grade 6
+        run: python3 tools/reading_level.py
+
+      - name: The spine is what the course says it is
+        run: python3 tools/verify_spine.py data/bank.csv
+
+      - name: The table checker cannot pass by doing nothing
+        run: |
+          python3 tools/check_my_table.py data/bank.csv y --i-may-use-this > /dev/null
+          python3 -c "import pandas as pd; pd.read_csv('data/bank.csv',sep=';').head(150).to_csv('/tmp/tiny.csv',index=False)"
+          if python3 tools/check_my_table.py /tmp/tiny.csv y --i-may-use-this > /dev/null; then
+            echo "The table checker passed a 150-row file. It is not checking anything."
+            exit 1
+          fi
+          echo "Confirmed: it fails on a table that is too small."

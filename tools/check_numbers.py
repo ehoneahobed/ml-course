@@ -1,0 +1,141 @@
+"""check_numbers.py
+
+Ties the prose to the code, for every band.
+
+Every number a band promises a learner is computed here from the data, and then
+looked for in the page. A claim fails if the data stops producing it, and it
+also fails if somebody edits the number out of the page. Both directions matter.
+
+Two rules learned the hard way:
+
+* Never promise a rate that lands on a rounding tie. October is 37 of 80, which
+  is 0.4625 exactly, so `.round(3)` gives 0.462 while every hand check gives
+  0.463. Promise counts instead.
+* A single small number can pass by appearing somewhere else on the page. Where
+  a cell prints several numbers on one line, check the whole line.
+
+Run from the repo root:
+
+    python3 tools/check_numbers.py                 # every band
+    python3 tools/check_numbers.py band-01         # one band
+"""
+
+import re
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA = ROOT / "data" / "bank.csv"
+
+df = pd.read_csv(DATA, sep=";")
+truth = df["y"] == "yes"
+lazy = pd.Series(False, index=df.index)
+rule = df["poutcome"] == "success"
+months = ["mar", "sep", "oct", "dec"]
+rule2 = rule | df["month"].isin(months)
+by_month = df.groupby("month")["y"].agg(calls="size", yes=lambda s: (s == "yes").sum())
+called_before = df["pdays"] != -1
+unknown_cols = ["job", "education", "contact", "poutcome"]
+unknown_counts = {c: int((df[c] == "unknown").sum()) for c in unknown_cols}
+narrow_profit = int((rule & truth).sum()) * 50 - int(rule.sum())
+wide_profit = int((rule2 & truth).sum()) * 50 - int(rule2.sum())
+
+
+def band_00():
+    return {
+        "row count": f"{len(df):,}",
+        "column count": str(df.shape[1]),
+        "mean age": f"{df['age'].mean():.2f}",
+        "youngest and oldest": f"{df['age'].min()} {df['age'].max()}",
+        "pdays mean, the lie": f"{df['pdays'].mean():.2f}",
+        "pdays range": f"{df['pdays'].min()} {df['pdays'].max()}",
+        "rows holding minus one": f"{int((~called_before).sum()):,}",
+        "rows called before": str(int(called_before.sum())),
+        "pdays mean, honest": f"{df.loc[called_before, 'pdays'].mean():.2f}",
+        "missing values pandas finds": str(int(df.isna().sum().sum())),
+        "job unknown": f"job {unknown_counts['job']}",
+        "education unknown": f"education {unknown_counts['education']}",
+        "contact unknown": f"contact {unknown_counts['contact']}",
+        "poutcome unknown": f"poutcome {unknown_counts['poutcome']}",
+        "unknown cells in total": f"{sum(unknown_counts.values()):,}",
+        "rows with any unknown": str(int((df[unknown_cols] == "unknown").any(axis=1).sum())),
+        "balance range": f"{df['balance'].min()} {df['balance'].max()}",
+        "negative balances": str(int((df["balance"] < 0).sum())),
+        "most calls to one person": str(int(df["campaign"].max())),
+        "people rung over ten times": str(int((df["campaign"] > 10).sum())),
+        "day range": f"{df['day'].min()} {df['day'].max()}",
+        "months present": str(df["month"].nunique()),
+    }
+
+
+def band_01():
+    return {
+        "row count": f"{len(df):,}",
+        "column count": str(df.shape[1]),
+        "rows saying no": f"{int((~truth).sum()):,}",
+        "rows saying yes": str(int(truth.sum())),
+        "baseline": f"{(lazy == truth).mean():.4f}",
+        "lazy catches": str(int((lazy & truth).sum())),
+        "poutcome unknown": f"{unknown_counts['poutcome']:,}",
+        "poutcome failure": str(int((df["poutcome"] == "failure").sum())),
+        "poutcome other": str(int((df["poutcome"] == "other").sum())),
+        "poutcome success": str(int((df["poutcome"] == "success").sum())),
+        "rule rows right": f"{int((rule == truth).sum()):,}",
+        "rule accuracy": f"{(rule == truth).mean():.4f}",
+        "rule catches": str(int((rule & truth).sum())),
+        "rule bad calls": str(int((rule & ~truth).sum())),
+        "rule missed": str(int((~rule & truth).sum())),
+        "fewest possible misses": str(int(truth.sum()) - int(rule.sum())),
+        "wide rule rows right": f"{int((rule2 == truth).sum()):,}",
+        "wide rule accuracy": f"{(rule2 == truth).mean():.4f}",
+        "wide rule says yes to": str(int(rule2.sum())),
+        "october": f"{by_month.loc['oct', 'yes']} yes out of {by_month.loc['oct', 'calls']}",
+        "december": f"{by_month.loc['dec', 'yes']} out of {by_month.loc['dec', 'calls']}",
+        "march": f"{by_month.loc['mar', 'yes']} out of {by_month.loc['mar', 'calls']}",
+        "september": f"{by_month.loc['sep', 'yes']} out of {by_month.loc['sep', 'calls']}",
+        "the three counts, as printed": f"{int((rule & truth).sum())} "
+                                        f"{int((rule & ~truth).sum())} "
+                                        f"{int((~rule & truth).sum())}",
+        "wide rule's two counts": f"{int((rule2 & truth).sum())} {int((rule2 & ~truth).sum())}",
+        "wide rule right and rate": f"{int((rule2 == truth).sum())} {(rule2 == truth).mean():.4f}",
+        "the two profits": f"{narrow_profit} {wide_profit}",
+        "age trap accuracy": f"{((df['age'] > 83) == truth).mean():.4f}",
+        "age trap catches": str(int(((df["age"] > 83) & truth).sum())),
+        "duration rule catches": str(int(((df["duration"] > 500) & truth).sum())),
+    }
+
+
+BANDS = {"band-00": band_00, "band-01": band_01}
+
+
+def check(name, claims):
+    page = ROOT / "bands" / name / f"{name}.html"
+    if not page.exists():
+        print(f"  {name}: no page at {page.relative_to(ROOT)}")
+        return False
+    # The prose is what we check. Code blocks are the learner's, not a claim.
+    prose = re.sub(r"<pre\b.*?</pre>", " ", page.read_text(encoding="utf-8"), flags=re.S)
+
+    print(f"\n{name}")
+    failed = 0
+    for label, value in claims.items():
+        spellings = {value, value.replace(",", "")}
+        found = any(v in prose for v in spellings)
+        print(f"  [{'ok  ' if found else 'FAIL'}] {label:<28} {value:>22}"
+              f"{'' if found else '   not found in the prose'}")
+        failed += not found
+    print(f"  {len(claims) - failed} of {len(claims)} promised numbers appear in the page.")
+    return failed == 0
+
+
+if __name__ == "__main__":
+    wanted = sys.argv[1:] or sorted(BANDS)
+    ok = [check(name, BANDS[name]()) for name in wanted]
+    print()
+    if all(ok):
+        print("Every promised number holds.")
+    else:
+        print(f"{ok.count(False)} band(s) have prose the data does not support.")
+        sys.exit(1)
