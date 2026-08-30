@@ -37,8 +37,14 @@ jobs:
       - name: Every promised number holds
         run: python3 tools/check_numbers.py
 
-      - name: The code the pages show prints what they claim
+      - name: The code the home page shows prints what it claims
         run: python3 tools/check_snippets.py
+
+      - name: Every step page runs top to bottom and every box tells the truth
+        run: python3 tools/check_pages.py
+
+      - name: Each header describes the page underneath it
+        run: python3 tools/check_timings.py
 
       - name: Every page reads below grade 6
         run: python3 tools/reading_level.py

@@ -556,7 +556,201 @@ your own code in its place.
     ]
 
 
-BANDS = {"band-00": band_00, "band-01": band_01, "band-02": band_02}
+def band_03():
+    return [
+        md("""
+# Step 3 · Cheating, on purpose
+
+Run every cell from the top, in order.
+
+**Before the first cell:** find the note you wrote in Part 5 of Step 2, about
+why you did not believe 0.9998. Read it back. Paste it here so it is in front
+of you while you work. If you never wrote one: that tree had 709 endings for
+4,521 people. Work out how many people sit in each ending, and write two
+sentences on what bothers you about that.
+
+> What I wrote in Part 5 of Step 2:
+"""),
+
+        md("## Part 2 · Cut the file in two"),
+        code("""
+import pandas as pd
+from sklearn.tree import DecisionTreeClassifier, export_text
+from sklearn.model_selection import train_test_split
+
+df = pd.read_csv("data/bank.csv", sep=";")
+df["said_yes_before"] = (df["poutcome"] == "success").astype(int)
+
+cols = ["age", "balance", "day", "campaign",
+        "pdays", "previous", "said_yes_before"]
+
+X = df[cols]
+y = (df["y"] == "yes").astype(int)
+
+print(X.shape, y.sum())
+"""),
+        code("""
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=0)
+
+print(X_train.shape, X_test.shape)
+print(y_train.sum(), y_test.sum())
+"""),
+        code('print(round((y_test == 0).mean(), 4))'),
+
+        md("""
+## Part 3 · The tree that knew everything
+
+**Predict first.** Two numbers: what the unlimited tree scores on the people it
+learned from, and what it scores on the 1,131 it has never seen.
+
+> My two predictions:
+"""),
+        code("""
+big = DecisionTreeClassifier(random_state=0)
+big.fit(X_train, y_train)
+
+print(round(big.score(X_train, y_train), 4))
+print(round(big.score(X_test, y_test), 4))
+"""),
+        code("""
+guess = big.predict(X_test)
+
+print(((guess == 1) & (y_test == 1)).sum())
+print(((guess == 1) & (y_test == 0)).sum())
+"""),
+
+        md("## Part 4 · The small tree keeps its word"),
+        code("""
+small = DecisionTreeClassifier(max_depth=2, random_state=0)
+small.fit(X_train, y_train)
+
+print(round(small.score(X_train, y_train), 4))
+print(round(small.score(X_test, y_test), 4))
+"""),
+        code("""
+guess_small = small.predict(X_test)
+
+print(((guess_small == 1) & (y_test == 1)).sum())
+print(((guess_small == 1) & (y_test == 0)).sum())
+"""),
+        md("""
+> Which of the two I would hand to the bank, and what the extra three
+> customers cost:
+"""),
+
+        md("""
+## Part 5 · Cheat one, leave the answer in
+
+**Predict first.** Two numbers. What does a tree score on the people it learned
+from, and on the strangers, when one of its columns is the answer itself?
+
+> My two predictions:
+"""),
+        code("""
+X_leak = X.copy()
+X_leak["answer"] = y
+
+L_train, L_test, y_train, y_test = train_test_split(
+    X_leak, y, test_size=0.25, random_state=0)
+
+leaky = DecisionTreeClassifier(max_depth=2, random_state=0)
+leaky.fit(L_train, y_train)
+
+print(round(leaky.score(L_train, y_train), 4))
+print(round(leaky.score(L_test, y_test), 4))
+"""),
+        code('print(export_text(leaky, feature_names=cols + ["answer"]))'),
+
+        md("## Part 6 · Cheat two, the one that does not look like cheating"),
+        code("""
+cols_d = cols + ["duration"]
+
+D_train, D_test, y_train, y_test = train_test_split(
+    df[cols_d], y, test_size=0.25, random_state=0)
+
+deep = DecisionTreeClassifier(max_depth=3, random_state=0)
+deep.fit(D_train, y_train)
+
+print(round(deep.score(D_test, y_test), 4))
+
+guess_d = deep.predict(D_test)
+print(((guess_d == 1) & (y_test == 1)).sum())
+print(((guess_d == 1) & (y_test == 0)).sum())
+"""),
+        md("""
+It is Monday morning and you have not rung anybody yet. What is the value of
+`duration` for the person you are about to ring?
+
+> What I would say to a manager who saw 0.9072 and asked why we are not
+> shipping it:
+
+> The two columns I found under "related with the last contact of the current
+> campaign" in data/bank-names.txt that are in my seven, and what I decided
+> about each:
+"""),
+
+        md("## Part 7 · Cheat three, the same person twice"),
+        code('print(df.duplicated().sum())'),
+        code("""
+twice = pd.concat([df, df], ignore_index=True)
+
+print(twice.shape)
+print(twice.duplicated().sum())
+"""),
+        md("""
+**Predict first.** The same unlimited tree that scored 0.7975 on strangers.
+Same settings, same quarter kept back. The only change is that every person is
+in the file twice. What does it score on the test pile now?
+
+> My prediction:
+"""),
+        code("""
+X2 = twice[cols]
+y2 = (twice["y"] == "yes").astype(int)
+
+X2_train, X2_test, y2_train, y2_test = train_test_split(
+    X2, y2, test_size=0.25, random_state=0)
+
+big2 = DecisionTreeClassifier(random_state=0)
+big2.fit(X2_train, y2_train)
+
+print(round(big2.score(X2_train, y2_train), 4))
+print(round(big2.score(X2_test, y2_test), 4))
+"""),
+        code('print(twice.drop_duplicates().shape)'),
+        md("""
+**Predict first.** The small tree, on the doubled table. Up, down, or unmoved?
+
+> My prediction:
+"""),
+        code("""
+small2 = DecisionTreeClassifier(max_depth=2, random_state=0)
+small2.fit(X2_train, y2_train)
+
+print(round(small2.score(X2_test, y2_test), 4))
+"""),
+
+        md("""
+## Part 8 · Your own table
+
+New names. `mine`, `my_X`, `my_y`. Do not reuse the names above.
+
+Every column gets the Part 6 question asked of it: would I know this, for a new
+person, at the moment I have to answer?
+"""),
+        code("# mine = pd.read_csv(...)\n"),
+        code("# my_X and my_y go here\n"),
+        code("# my train_test_split, with random_state=0, goes here\n"),
+        code("# the bar on my own test pile\n"),
+        code("# my depth 2 tree, scored on both halves\n"),
+        code("# my unlimited tree, scored on both halves\n"),
+        code("# mine.duplicated().sum()\n"),
+    ]
+
+
+BANDS = {"band-00": band_00, "band-01": band_01,
+         "band-02": band_02, "band-03": band_03}
 
 
 def build(name, make_cells):

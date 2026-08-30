@@ -1,0 +1,1074 @@
+<title>Step 3 · Cheating, on Purpose</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root{
+    --ground:#F1F2EC;--surface:#F8F9F4;--ink:#181F1C;--muted:#5C6660;
+    --rule:#D2D6C9;--rule-soft:#E3E6DC;--accent:#1F5B5E;--accent-soft:#DCE7E4;
+    --warn:#A03B1D;--warn-soft:#F5E6DE;--good:#3F6B36;--good-soft:#E2ECDA;
+    --code-bg:#EAECE3;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+      --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+      --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+      --code-bg:#1E2522;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+    --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+    --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+    --code-bg:#1E2522;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ground);color:var(--ink);font-family:var(--body);
+    font-size:17.5px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:700px;margin:0 auto;padding:0 26px 120px}
+  .mast{padding:60px 0 30px;border-bottom:2px solid var(--ink)}
+  .kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.5vw,50px);
+    line-height:1.03;letter-spacing:-.02em;margin:14px 0 0;text-wrap:balance}
+  .standfirst{font-size:19px;color:var(--muted);margin:14px 0 0}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:18px 0 0;
+    display:flex;gap:18px;flex-wrap:wrap}
+
+  .part{padding-top:52px}
+  .part-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:18px}
+  .part-line{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+  .beat{color:var(--accent);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.3vw,31px);
+    line-height:1.14;letter-spacing:-.015em;margin:8px 0 0;text-wrap:balance}
+  h3{font-family:var(--display);font-weight:600;font-size:18px;margin:28px 0 8px}
+  p{margin:0 0 15px}
+  ul,ol{margin:0 0 15px;padding-left:22px}
+  li{margin-bottom:8px}
+  strong{font-weight:600}
+
+  pre{background:var(--code-bg);border-radius:4px;padding:15px 17px;overflow-x:auto;
+    margin:16px 0;border:1px solid var(--rule-soft)}
+  pre code{font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);background:none;padding:0}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1.5px 5px;border-radius:3px}
+
+  .see,.iff,.note,.bug{border-radius:4px;padding:16px 18px;margin:18px 0;font-size:16.5px}
+  .see{background:var(--good-soft);border-left:3px solid var(--good)}
+  .iff{background:var(--warn-soft);border-left:3px solid var(--warn)}
+  .note{background:var(--surface);border:1px solid var(--rule)}
+  .bug{background:var(--surface);border:1px dashed var(--warn)}
+  .lbl{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;display:block;margin-bottom:7px}
+  .see .lbl{color:var(--good)}
+  .iff .lbl{color:var(--warn)}
+  .note .lbl{color:var(--accent)}
+  .bug .lbl{color:var(--warn)}
+  .see p:last-child,.iff p:last-child,.note p:last-child,.bug p:last-child,
+  .see ul:last-child,.note ol:last-child,.note ul:last-child{margin-bottom:0}
+
+  .words{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:18px 0;margin:20px 0}
+  .words dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;margin:0;font-size:16.5px}
+  .words dt{font-family:var(--display);font-weight:600;font-size:15.5px;padding-top:2px}
+  .words dd{margin:0}
+
+  .steps{counter-reset:s;padding-left:0;list-style:none}
+  .steps > li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:26px}
+  .steps > li::before{content:counter(s);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-weight:600;font-size:14px;color:var(--accent);
+    background:var(--accent-soft);width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center}
+
+  .qs{padding-left:0;list-style:none;counter-reset:q}
+  .qs li{counter-increment:q;padding:15px 0;border-bottom:1px solid var(--rule-soft)}
+  .qs li::before{content:"Q" counter(q);font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px}
+  .qs li.marked{background:var(--warn-soft);border-left:3px solid var(--warn);
+    padding-left:16px;padding-right:16px;border-radius:4px;border-bottom:none;margin:8px 0}
+  .qs li.marked::before{content:"The one that counts";color:var(--warn)}
+
+  details{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:16px 18px;margin:22px 0}
+  summary{font-family:var(--display);font-weight:600;font-size:16px;cursor:pointer;color:var(--accent)}
+  details[open] summary{margin-bottom:12px}
+  details ol{margin-bottom:0}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .tier{border-top:1px solid var(--rule);padding:16px 0}
+  .tier h3{margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+  .tier h3 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+
+  .exit{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:24px 26px;margin-top:36px}
+  .exit h2{margin-top:0;font-size:25px}
+  .end{margin-top:52px;border-top:2px solid var(--ink);padding-top:20px;
+    font-family:var(--mono);font-size:12px;color:var(--muted)}
+  @media (max-width:600px){
+    body{font-size:16.5px}.wrap{padding:0 18px 80px}
+    .words dl{grid-template-columns:1fr;gap:2px}
+    .words dt{padding-top:10px}
+  }
+</style>
+<style>
+  .onward{margin-top:52px;border-top:2px solid var(--ink);padding-top:22px;
+    display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .onward a{text-decoration:none}
+  .onward .prev{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted)}
+  .onward .prev:hover{color:var(--accent)}
+  .onward .next{font-family:var(--display);font-weight:600;font-size:17px;color:var(--accent);text-align:right}
+  .onward .next span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:2px}
+  .onward .next:hover{opacity:.75}
+  .onward .soon{font-size:15px;color:var(--muted);text-align:right;max-width:380px}
+  .onward a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+</style>
+<style>
+  .grid{width:100%;border-collapse:collapse;margin:20px 0;font-size:16px;
+    font-family:var(--body)}
+  .grid th,.grid td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule-soft)}
+  .grid thead th{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+  .grid tbody td:first-child{font-weight:600}
+  .grid td+td{font-family:var(--mono);font-size:14.5px}
+  .see pre.mini{margin:10px 0 8px;background:var(--code-bg);border:none}
+  .see pre.mini code{font-size:13.5px;line-height:1.45}
+</style>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Step 3</div>
+  <h1>Cheating, on purpose</h1>
+  <p class="standfirst">Your Step 2 tree scored 0.9998 and could not be checked, because it had already seen everybody. Train the same kind of tree on three quarters of the people and it scores 0.7975 on the quarter it never met. Then you build three better lies on purpose.</p>
+  <div class="meta"><span>About 3 hours 45 minutes</span><span>11 parts</span><span>Best over two sittings</span><span>The one that matters</span></div>
+</header>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Read this first</span><span>3 min</span></div>
+    <h2>What this step gives you</h2>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Before anything else, find the note you wrote</span>
+    <p>In Part 5 of Step 2 you wrote down, in your own words, why you did not believe that 0.9998. Go and find it. Read it back to yourself now.</p>
+    <p>If you cannot find it, or you never wrote one, you can rebuild it in a minute. Here is the fact you were given: that tree had 709 endings for 4,521 people. Work out roughly how many people sit in each ending, and write two sentences saying what bothers you about a rule built for that few. Do that now, before you read another line.</p>
+    <p>Everything below either confirms what you wrote or corrects it. Both are worth a lot. Neither is worth anything if you cannot remember what you thought.</p>
+  </div>
+
+  <p>By the end of this step you will never again trust a score without asking one question first: <strong>which people was this measured on?</strong></p>
+  <p>That sounds small. It is the difference between a model that works and a model that embarrasses you in front of the people who paid for it.</p>
+
+  <h3>The thing that happens in Part 3</h3>
+  <p>In Step 2 your unlimited tree scored 0.9998. It found 520 of the 521 people who said yes and wasted no calls at all.</p>
+  <p>You cannot check that tree. It was shown all 4,521 people, so there is nobody left to test it on. That is the first thing to understand: the problem is not that the number is high, it is that no honest number exists for it.</p>
+  <p>So in this step you keep a quarter of the people back and train the same kind of tree on the other three quarters. It scores 0.9997 on the people it learned from and 0.7975 on the quarter it never met.</p>
+  <p>Saying no to every single person would have scored 0.878. Your near-perfect model does worse than a rule a child could write on a napkin.</p>
+
+  <h3>Then you cheat three times, on purpose</h3>
+  <p>The first cheat is loud. You leave the answer sitting in the table and score a flat 1.0 on people the tree has never seen. Nothing goes red. Nothing warns you.</p>
+  <p>The second is quiet, and it is the one that costs real people their jobs. You add a column that is allowed to be there, that is not the answer, that no check will ever complain about, and your score goes up. You will only catch it by asking a question about the world, not about the data.</p>
+  <p>The third attacks the split itself. You put every person in the file twice, change nothing else, and watch the same broken tree look respectable. That one is the marked question at the end.</p>
+
+  <h3>What you actually do, in order</h3>
+  <ol>
+    <li>Memorise eight real people on paper, score full marks, then fail on four new ones.</li>
+    <li>Cut the file in two and check the two halves.</li>
+    <li>Watch the big tree fall from 0.9997 to 0.7975.</li>
+    <li>Watch the small tree hold at 0.893.</li>
+    <li>Leave the answer in the table and score 1.0 twice.</li>
+    <li>Add a column that is not the answer, and score higher than you have ever scored.</li>
+    <li>Enter every person twice, and watch the same broken tree score 0.9447.</li>
+    <li>Split your own table and get your first honest number from it.</li>
+  </ol>
+
+  <div class="iff">
+    <span class="lbl">If you have not done Step 2</span>
+    <p>Do it first. This step starts from a tree you built and a number you did not believe. Without those, the whole thing is just words about splitting.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 0</span><span class="beat">Unplug</span><span>15 min</span><span>Away from the screen</span></div>
+    <h2>Memorise eight people</h2>
+  </div>
+
+  <p>Paper and pen. Laptop shut.</p>
+  <p>Here are eight real people from the file. Two things about each, and whether they said yes.</p>
+
+  <table class="grid">
+    <thead><tr><th>Age</th><th>Money in the bank</th><th>Said yes</th></tr></thead>
+    <tbody>
+      <tr><td>29</td><td>751</td><td>no</td></tr>
+      <tr><td>31</td><td>574</td><td>no</td></tr>
+      <tr><td>37</td><td>480</td><td>yes</td></tr>
+      <tr><td>43</td><td>3215</td><td>no</td></tr>
+      <tr><td>48</td><td>7195</td><td>yes</td></tr>
+      <tr><td>66</td><td>2262</td><td>no</td></tr>
+      <tr><td>67</td><td>701</td><td>yes</td></tr>
+      <tr><td>79</td><td>8556</td><td>yes</td></tr>
+    </tbody>
+  </table>
+
+  <h3>First, try to find a rule</h3>
+  <p>Spend three minutes looking for one. Is it the young ones? The rich ones? Read the ages down the page: no, no, yes, no, yes, no, yes, yes. Now read the money in order of size: 480 yes, 574 no, 701 yes, 751 no, 2262 no, 3215 no, 7195 yes, 8556 yes.</p>
+  <p>There is no single cut of either column that gets more than six of these eight right. Check that yourself before you believe it.</p>
+
+  <h3>Now stop looking and just memorise</h3>
+  <p>Take two minutes and learn the eight answers by heart. No, no, yes, no, yes, no, yes, yes.</p>
+  <p>Cover the table with your hand. Write the eight answers from memory.</p>
+  <p>You will get eight out of eight. Full marks. A perfect score.</p>
+
+  <div class="note">
+    <span class="lbl">Now the four you have not met</span>
+    <p>Four more real people from the same file. Write down yes or no for each, using whatever you have in your head.</p>
+    <ul>
+      <li>Aged 34, with 215 in the bank.</li>
+      <li>Aged 23, with 4 in the bank.</li>
+      <li>Aged 56, with 3021 in the bank.</li>
+      <li>Aged 58, with 3382 in the bank.</li>
+    </ul>
+    <p>Write your four answers down before you read on. Written down, on paper.</p>
+  </div>
+
+  <details>
+    <summary>Open this once your four answers are on paper</summary>
+    <p>The true answers are yes, yes, no, no.</p>
+    <p>You will probably have got about two of the four. Two out of four is what tossing a coin gets you on average, so two hours of memorising bought you nothing.</p>
+    <p>If you gave in and used a rule anyway, look at what happened. The best age rule you could have drawn from the eight, say yes above 31, gets one of the four. The best money rule gets one as well. Both do worse than the coin, because the pattern in the eight was never a pattern. It was eight people.</p>
+  </details>
+
+  <div class="note">
+    <span class="lbl">Write one line, and keep it</span>
+    <p>Your score on the eight was 100 percent. Your score on the four was 50 percent.</p>
+    <p>Both were real scores, honestly counted. Write down which of the two tells somebody what you are worth on the next person who walks in.</p>
+  </div>
+
+  <p>You have just done, with your hands, what your unlimited tree did in Step 2. It had 709 endings for 4,521 people. That is about six people per ending, and many endings held exactly one person.</p>
+  <p>An ending built around one person is not a rule. It is a note about that person.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 1</span><span class="beat">Words</span><span>5 min</span></div>
+    <h2>Words to know</h2>
+  </div>
+
+  <p>Six words. You will hear all six in any job interview for this work.</p>
+
+  <div class="words">
+    <dl>
+      <dt>Training set</dt><dd>The rows you let the model learn from. Usually most of them.</dd>
+      <dt>Test set</dt><dd>The rows you keep back and never let it see. You only use them to measure.</dd>
+      <dt>Split</dt><dd>Cutting your rows into those two piles. In Step 2 this word meant one question in a tree. It means both things, and people rely on you to tell which from the sentence around it.</dd>
+      <dt>Overfitting</dt><dd>Learning the rows you were given so closely that you learn things which are only true of those rows. Memorising instead of understanding.</dd>
+      <dt>Leakage</dt><dd>Anything that lets information reach your model that it would not have in real use. Usually a column you will not have at the moment you need the answer. It makes your score go up and the score worthless, and the model with it, until you take the column out and measure again.</dd>
+      <dt>Honest score</dt><dd>Not a technical term. It is the number you would be willing to put in writing to somebody who is going to spend money on it.</dd>
+    </dl>
+  </div>
+
+  <div class="note">
+    <span class="lbl">The one sentence to keep</span>
+    <p>A score measured on rows the model learned from is not a measurement. It is a memory test, and the more a model is able to memorise, the less that number means. A model too small to memorise anything will score about the same either way, which is a fact about that model and not a reason to trust the practice.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 2</span><span class="beat">Run</span><span>20 min</span></div>
+    <h2>Cut the file in two</h2>
+  </div>
+
+  <p>Open <code>band-03.ipynb</code>. Every cell on this page is already in it, in this order. You run them; you do not type them. The only typing you do in this step is in Part 8, on your own table.</p>
+
+  <div class="iff">
+    <span class="lbl">If JupyterLab is not open in your browser</span>
+    <p>It does not stay running between days. Open a terminal, move into the course folder, type <code>jupyter lab</code> and press Enter. Parts 4 and 6 of <a href="../../setup.html">the setup page</a> show you how.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If the first cell says FileNotFoundError</span>
+    <p>Jupyter is not standing in the course folder. Close it, move into the folder that holds <code>data</code>, and start it again from there. The path <code>data/bank.csv</code> is read from wherever Jupyter was started, not from where the notebook sits.</p>
+  </div>
+
+  <p>The first cell rebuilds everything you had at the end of Step 2: <code>said_yes_before</code> is 1 for the people who said yes to the last campaign and 0 for everybody else, <code>X</code> is the seven columns the model is allowed to look at, and <code>y</code> is the answer, 1 for yes and 0 for no.</p>
+  <p>Two things about the imports. The first line brings in two names at once, separated by a comma, instead of the two separate lines you wrote in Step 2. Same effect, less typing. The second line is new: scikit-learn keeps its tools in labelled drawers, and <code>model_selection</code> is the drawer for deciding which rows a model gets to see. That is where the splitter lives.</p>
+
+<pre><code>import pandas as pd
+from sklearn.tree import DecisionTreeClassifier, export_text
+from sklearn.model_selection import train_test_split
+
+df = pd.read_csv("data/bank.csv", sep=";")
+df["said_yes_before"] = (df["poutcome"] == "success").astype(int)
+
+cols = ["age", "balance", "day", "campaign",
+        "pdays", "previous", "said_yes_before"]
+
+X = df[cols]
+y = (df["y"] == "yes").astype(int)
+
+print(X.shape, y.sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(4521, 7) 521</code></p>
+    <p>Same table, same seven columns, same 521 people who said yes. You are starting from where Step 2 left you.</p>
+  </div>
+
+  <p>Now the cut.</p>
+
+<pre><code>X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=0)
+
+print(X_train.shape, X_test.shape)
+print(y_train.sum(), y_test.sum())</code></pre>
+
+  <p>Four new names on the left of one equals sign. <code>train_test_split</code> hands back four things at once, in that fixed order: the training columns, the test columns, the training answers, the test answers. Swap two of those names and everything below will run and be wrong, so copy the order exactly.</p>
+  <p>That line ends in an open bracket and carries on underneath. Python allows this: while a bracket is open, the line has not finished. The setup page warned you that a bracket you forget to close is an error, and it still is. A bracket you close on the next line is not. The indent on the second line is only there to make it easy to read.</p>
+  <p><code>test_size=0.25</code> means a quarter of the rows go into the test pile. <code>random_state=0</code> means the rows are shuffled the same way every time you run it. That is why your numbers should match the ones on this page. If a future version of scikit-learn ever changes how it breaks a tie, they could drift by a digit, and the numbers in <code>requirements.txt</code> are the ones every figure here was produced with.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(3390, 7) (1131, 7)</code>, then <code>383 138</code></p>
+    <p>3,390 people to learn from. 1,131 kept back. Of those kept back, 138 said yes.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If your numbers are different from mine</span>
+    <p>You left out <code>random_state=0</code>. Without it the rows are shuffled differently every single run, so your score changes every time you press Shift and Enter, and no two people in the world can compare notes. Put it back and run the cell again.</p>
+  </div>
+
+  <p>Before you measure anything, work out what the score to beat is. On the test pile only.</p>
+
+<pre><code>print(round((y_test == 0).mean(), 4))</code></pre>
+
+  <p>This is the lazy rule from Step 1, aimed at the test pile: say the commonest answer to everybody and never think again. <code>(y_test == 0)</code> is True for everybody who said no. Taking the mean of a column of True and False gives you the share that are True, because True counts as 1 and False counts as 0.</p>
+  <p>The <code>, 4</code> inside <code>round</code> is how many figures after the dot you want to keep. Every score on this page is rounded to four, so if you drop it you will see a number twenty digits long and think something has gone wrong. Nothing will have.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.878</code></p>
+    <p>Saying no to all 1,131 of them scores 0.878. That is the bar. Anything below it is worse than not bothering.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 3</span><span class="beat">Predict</span><span class="beat">Run</span><span>25 min</span></div>
+    <h2>The tree that knew everything</h2>
+  </div>
+
+  <p>Now the thing this step exists for.</p>
+
+  <div class="note">
+    <span class="lbl">Predict first. Write two numbers.</span>
+    <p>You are about to train the same unlimited tree from Step 2, but only on the 3,390 training people. Then you score it twice: once on the people it learned from, once on the 1,131 it has never seen.</p>
+    <p>Write down both numbers before you run it. Be specific. A prediction of "lower" is not a prediction.</p>
+  </div>
+
+<pre><code>big = DecisionTreeClassifier(random_state=0)
+big.fit(X_train, y_train)
+
+print(round(big.score(X_train, y_train), 4))
+print(round(big.score(X_test, y_test), 4))</code></pre>
+
+  <p>Look at what changed from Step 2. You train on <code>X_train, y_train</code>. You score twice, and the second scoring hands it <code>X_test, y_test</code>, which the tree has never met.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.9997</code>, then <code>0.7975</code></p>
+  </div>
+
+  <p>Read those two numbers again.</p>
+  <p>On the people it learned from: 0.9997, which is as near perfect as makes no difference.</p>
+  <p>On the people it has never seen: 0.7975.</p>
+  <p>The bar was 0.878. Your model is a long way under it. On this measure, saying no to every single person, without a computer, without a course, without any of this, beats what you just built.</p>
+
+  <p>Now find out what that actually costs.</p>
+
+<pre><code>guess = big.predict(X_test)
+
+print(((guess == 1) & (y_test == 1)).sum())
+print(((guess == 1) & (y_test == 0)).sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>25</code>, then <code>116</code></p>
+    <p>Out of the 138 people in the test pile who would have said yes, it found 25. To find those 25 it told you to ring 116 people who said no.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Say this one out loud</span>
+    <p>In Step 2 a tree like this one found 520 of 521 and wasted nothing. This one finds 25 of 138 and wastes 116 calls.</p>
+    <p>Trees of this kind were always this bad at the job. Step 2 could not show you, because it had no honest people left to ask about. Nothing got worse between the two steps except your information.</p>
+  </div>
+
+  <h3>Why it happened</h3>
+  <p>The tree kept asking questions until every one of the 3,390 training people sat alone or nearly alone in their own ending. Print it if you like: the first five questions down the left-hand side are <code>said_yes_before &lt;= 0.50</code>, then <code>age &lt;= 60.50</code>, then <code>pdays &lt;= 401.00</code>, then <code>day &lt;= 1.50</code>, then <code>balance &lt;= 19.50</code>. It goes 31 questions deep in places and finishes with 529 endings.</p>
+  <p>That wall is real. It is also about one person, not about people. The next person who arrives is on the wrong side of a wall that was built for somebody else.</p>
+  <p>This has a name and you now own it: <strong>overfitting</strong>. The tree learned the rows instead of the pattern.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 4</span><span class="beat">Run</span><span class="beat">Investigate</span><span>20 min</span></div>
+    <h2>The small tree keeps its word</h2>
+  </div>
+
+  <p>Same split. Same data. Two questions instead of thirty-one.</p>
+
+<pre><code>small = DecisionTreeClassifier(max_depth=2, random_state=0)
+small.fit(X_train, y_train)
+
+print(round(small.score(X_train, y_train), 4))
+print(round(small.score(X_test, y_test), 4))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.8941</code>, then <code>0.893</code></p>
+  </div>
+
+  <p>The two numbers are almost the same. That tells you one specific thing: this tree is not memorising. It does about as well on strangers as it did on its own homework.</p>
+  <p>It does not tell you the tree is good, or honest, or worth shipping. Part 5 hands you a model with no gap at all between the two numbers that is completely worthless. A small gap rules out one fault. It is not a certificate.</p>
+  <p>It is also above the 0.878 bar, which the big tree was not.</p>
+
+<pre><code>guess_small = small.predict(X_test)
+
+print(((guess_small == 1) & (y_test == 1)).sum())
+print(((guess_small == 1) & (y_test == 0)).sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>22</code>, then <code>5</code></p>
+  </div>
+
+  <h3>Put the two side by side</h3>
+  <table class="grid">
+    <thead><tr><th>On the 1,131 people it never saw</th><th>Big tree</th><th>Small tree</th></tr></thead>
+    <tbody>
+      <tr><td>Score</td><td>0.7975</td><td>0.893</td></tr>
+      <tr><td>Yes-people found, out of 138</td><td>25</td><td>22</td></tr>
+      <tr><td>Calls wasted</td><td>116</td><td>5</td></tr>
+    </tbody>
+  </table>
+
+  <p>The big tree finds three more people. It burns 111 extra phone calls to do it.</p>
+  <p>If a call costs your bank five euros, the big tree spent 555 euros to find three extra customers. Somebody has to decide whether that was worth it, and that somebody is you, and you cannot decide it from a score alone.</p>
+
+  <div class="note">
+    <span class="lbl">Write this in your README before you go on</span>
+    <p>One line: which of the two you would hand to the bank, and what the extra three customers cost.</p>
+    <p>There is a defensible answer either way. What is not defensible is picking the bigger score without knowing what it bought.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 5</span><span class="beat">Predict</span><span class="beat">Modify</span><span>20 min</span></div>
+    <h2>Cheat one: leave the answer in</h2>
+  </div>
+
+  <p>You have just seen a split catch a bad model. Now watch a split fail to catch a worse one.</p>
+  <p>You are going to put the answer itself into the table of columns, as if you had copied it in by mistake. People do this every week, and it is one of the two standard ways a real project produces a beautiful number that means nothing. Part 6 has the other one.</p>
+
+  <div class="note">
+    <span class="lbl">Predict first. Write two numbers.</span>
+    <p>The tree gets a column that is literally the answer. It is trained on 3,390 people and scored on 1,131 it has never seen.</p>
+    <p>What does it score on the people it learned from? What does it score on the strangers? Write both down.</p>
+  </div>
+
+<pre><code>X_leak = X.copy()
+X_leak["answer"] = y
+
+L_train, L_test, y_train, y_test = train_test_split(
+    X_leak, y, test_size=0.25, random_state=0)
+
+leaky = DecisionTreeClassifier(max_depth=2, random_state=0)
+leaky.fit(L_train, y_train)
+
+print(round(leaky.score(L_train, y_train), 4))
+print(round(leaky.score(L_test, y_test), 4))</code></pre>
+
+  <p><code>X.copy()</code> again, so that the table you have been using is left alone. Then one new column called <code>answer</code>, holding exactly the thing you are trying to guess.</p>
+  <p>In the printing line further down you will see <code>cols + ["answer"]</code>. A plus between two lists joins them end to end and hands back a new list of eight names. It does not change <code>cols</code>, which still holds seven and is used again in Part 7.</p>
+  <p>The split runs with the same <code>random_state=0</code>, so the same people go to the same side as before. <code>y_train</code> and <code>y_test</code> come out holding exactly what they held before. That is the whole point of <code>random_state</code>.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>1.0</code>, then <code>1.0</code></p>
+  </div>
+
+  <p>A flat, perfect score on 1,131 people it has never met.</p>
+  <p>Nothing turned red. No warning appeared. The split, the thing that caught the bad model in Part 3, did not make a sound here.</p>
+
+  <h3>Now look at it</h3>
+
+<pre><code>print(export_text(leaky, feature_names=cols + ["answer"]))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>|--- answer &lt;= 0.50
+|   |--- class: 0
+|--- answer &gt;  0.50
+|   |--- class: 1</code></pre>
+    <p>One question. It asks whether the answer is the answer.</p>
+  </div>
+
+  <p>You gave it seven columns of real information and one column of the answer, and it threw the seven away. Of course it did. It tries every cut of every column and keeps the best one, and nothing beats the answer.</p>
+
+  <div class="note">
+    <span class="lbl">This is the lesson, and it is not about this cell</span>
+    <p>Nobody types <code>X["answer"] = y</code> on purpose. It happens because somebody joined two files on a customer number, and the second file already had the outcome in it, and it arrived under a name like <code>status_final</code> or <code>closed_flag</code>.</p>
+    <p>It will not look like the answer. It will look like a column.</p>
+    <p>The tell is the score. When a model you did not expect much from returns 1.0, or 0.99, your first thought is not "it worked". Your first thought is "what did I hand it".</p>
+  </div>
+
+  <h3>How you catch it</h3>
+  <p>Two habits, and you already have both of them.</p>
+  <ol>
+    <li>Print the tree, the way you just did. If one column is doing all the work, look hard at that column.</li>
+    <li>Take that column out and run it again. Taking a column out means making a shorter list and passing that instead, the mirror of the plus you just met:
+      <code>seven_minus = ["age", "balance", "day", "campaign", "pdays", "previous"]</code>, then train on <code>X[seven_minus]</code>.</li>
+  </ol>
+  <div class="note">
+    <span class="lbl">What a cliff does and does not prove</span>
+    <p>If the score collapses when you remove one column, you have learned that the column carries almost everything. That is a reason to look at it. It is not a verdict.</p>
+    <p>A column can be the most useful thing in your table and still be perfectly honest. The strongest column you have is <code>said_yes_before</code>. It is the first question every tree in this course has asked, and there is nothing wrong with it, because you know who said yes to the last campaign long before you pick up the phone today.</p>
+    <p>So the cliff tells you where to look. The next part tells you what to look for.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 6</span><span class="beat">Modify</span><span class="beat">Investigate</span><span>20 min</span></div>
+    <h2>Cheat two: the one that does not look like cheating</h2>
+  </div>
+
+  <p>That last one was easy to spot once you looked. This one is not, and this one is the reason this step is in the course.</p>
+  <p>The file has a column that has never been in your seven: <code>duration</code>. It is how many seconds the phone call lasted. If you did Step 1&#39;s Silver task you met it once and were asked to write down why the bank could never use it. This is that, with numbers.</p>
+  <p>It is not the answer. Nobody copied it in by mistake. It was collected honestly, it is in the file the bank shipped, and every check you have ever run would let it through.</p>
+
+<pre><code>cols_d = cols + ["duration"]
+
+D_train, D_test, y_train, y_test = train_test_split(
+    df[cols_d], y, test_size=0.25, random_state=0)
+
+deep = DecisionTreeClassifier(max_depth=3, random_state=0)
+deep.fit(D_train, y_train)
+
+print(round(deep.score(D_test, y_test), 4))
+
+guess_d = deep.predict(D_test)
+print(((guess_d == 1) & (y_test == 1)).sum())
+print(((guess_d == 1) & (y_test == 0)).sum())</code></pre>
+
+  <p><code>cols + ["duration"]</code> makes a new list of eight names without touching <code>cols</code>. <code>max_depth=3</code> gives it one more question than the small tree had, which it needs to use the new column properly.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.9072</code>, then <code>64</code>, then <code>31</code></p>
+  </div>
+
+  <p>0.9072 on strangers. That is the best honest-looking number in this course so far. It beats the 0.878 bar properly, and it finds 64 of the 138 instead of 22.</p>
+  <p>It is not free. Wasted calls go from 5 to 31, so by the five-euro arithmetic in Part 4 you spent 130 euros to find 42 more customers. That is a good trade, and you should be able to say so with the numbers in your hand rather than by pointing at the score. In a real job you would be tempted to send this in an email with an exclamation mark in it.</p>
+
+  <div class="note">
+    <span class="lbl">Do not run anything. Answer this.</span>
+    <p>The bank wants to use your model on Monday morning to pick who to ring.</p>
+    <p>It is Monday morning. You have not rung anybody yet. What is the value of <code>duration</code> for the person you are about to ring?</p>
+  </div>
+
+  <p>There isn't one. The call has not happened. Its length is not a fact about the customer, it is a fact about a call you have not made.</p>
+  <p>Long calls and yes answers do go together. Which one causes the other is a good argument to have over lunch and it does not matter here. What matters is the order in time: the length exists only after the call, and you have to choose who to ring before it.</p>
+  <p>The column is real. The number is real. The model is worthless, because on Monday morning the column is empty for every person you care about.</p>
+
+  <div class="note">
+    <span class="lbl">The question that catches this, and the only one that does</span>
+    <p>For every column: <strong>would I know this, for a new person, at the moment I have to answer?</strong></p>
+    <p>Not "is it in the file". Not "is it allowed". Not "does it help". Would I have it, then, for somebody I have not dealt with yet.</p>
+    <p>No script can answer that for you. It is a question about how the work happens, and you get the answer by asking whoever does the work.</p>
+  </div>
+
+  <p>This is <strong>leakage</strong>, the fifth word in Part 1, and now it has a face.</p>
+  <p>Nobody hid it. Open <code>data/bank-names.txt</code>, the notes that came with the file, and just above the list of columns there is a heading: <code>related with the last contact of the current campaign</code>. Four columns sit under it. Whoever wrote that heading was telling you exactly which columns belong to the call itself. That is why Step 0 made you open the notes.</p>
+
+  <div class="note">
+    <span class="lbl">Now do it to yourself. This one is not rhetorical.</span>
+    <p>Four columns sit under that heading. One of them is <code>duration</code>. Two of the others are in the seven you have been calling honest all step.</p>
+    <p>Open the notes, find them, and ask the Part 6 question of each. Write down what you decide and why, one line each, before you start Step 4.</p>
+    <p>There is a defensible answer for both, and it is not the same answer as for <code>duration</code>. What is not defensible is using them for three steps without noticing they were there. Nor did I, until somebody read this page looking for exactly this.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Write this in your README</span>
+    <p>Three lines. What <code>duration</code> did to the score, the sentence you would say to a manager who saw 0.9072 and asked why you are not shipping it, and the two columns you found under that heading in the notes.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 7</span><span class="beat">Predict</span><span class="beat">Modify</span><span>25 min</span></div>
+    <h2>Cheat three: the same person twice</h2>
+  </div>
+
+  <p>One more, and this one attacks the split itself.</p>
+  <p>First, check the file you have.</p>
+
+<pre><code>print(df.duplicated().sum())</code></pre>
+
+  <p><code>.duplicated()</code> marks every row that is an exact copy of a row further up. Summing it counts them.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0</code></p>
+    <p>Clean. Not one repeated row in 4,521. Real files are rarely this tidy, so you are going to break it on purpose.</p>
+  </div>
+
+<pre><code>twice = pd.concat([df, df], ignore_index=True)
+
+print(twice.shape)
+print(twice.duplicated().sum())</code></pre>
+
+  <p><code>pd.concat</code> stacks tables on top of each other. Handing it <code>[df, df]</code> stacks the file on itself, so every person now appears twice. <code>ignore_index=True</code> renumbers the rows from 0 so there are no repeated row numbers.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(9042, 18)</code>, then <code>4521</code></p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Predict first. One number.</span>
+    <p>Now the unlimited tree again, the one that scored 0.7975 on strangers. Same settings, same quarter kept back. The only change is that every person is in the file twice.</p>
+    <p>What does it score on the test pile now?</p>
+  </div>
+
+<pre><code>X2 = twice[cols]
+y2 = (twice["y"] == "yes").astype(int)
+
+X2_train, X2_test, y2_train, y2_test = train_test_split(
+    X2, y2, test_size=0.25, random_state=0)
+
+big2 = DecisionTreeClassifier(random_state=0)
+big2.fit(X2_train, y2_train)
+
+print(round(big2.score(X2_train, y2_train), 4))
+print(round(big2.score(X2_test, y2_test), 4))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.9999</code>, then <code>0.9447</code></p>
+  </div>
+
+  <p>0.7975 became 0.9447. The tree is exactly as bad as it was. The data is exactly the same data. Nobody added a single new fact.</p>
+
+  <p>There is a tool for exact copies, and it is worth meeting now.</p>
+
+<pre><code>print(twice.drop_duplicates().shape)</code></pre>
+
+  <p><code>.duplicated()</code> marks the copies. <code>.drop_duplicates()</code> throws them away and hands back the table without them. It matches on the whole row: every value in every column has to be identical.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(4521, 18)</code></p>
+    <p>Back to the file you started with. That is the fix, when the copies are exact.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">This does not happen to every model</span>
+    <p>Run the small tree on the doubled table and watch what it does. Predict first: up, down, or unmoved?</p>
+  </div>
+
+<pre><code>small2 = DecisionTreeClassifier(max_depth=2, random_state=0)
+small2.fit(X2_train, y2_train)
+
+print(round(small2.score(X2_test, y2_test), 4))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.8859</code></p>
+    <p>It went down, from 0.893. Copies did not flatter it at all.</p>
+  </div>
+
+  <p>So the rule is not "duplicates raise your score". It is narrower and more useful than that. Copies pay off only for a model that can memorise, because memorising is the only way to profit from seeing the same person twice. The bigger the model, the more it gains. Yours gained fifteen points and went from useless to respectable-looking.</p>
+
+  <h3>What happened</h3>
+  <p>The split shuffles rows, not people. When a person appears twice, one copy can land in the training pile and the other in the test pile.</p>
+  <p>The tree memorises the copy it trained on. Then you test it on the twin, and it recognises it perfectly, because it has seen that exact person before.</p>
+  <p>About three quarters of the test pile has a twin sitting in the training pile. Your test set is not a test. It is most of the homework again, handed back in a different order.</p>
+
+  <div class="note">
+    <span class="lbl">The rule you take away</span>
+    <p>A split is only honest if a person cannot be on both sides of it.</p>
+    <p>Rows are not people. Split by whatever a person is in your table: a customer number, a household, a patient, a school. Doing that properly needs tools you do not have yet, so for now the job is to notice when you are exposed, and write it down. Step 14 gives you the tools, and Step 17 handles the version of this trap that time creates.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 8</span><span class="beat">Make</span><span>40 min</span><span>No answer given</span></div>
+    <h2>Split your own table</h2>
+  </div>
+
+  <p>No code here and no answer at the end. Use the table you signed up in Step 0 and modelled in Step 2.</p>
+
+  <div class="note">
+    <span class="lbl">Use new names</span>
+    <p><code>mine</code>, not <code>df</code>. <code>my_X</code> and <code>my_y</code>, not <code>X</code> and <code>y</code>. If you reuse the names above, the cells you already ran will still work and print numbers that look fine and are about the wrong table.</p>
+    <p>Your own file is not in the <code>data</code> folder, so the path is not <code>data/bank.csv</code>. Put a copy of your file into that folder and read it as <code>data/your-file.csv</code>. That is the least fiddly way, and paths are Step 20&#39;s problem, not today&#39;s.</p>
+  </div>
+
+  <h3>The brief</h3>
+  <p>Split your own table, train your depth 2 tree on the training half only, and get your first honest number.</p>
+
+  <h3>It is done when</h3>
+  <ul>
+    <li>You have four things with sensible names, from one <code>train_test_split</code> with <code>random_state=0</code>, and you have printed the shapes to check the split did what you think.</li>
+    <li>You know the bar on your own test pile: what saying the commonest answer to everybody would score. Not the bar from Step 1. The bar on the test half. You already have the tool for this from Step 0: run <code>value_counts()</code> on your test answers, take the biggest count, and divide it by the number of rows in the test half.</li>
+    <li>You have your depth 2 tree scored twice, on the training half and on the test half, and both numbers are written in your README next to each other.</li>
+    <li>You have an unlimited tree scored the same two ways, so you can see the gap open up on your own data.</li>
+    <li><strong>You have gone through your columns one at a time and asked the Part 6 question of each: would I know this, for a new person, at the moment I have to answer?</strong> Write the list. Mark every column you are not sure about.</li>
+    <li>Anything you marked, you take out and run again, and you write down what the score did. Taking a column out means writing a shorter list of names and passing that one instead, the way Part 5 showed you.</li>
+    <li>You have run <code>.duplicated().sum()</code> on your own table. If it is not zero, print a few of them with <code>mine[mine.duplicated(keep=False)].head(10)</code> and work out whether they are the same person twice or two people who happen to match. <code>keep=False</code> marks both copies rather than only the second, which is what you want when you are looking at them rather than deleting them.</li>
+  </ul>
+
+  <div class="iff">
+    <span class="lbl">If your two scores are almost the same and both are poor</span>
+    <p>That is not overfitting, and splitting will not fix it. It is one of two things. Either the columns you have do not say enough about the answer, or the model is too small to use what they say. Try an unlimited tree: if it too is poor on both halves, it is the columns. Either way it is a real finding and worth a line in your README, and Step 5 is where you learn to build the column your table is missing.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If your test pile has almost no yes-people in it</span>
+    <p>With a small table, a quarter of a rare answer can be five or six people, and a score built on six people moves wildly. Note the number in your README. Step 7 is where you learn the right way to score a rare answer, and it starts from exactly this complaint.</p>
+  </div>
+
+  <h3>Working alone</h3>
+  <p>Take your column list to somebody who works in the area your data comes from. A nurse for hospital data, a shopkeeper for sales, a teacher for school data.</p>
+  <p>Ask one question: for each of these, would you know it before the thing happens? Write down what they say. You are looking for the column they hesitate over.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 9</span><span class="beat">Ship</span><span>15 min</span></div>
+    <h2>Write it up</h2>
+  </div>
+
+  <p>Add to the README you started in Step 0.</p>
+  <ul>
+    <li>Your table from Part 4: big tree and small tree, score, found, wasted, on the test pile.</li>
+    <li>Which of the two you would hand over, and what the extra customers cost.</li>
+    <li>What <code>duration</code> did, and the sentence you would say to the manager.</li>
+    <li>Your own table's two scores, training and test, for both trees.</li>
+    <li>Your column list from Part 8, with the ones you marked and what happened when you took them out.</li>
+    <li>One line: what you wrote in Part 5 of Step 2, and whether this step agreed with you.</li>
+  </ul>
+
+  <div class="note">
+    <span class="lbl">Then say it to somebody</span>
+    <p>Find a person who does not code. Tell them, in under a minute, how a computer can score 100 percent and still be useless.</p>
+    <p>If they say "like cramming for an exam", you have explained it. If they go quiet, you have not, and the fix is Part 0: tell them about the eight people.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 10</span><span class="beat">Check</span><span>15 min</span></div>
+    <h2>Check yourself</h2>
+  </div>
+
+  <p>Six questions. Answer them in writing before you open the answers.</p>
+  <p>One counts more than the other five. You can get five right and still not pass this step.</p>
+
+  <ol class="qs">
+    <li>Your tree scores 0.9997 on the training pile and 0.7975 on the test pile. Which of those two numbers do you put in an email, and why the other one is worthless.</li>
+    <li>The small tree found 22 of 138 and the big tree found 25. Why is the small tree still the better model?</li>
+    <li>You add a column and your test score jumps from 0.89 to 0.99. Name the first two things you do, in order.</li>
+    <li class="marked">
+      <p>A colleague splits her rows, trains on the training rows, and scores 0.91 on the test rows. She shows you the code and the split is done correctly.</p>
+      <p>Then she finds that every customer was entered into the system twice, once with their name misspelled, so the two rows are not exact copies of each other.</p>
+      <p><strong>Is her 0.91 still honest? Say what is happening to it, and say what she should do. Then say why <code>drop_duplicates()</code> does not fix it.</strong></p>
+    </li>
+    <li><code>duration</code> is a real column, honestly collected, and it raises the score. In one sentence, what is wrong with using it?</li>
+    <li>You split by rows. Give one example, from any kind of work, where a person can end up on both sides of that split.</li>
+  </ol>
+
+  <details>
+    <summary>Open the answers, once all six are written down</summary>
+    <ol>
+      <li>The 0.7975. It is the only one measured on people the tree did not learn from. The 0.9997 is a memory test: it tells you the tree can recall its own homework, which nobody is paying for.</li>
+      <li>Because it found nearly as many for 5 wasted calls instead of 116. Twenty-two customers for five wasted calls is a business. Twenty-five for 116 is a phone bill. The small tree is also not memorising, which its two nearly equal scores tell you, so at least it is doing on strangers what it did in training. Whether it still works next month is a different question, and no split you have made can answer it.</li>
+      <li>Print the model and see which column is doing the work. Then take that column out and run it again. If the score collapses, that column is carrying nearly everything, which tells you where to look and nothing more. The verdict comes from asking whether you would have that column, for a new person, at the moment you have to answer. A column can carry nearly everything and be perfectly honest.</li>
+      <li>
+        <p>No, it is not honest, and it is inflated for exactly the reason yours was in Part 7. The same customer is on both sides of the split. The model memorises one copy and recognises the twin, so a chunk of her test pile is homework she has already marked.</p>
+        <p><code>drop_duplicates()</code> looks for rows that match exactly. Her two rows do not match, because one name is misspelled. It will delete nothing and report nothing, and she will believe her data is clean.</p>
+        <p>She has to split on the person, not the row: work out who is who first, using whatever identifies a customer, then send all of one person's rows to the same side. Mark yourself right only if you said the misspelling is what defeats the exact-match check. Saying "her data is dirty" is half.</p>
+      </li>
+      <li>You will not have it when you need it. On the morning you have to choose who to ring, no call has happened, so the column is empty for every person you care about.</li>
+      <li>Any answer where one real thing produces several rows. A patient with several visits. A household with several bank accounts. A shop with a row per week. A student sitting the same exam twice.</li>
+    </ol>
+  </details>
+
+  <div class="note">
+    <span class="lbl">If you got the marked one wrong</span>
+    <p>Do not move on. Go back to Part 7 and run it again, and this time write down what the split actually shuffles.</p>
+    <p>Every step from here on measures itself on a test pile. If you do not fully believe that a test pile can lie to you, every number in the rest of this course is decoration.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Stretch</span><span>Optional</span><span>Harder</span></div>
+    <h2>If you want more</h2>
+  </div>
+
+  <div class="tier">
+    <h3><span>Bronze</span></h3>
+    <p>Train trees at depth 1, 2, 3, 5, 10 and unlimited. For each one write two numbers: the training score and the test score.</p>
+    <p>One column climbs the whole way. The other climbs and then turns round. Find where it turns, and write down what that turning point is worth to somebody choosing a model.</p>
+  </div>
+
+  <div class="tier">
+    <h3><span>Silver</span></h3>
+    <p>Run the Part 2 split five times with <code>random_state</code> set to 0, 1, 2, 3 and 4, and score the depth 2 tree on the test pile each time.</p>
+    <p>Write down the five numbers and the gap between the largest and the smallest. Then answer this: if you had run it once and got the highest of the five, and put that in a report, what exactly would you have done wrong?</p>
+  </div>
+
+  <div class="tier">
+    <h3><span>Gold</span></h3>
+    <p>Go back to the duplicates in Part 7, but instead of copying the whole file, copy only the 521 people who said yes.</p>
+    <p>Split, train the unlimited tree, and write down the test score and the number found. Then explain what happened, and why somebody trying to help a model find rare answers might do this without realising what it does to their score.</p>
+  </div>
+</section>
+
+<div class="exit">
+  <h2>Before you move on</h2>
+  <p>All seven, or it is a not yet.</p>
+  <dl>
+    <dt>The thing you built.</dt>
+    <dd>Your own table split, with both trees scored on both halves, four numbers in your README.</dd>
+    <dt>The column list.</dt>
+    <dd>Every column in your own table, marked for whether you would have it at the moment you need the answer, and what happened when you removed the ones you marked.</dd>
+    <dt>The comparison.</dt>
+    <dd>Big tree against small tree on the test pile: score, found, wasted, for both.</dd>
+    <dt>Check yourself.</dt>
+    <dd>Five of six right, including the marked one about the misspelled names.</dd>
+    <dt>The build log.</dt>
+    <dd>One thing that broke or surprised you, and one prediction you wrote down that turned out wrong. Part 5 and Part 7 both ask you to predict; at least one of those predictions was wrong.</dd>
+    <dt>It still runs.</dt>
+    <dd>Kernel, then Restart Kernel and Run All Cells. Nothing should turn red.</dd>
+    <dt>Ninety seconds, out loud.</dt>
+    <dd>Record yourself explaining why a score of 1.0 is a reason to worry. Every step ends this way, and this is the one an interviewer is most likely to ask you.</dd>
+  </dl>
+  <p>Keep your Part 4 table. Step 7 comes back to it and shows you that both of those scores were answering the wrong question.</p>
+</div>
+
+<div class="onward"><a class="prev" href="../band-02/band-02.html">Step 2</a><span class="soon">Step 4 is being built. It starts from the <code>ValueError</code> at the end of Step 2, and it is the one where your table finally stops refusing to be a model.</span></div>
+
+</div>
+
+<!--progress-->
+<style>
+  .rail{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ground);
+    border-bottom:1px solid var(--rule)}
+  .rail-bar{height:3px;background:var(--accent);width:0%;transition:width .12s linear}
+  .rail-in{max-width:720px;margin:0 auto;padding:7px 26px 8px;display:flex;gap:14px;
+    align-items:baseline;justify-content:space-between;font-family:var(--mono);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .rail-in b{color:var(--ink);font-weight:600;letter-spacing:.06em}
+  .rail-in .done{color:var(--accent);font-weight:600}
+  .rail.finished .rail-bar{background:var(--good)}
+  .rail.finished .done{color:var(--good)}
+  body{padding-top:34px}
+
+  .toc{border:1px solid var(--rule);border-radius:5px;background:var(--surface);
+    margin:30px 0 0;overflow:hidden}
+  .toc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:13px 18px;border-bottom:1px solid var(--rule);background:var(--code-bg);
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted)}
+  .toc-head b{color:var(--accent);font-weight:600}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:baseline;
+    padding:10px 18px;border-top:1px solid var(--rule-soft);font-size:15.5px}
+  .toc li:first-child{border-top:none}
+  .toc li.here{background:var(--accent-soft)}
+  .toc input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;
+    align-self:center}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{color:var(--accent)}
+  .toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  .toc li.ticked a{color:var(--muted);text-decoration:line-through}
+  .toc .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .toc.plain li{grid-template-columns:1fr auto}
+
+  .nextpart{display:block;margin:30px 0 0;padding:13px 0 0;border-top:1px solid var(--rule-soft);
+    font-family:var(--display);font-weight:600;font-size:15px;color:var(--accent);
+    text-decoration:none}
+  .nextpart:hover{opacity:.75}
+  .nextpart span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);display:block;font-weight:500;margin-bottom:2px}
+  @media (max-width:600px){ .rail-in{padding:7px 18px 8px} .rail-in .wide{display:none} }
+</style>
+<script>
+(function () {
+  var TICKS = true;
+
+  // Browsers block storage for pages opened straight off the disk, and in some
+  // private windows. Ticks that silently forget are worse than no ticks, so the
+  // boxes are only offered where they will actually be remembered.
+  var CAN_STORE = (function () {
+    // A page opened straight off the disk gets its own throwaway origin in some
+    // browsers: setItem succeeds and the value is gone by the next load. The
+    // probe below cannot tell the difference, so rule that case out by name.
+    if (location.protocol === "file:") return false;
+    try {
+      localStorage.setItem("ladder:probe", "1");
+      localStorage.removeItem("ladder:probe");
+      return true;
+    } catch (e) { return false; }
+  })();
+
+  function store(key, value) {
+    if (!CAN_STORE) return;
+    try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); }
+    catch (e) { /* nothing to do; the page still works */ }
+  }
+  function read(key) {
+    if (!CAN_STORE) return null;
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  var parts = [].slice.call(document.querySelectorAll("section.part"))
+    .filter(function (s) { return s.querySelector(".part-head h2"); });
+  var exit = document.querySelector(".exit");
+  if (exit) parts.push(exit);
+  if (parts.length < 3) return;
+
+  var key = "ladder:" + location.pathname + ":";
+  var wrap = document.querySelector(".wrap");
+  var mast = document.querySelector(".mast");
+  if (!wrap || !mast) return;
+
+  // the bar across the top
+  var rail = document.createElement("div");
+  rail.className = "rail";
+  rail.innerHTML = '<div class="rail-bar"></div><div class="rail-in">' +
+    '<span class="where">&nbsp;</span><span class="done wide"></span></div>';
+  document.body.insertBefore(rail, document.body.firstChild);
+  var bar = rail.querySelector(".rail-bar");
+  var where = rail.querySelector(".where");
+  var doneOut = rail.querySelector(".done");
+
+  // the contents panel
+  var toc = document.createElement("div");
+  toc.className = "toc" + (TICKS ? "" : " plain");
+  var list = document.createElement("ol");
+  var total = parts.length;
+
+  // "Part 4 of 10" must count the numbered parts, not every section on the page.
+  var numbered = parts.filter(function (part) {
+    var line = part.querySelector(".part-line span");
+    return line && /^Part \d+$/.test(line.textContent.trim());
+  }).length;
+
+  parts.forEach(function (part, i) {
+    if (!part.id) part.id = "part-" + i;
+    var head = part.querySelector(".part-head h2") || part.querySelector("h2");
+    var line = part.querySelector(".part-line span");
+    var label = line ? line.textContent.trim() : (part === exit ? "Finish" : "");
+    if (/^Part \d+$/.test(label)) {
+      label = label + " of " + numbered;
+      line.textContent = label;
+    }
+
+    var li = document.createElement("li");
+    var box = "";
+    if (TICKS && CAN_STORE) {
+      box = '<input type="checkbox" aria-label="Mark this part done" data-i="' + i + '">';
+    }
+    li.innerHTML = box + '<a href="#' + part.id + '">' +
+      (head ? head.textContent.trim() : "Section") + '</a>' +
+      '<span class="lab">' + label + '</span>';
+    list.appendChild(li);
+  });
+
+  if (TICKS && !CAN_STORE) toc.className += " plain";
+  toc.innerHTML = '<div class="toc-head"><span>' +
+    (TICKS ? "What is in this step" : "What is on this page") +
+    '</span><b class="count"></b></div>';
+  toc.appendChild(list);
+  mast.insertAdjacentElement("afterend", toc);
+
+  var rows = [].slice.call(list.children);
+  var count = toc.querySelector(".count");
+
+  function paint() {
+    var done = 0;
+    rows.forEach(function (row, i) {
+      var on = TICKS && read(key + i) === "1";
+      row.classList.toggle("ticked", !!on);
+      var box = row.querySelector("input");
+      if (box) box.checked = !!on;
+      if (on) done++;
+    });
+    if (TICKS && CAN_STORE) {
+      count.textContent = done + " of " + total + " ticked";
+      doneOut.textContent = done + " of " + total + " ticked";
+      rail.classList.toggle("finished", done === total);
+      if (done === total) doneOut.textContent = "All parts ticked";
+    } else if (TICKS) {
+      count.textContent = total + " parts";
+      doneOut.textContent = "Open on the web to tick parts off";
+    } else {
+      count.textContent = total + " sections";
+    }
+  }
+
+  list.addEventListener("change", function (e) {
+    var box = e.target.closest("input[type=checkbox]");
+    if (!box) return;
+    store(key + box.dataset.i, box.checked ? "1" : null);
+    paint();
+  });
+
+  // a pointer at the foot of each part
+  parts.forEach(function (part, i) {
+    if (i + 1 >= parts.length) return;
+    var next = parts[i + 1];
+    var head = next.querySelector(".part-head h2") || next.querySelector("h2");
+    if (!head) return;
+    var a = document.createElement("a");
+    a.className = "nextpart";
+    a.href = "#" + next.id;
+    a.innerHTML = "<span>Next</span>" + head.textContent.trim();
+    part.appendChild(a);
+  });
+
+  function onScroll() {
+    var top = window.scrollY || document.documentElement.scrollTop;
+    var height = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (height > 0 ? Math.min(100, (top / height) * 100) : 0) + "%";
+    var current = 0;
+    parts.forEach(function (part, i) {
+      if (part.getBoundingClientRect().top <= 80) current = i;
+    });
+    rows.forEach(function (row, i) { row.classList.toggle("here", i === current); });
+    var lab = rows[current].querySelector(".lab").textContent;
+    var name = rows[current].querySelector("a").textContent;
+    where.innerHTML = "<b>" + (lab ? lab + " &middot; " : "") + name + "</b>";
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  paint();
+  onScroll();
+})();
+</script>
+<!--/progress-->

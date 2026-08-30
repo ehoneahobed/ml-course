@@ -56,11 +56,16 @@ columns coming out in the same order every time.
 
 ## Splitting — bands 3, 14, 17
 
-    train_test_split(X, y, test_size=, random_state=42, stratify=y)
-    a second split for validation
-    KFold(n_splits=5).split(X)  → train_idxs, val_idxs  → X.iloc[idxs]
-    cross_val_score(model, X, y, cv=)
-    a split on a date, for anything with time in it
+    train_test_split(X, y, test_size=, random_state=0)    taught, step 3
+    stratify=y                                            [gap] step 7 owns it
+    df.duplicated().sum()                                 taught, step 3
+    pd.concat([a, b], ignore_index=True)                  taught, step 3
+    a second split for validation                         [gap] step 14
+    KFold(n_splits=5).split(X)  → train_idxs, val_idxs  → X.iloc[idxs]   [gap] step 14
+    cross_val_score(model, X, y, cv=)                     [gap] step 14
+    a split on a date, for anything with time in it       [gap] step 17
+    a split on the person, not the row                    taught by hand, step 3;
+                                                          no call for it yet [gap]
 
 ## Models — bands 2, 8 to 13
 

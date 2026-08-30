@@ -20,6 +20,7 @@ Run from the repo root:
     python3 tools/check_numbers.py band-01         # one band
 """
 
+import html
 import re
 import sys
 from pathlib import Path
@@ -173,6 +174,87 @@ def band_02():
     }
 
 
+def band_03():
+    """Step 3 is measured on a split, so every number here depends on the
+    split as well as the data. random_state=0 is part of the promise: without
+    it these numbers move on every run and no learner can check their work."""
+    from sklearn.model_selection import train_test_split
+    from sklearn.tree import DecisionTreeClassifier
+
+    d = df.copy()
+    d["said_yes_before"] = (d["poutcome"] == "success").astype(int)
+    cols = ["age", "balance", "day", "campaign",
+            "pdays", "previous", "said_yes_before"]
+    yy = (d["y"] == "yes").astype(int)
+
+    Xtr, Xte, ytr, yte = train_test_split(d[cols], yy, test_size=0.25, random_state=0)
+
+    def pair(model, X_test, y_test):
+        g = model.predict(X_test)
+        return int(((g == 1) & (y_test == 1)).sum()), int(((g == 1) & (y_test == 0)).sum())
+
+    big = DecisionTreeClassifier(random_state=0).fit(Xtr, ytr)
+    small = DecisionTreeClassifier(max_depth=2, random_state=0).fit(Xtr, ytr)
+    big_found, big_wasted = pair(big, Xte, yte)
+    small_found, small_wasted = pair(small, Xte, yte)
+
+    deep_cols = cols + ["duration"]
+    Dtr, Dte, dytr, dyte = train_test_split(d[deep_cols], yy, test_size=0.25, random_state=0)
+    deep = DecisionTreeClassifier(max_depth=3, random_state=0).fit(Dtr, dytr)
+    deep_found, deep_wasted = pair(deep, Dte, dyte)
+
+    twice = pd.concat([d, d], ignore_index=True)
+    y2 = (twice["y"] == "yes").astype(int)
+    X2tr, X2te, y2tr, y2te = train_test_split(twice[cols], y2, test_size=0.25, random_state=0)
+    big2 = DecisionTreeClassifier(random_state=0).fit(X2tr, y2tr)
+    small2 = DecisionTreeClassifier(max_depth=2, random_state=0).fit(X2tr, y2tr)
+
+    # The page quotes the first five questions down the left of the big tree.
+    # They were invented once, and none of the five was a cut the tree makes.
+    first_five, node = [], 0
+    while len(first_five) < 5 and big.tree_.feature[node] >= 0:
+        first_five.append(f"{cols[big.tree_.feature[node]]} "
+                          f"<= {big.tree_.threshold[node]:.2f}")
+        node = big.tree_.children_left[node]
+
+    # The eight real people the learner memorises on paper in Part 0, and the
+    # four they then fail. If a row moves in the file, the paper exercise is
+    # quietly about somebody else, and nothing else would notice.
+    eight = d.loc[[1347, 2666, 1111, 3598, 1913, 447, 3073, 3202]]
+    four = d.loc[[975, 2195, 979, 4261]]
+
+    return {
+        "rows and yes-people": f"({len(d)}, {len(cols)}) {int(yy.sum())}",
+        "the two halves": f"({len(Xtr)}, {len(cols)}) ({len(Xte)}, {len(cols)})",
+        "yes-people either side": f"{int(ytr.sum())} {int(yte.sum())}",
+        "the bar on the test pile": f"{(yte == 0).mean():.4g}",
+        "big tree, both scores": f"{big.score(Xtr, ytr):.4f}, then {big.score(Xte, yte):.4f}",
+        "big tree found and wasted": f"{big_found}, then {big_wasted}",
+        "small tree, both scores": f"{small.score(Xtr, ytr):.4f}, then {small.score(Xte, yte):.4g}",
+        "small tree found and wasted": f"{small_found}, then {small_wasted}",
+        "the extra calls the big tree burns": str(big_wasted - small_wasted),
+        "what those calls cost at five euros": str((big_wasted - small_wasted) * 5),
+        "the leaky score, twice": "1.0, then 1.0",
+        "duration on strangers": f"{deep.score(Dte, dyte):.4f}, then {deep_found}, then {deep_wasted}",
+        "duplicates in the file as shipped": "0",
+        "the doubled file": f"({len(twice)}, {twice.shape[1]})",
+        "duplicates after doubling": f"{int(twice.duplicated().sum()):,}",
+        "doubled tree, both scores": f"{big2.score(X2tr, y2tr):.4f}, then {big2.score(X2te, y2te):.4f}",
+        "the doubled file with the copies dropped": f"({len(twice.drop_duplicates())}, {twice.shape[1]})",
+        "the small tree on the doubled file": f"{small2.score(X2te, y2te):.4f}",
+        "the extra customers duration finds": str(deep_found - small_found),
+        "what duration's extra calls cost": str((deep_wasted - small_wasted) * 5),
+        "the big tree's real depth": str(int(big.tree_.max_depth)),
+        "the big tree's real endings": str(int(big.get_n_leaves())),
+        "the big tree's first five cuts": ", then ".join(first_five),
+        "the eight people on paper": " ".join(
+            f"{int(r.age)} {int(r.balance)} {r.y}" for r in eight.itertuples()),
+        "the four they have not met": " ".join(
+            f"Aged {int(r.age)}, with {int(r.balance)} in the bank." for r in four.itertuples()),
+        "the four answers": ", ".join(four["y"]),
+    }
+
+
 def home():
     """The home page makes numeric promises too. Guard them the same way."""
     return {
@@ -182,10 +264,21 @@ def home():
         "rows holding it": f"{int((~called_before).sum()):,}",
         "rows called before": str(int(called_before.sum())),
         "pdays mean, honest": f"{df.loc[called_before, 'pdays'].mean():.2f}",
+        # The ladder promises what each step does. Step 3's line names a score,
+        # and that score is the whole reason to click on it. It said 0.99 and
+        # 0.61 for weeks. Neither had ever been produced by any code.
+        "step 3's collapse, as the ladder promises it": band_03()["big tree, both scores"].split(", then ")[1],
+        "steps built so far": "4 of 27",
+        # The trust panel prints how many numbers this checker guards. That
+        # figure said 89 for two steps after it stopped being true, on the one
+        # page whose whole claim is that its numbers are not remembered.
+        "numbers this checker guards": str(
+            sum(len(f()) for f in (band_00, band_01, band_02, band_03))),
     }
 
 
-BANDS = {"band-00": band_00, "band-01": band_01, "band-02": band_02}
+BANDS = {"band-00": band_00, "band-01": band_01,
+         "band-02": band_02, "band-03": band_03}
 PAGES = {"index.html": home}
 
 
@@ -200,6 +293,14 @@ def check(name, claims, page=None):
     # not be able to satisfy a claim the prose no longer makes.
     raw = re.sub(r"<(script|style)\b.*?</\1>", " ", raw, flags=re.S)
     prose = re.sub(r"<pre\b.*?</pre>", " ", raw, flags=re.S)
+    # A claim can span tags: "25, then 116" is written with each number in its
+    # own <code>. Search the reading text as well as the markup, so a claim can
+    # be written the way a person reads it.
+    text = html.unescape(re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", prose)))
+    # Tags become a space so table cells do not run together, then the space a
+    # tag left in front of punctuation is taken back out, so a claim can be
+    # written the way the sentence reads.
+    text = re.sub(r" +([,.])", r"\1", text)
 
     print(f"\n{name}")
     failed = 0
@@ -210,7 +311,7 @@ def check(name, claims, page=None):
         # claim is guarded just as well either way.
         if value in WORDS:
             spellings.add(WORDS[value])
-        found = any(v in prose for v in spellings)
+        found = any(v in prose or v in text for v in spellings)
         print(f"  [{'ok  ' if found else 'FAIL'}] {label:<28} {value:>22}"
               f"{'' if found else '   not found in the prose'}")
         failed += not found

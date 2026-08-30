@@ -6,7 +6,8 @@
     { "source": "/setup", "destination": "/setup.html" },
     { "source": "/bands/band-00", "destination": "/bands/band-00/band-00.html" },
     { "source": "/bands/band-01", "destination": "/bands/band-01/band-01.html" },
-    { "source": "/bands/band-02", "destination": "/bands/band-02/band-02.html" }
+    { "source": "/bands/band-02", "destination": "/bands/band-02/band-02.html" },
+    { "source": "/bands/band-03", "destination": "/bands/band-03/band-03.html" }
   ],
   "headers": [
     {

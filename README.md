@@ -22,7 +22,7 @@ purpose and watching it fail.
 | 0 | The table is not the truth | built, reviewed twice |
 | 1 | A rule you wrote yourself | built, reviewed twice |
 | 2 | Rules the computer works out | built, reviewed twice |
-| 3 | Cheating, on purpose | question written |
+| 3 | Cheating, on purpose | built |
 | 4 | Getting the file into a usable shape | question written |
 | 5 | Making columns that were not there | question written |
 | 6 | Which columns are pulling their weight | question written |
@@ -66,12 +66,12 @@ become Swap pages and a Gold stretch instead.
 ## Build it in versions, not in one line
 
 Twenty-seven steps at this standard is roughly a quarter of a million words plus
-notebooks, checkers and a review pass each. Three exist. The most likely way this
+notebooks, checkers and a review pass each. Four exist. The most likely way this
 project fails is not that it is designed wrong. It is that it never ships.
 
 So each version should be useful on its own:
 
-1. **Version one: steps 0 to 7 and a cut-down capstone.** Five steps of work from
+1. **Version one: steps 0 to 7 and a cut-down capstone.** Four steps of work from
    here. Already a complete, honest course, and after steps 4 and 5 a learner can
    take a real messy file all the way to a scored model.
 2. **Version two: part two.** Now they can build things and choose between them.
@@ -99,7 +99,9 @@ Building all twenty-seven first throws that information away.
 
     python3 tools/build_notebooks.py                      # every notebook runs clean
     python3 tools/check_numbers.py                        # prose against the data
-    python3 tools/check_snippets.py                       # code against its claimed output
+    python3 tools/check_snippets.py                       # home page code against its claims
+    python3 tools/check_pages.py                          # every step page, cell by cell
+    python3 tools/check_timings.py                        # headers match the parts below them
     python3 tools/check_ladder.py                         # home page ladder vs README ladder
     python3 tools/sync_page_copies.py --check             # deployed copies match the pages
     python3 tools/progress.py --check                     # every long page has the rail
@@ -118,8 +120,10 @@ ran out of order. Any error or anything written to stderr fails the build.
 
 **check_numbers.py** computes every number the pages promise, then looks for it
 in the prose. It fails in both directions: when the data stops producing a
-number, and when somebody edits the number out of a page. It covers the two band
-step pages and the home page: 89 numbers in total.
+number, and when somebody edits the number out of a page. It covers all four
+step pages and the home page: 109 numbers across the steps, and nine more on the
+home page, one of which is the count itself, so the trust panel cannot go stale
+again.
 
 **check_snippets.py** executes the code the pages show and compares the output
 to what the page claims appears on screen. It exists because of a real mistake:
@@ -148,6 +152,20 @@ the page beside it. See the cleanUrls trap below.
 checks on a learner's own dataset, and one about permission that no script can
 test, so it asks the learner to confirm it explicitly.
 
+**check_pages.py** runs every code block on every step page, in order, in one
+namespace, the way the learner's notebook runs them, and checks that each "You
+should see" box tells the truth. Three steps shipped with roughly fifty of those
+boxes and nothing was watching any of them: check_snippets only reads the home
+page, and check_numbers strips code blocks on purpose. A block marked
+`<pre class="wrong">` is code the page shows as a mistake, and it is required to
+raise where it stands, so a mistake that quietly stops being a mistake fails too.
+
+**check_timings.py** compares the header of a page with the page underneath it.
+Every step said "About 2 hours" while its own part timings added up to three and
+a half, and the setup page said one hour against one hour twenty. A learner who
+budgets the time the page asked for gets ambushed around Part 7 and blames
+themselves.
+
 ### What check_numbers.py does not do
 
 It proves each promised number appears in the prose at least once. It does not
@@ -159,6 +177,9 @@ page, add it to the checker in the same commit or it is unguarded.
 
 Seven rounds of outside review, each hunting one defect class only, have found
 roughly 130 faults across the finished pages. These are the ones still open:
+
+0. **No step has been in front of a real beginner yet.** Four are built. This is
+   the largest open risk in the project and no checker can close it.
 
 1. The GitHub URL in `setup.html` is a placeholder, so a learner cannot actually
    download the course folder.
@@ -180,7 +201,10 @@ roughly 130 faults across the finished pages. These are the ones still open:
    `band-00`, `band-01`, `band-02`. Step 2 carries a note explaining that;
    renaming the files would break every link.
 
-### Two rules learned by getting them wrong
+10. The shared stylesheet is copied into all six pages by hand. A change to a
+    shared rule has to be made six times, and nothing checks that they match.
+
+### Rules learned by getting them wrong
 
 Never promise a rate that lands on a rounding tie. October is 37 of 80, which is
 0.4625 exactly, so `.round(3)` gives 0.462 while every hand check gives 0.463.
@@ -189,6 +213,12 @@ Promise counts.
 Never set a criterion as a single number. `age > 83` scores 0.8850 against a
 baseline of 0.8848 while catching two people out of 521. It clears a bare "beat
 the baseline" bar and teaches the opposite of the lesson.
+
+Anything a checker strips, skips or does not look at is a defect class with
+nobody watching it. check_numbers strips code blocks, so check_snippets exists.
+check_snippets reads only the home page, so check_pages exists. check_numbers
+reads `band-NN.html`, so sync_page_copies exists. Every one of those gaps
+shipped a real fault before it was closed.
 
 ## Deploying
 
@@ -227,7 +257,7 @@ course for people who have never written code.
 
     python 3.11
     pandas >= 2.0
-    scikit-learn (for tools/verify_spine.py only, not for any learner path)
+    scikit-learn (learners install it in setup; steps 2 and 3 need it)
 
 Verified identical on python 3.11.15 with pandas 3.0.2, and python 3.10.12 with
 pandas 2.3.3.

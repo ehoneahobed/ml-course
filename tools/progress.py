@@ -24,7 +24,8 @@ CHECK = "--check" in sys.argv
 
 # ticks: pages where the reader is doing work, not browsing
 TICKS = ["bands/band-00/band-00.html", "bands/band-01/band-01.html",
-         "bands/band-02/band-02.html", "setup.html"]
+         "bands/band-02/band-02.html", "bands/band-03/band-03.html",
+         "setup.html"]
 PLAIN = ["index.html"]
 
 START, END = "<!--progress-->", "<!--/progress-->"
