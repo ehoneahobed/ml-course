@@ -1,8 +1,12 @@
 # The Ladder
 
 A machine learning engineering course for people who have never written a line of
-code. Seventeen bands, each adding exactly one new capability, each ending in
+code. Twenty-five bands, each adding exactly one new capability, each ending in
 something a learner can hold up and show a person.
+
+It goes from "what is a program" to a monitored service somebody else uses, and
+it never asks the learner to believe anything. Where another course would say
+data leaks are bad, this one has them build the leak and watch the score fall.
 
 Built to the standard in the build brief: every notebook runs clean, every
 number in the prose is produced by code that actually ran, every page reads
@@ -30,20 +34,42 @@ purpose and watching it fail.
 | 11 | When nobody gives you the answers | question written |
 | 12 | Choosing without fooling yourself | question written |
 | 13 | One pipe, no leaks | question written |
-| **Part three** | *Out of the notebook* | |
-| 14 | Input that is not a table | question written |
-| 15 | Somewhere a person can use it | question written |
-| 16 | Your own problem, start to finish | question written |
+| **Part three** | *Real data, in the shape it arrives* | |
+| 14 | Getting the data yourself, with SQL | question written |
+| 15 | Time, and why yesterday's model is wrong today | question written |
+| 16 | Input that is not a table | question written |
+| 17 | Explaining it to somebody who will not take your word | question written |
+| **Part four** | *Engineering* | |
+| 18 | Out of the notebook, into code | question written |
+| 19 | Tests, and the pipeline that still works next month | question written |
+| 20 | Something a program can call | question written |
+| 21 | Running where your laptop is not | question written |
+| 22 | Watching it in the wild | question written |
+| **Part five** | *Employment* | |
+| 23 | Your own problem, start to finish | question written |
+| 24 | The portfolio, the take-home and the interview | question written |
 
 Every band has its deciding question written before any content, per section 2.6
-of the brief. A band that could not carry one was cut rather than padded.
+of the brief. A band that could not carry one was cut rather than padded. Two
+were cut on that test: support vector machines and dimension reduction, which
+become Swap pages and a Gold stretch instead.
 
-Bands 2 to 16 are deliberately not started. One band tells you whether the format
-works. Seventeen half-built ones tell you nothing. Band 1 has not yet been put in
-front of a real beginner, and that is still the next thing that should happen.
+## Build it in versions, not in one line
 
-Design decisions, the nine deciding questions and the exit criteria live in the
-artifact "The Nine-Band Foundation".
+Twenty-five bands at this standard is roughly a quarter of a million words plus
+notebooks, checkers and a review pass each. Two exist. The most likely way this
+project fails is not that it is designed wrong. It is that it never ships.
+
+So each version should be useful on its own:
+
+1. **Version one: bands 0 to 5 and a cut-down capstone.** Four bands of work from
+   here. Already a complete, honest course, with a real promise: you can look at
+   data and not be fooled by it.
+2. **Version two: part two.** Now they can build things and choose between them.
+3. **Version three: parts three, four and five.** Now they are employable.
+
+What learners struggle with in version one changes how version two gets written.
+Building all twenty-five first throws that information away.
 
 ## Layout
 
