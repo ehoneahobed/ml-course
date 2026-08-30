@@ -23,7 +23,7 @@ purpose and watching it fail.
 | 1 | A rule you wrote yourself | built, reviewed twice |
 | 2 | Rules the computer works out | built, reviewed twice |
 | 3 | Cheating, on purpose | built |
-| 4 | Getting the file into a usable shape | question written |
+| 4 | Getting the file into a usable shape | built |
 | 5 | Making columns that were not there | question written |
 | 6 | Which columns are pulling their weight | question written |
 | 7 | Marking it properly, and who pays | question written |
@@ -66,12 +66,12 @@ become Swap pages and a Gold stretch instead.
 ## Build it in versions, not in one line
 
 Twenty-seven steps at this standard is roughly a quarter of a million words plus
-notebooks, checkers and a review pass each. Four exist. The most likely way this
+notebooks, checkers and a review pass each. Five exist. The most likely way this
 project fails is not that it is designed wrong. It is that it never ships.
 
 So each version should be useful on its own:
 
-1. **Version one: steps 0 to 7 and a cut-down capstone.** Four steps of work from
+1. **Version one: steps 0 to 7 and a cut-down capstone.** Three steps of work from
    here. Already a complete, honest course, and after steps 4 and 5 a learner can
    take a real messy file all the way to a scored model.
 2. **Version two: part two.** Now they can build things and choose between them.
@@ -85,8 +85,10 @@ Building all twenty-seven first throws that information away.
     index.html                   the course home page
     setup.html                   the on-ramp: install Python, run a first cell
     band-00.ipynb                the learner's notebook, generated, with outputs
-    band-01.ipynb
+    band-01.ipynb                one per built step, all at the root, all generated
     band-02.ipynb
+    band-03.ipynb
+    band-04.ipynb
     bands/band-00/band-00.html   the band's pages
     data/bank.csv                the spine: UCI Bank Marketing, 4,521 rows
     data/bank-names.txt          what the people who made it wrote about it
@@ -120,8 +122,8 @@ ran out of order. Any error or anything written to stderr fails the build.
 
 **check_numbers.py** computes every number the pages promise, then looks for it
 in the prose. It fails in both directions: when the data stops producing a
-number, and when somebody edits the number out of a page. It covers all four
-step pages and the home page: 109 numbers across the steps, and nine more on the
+number, and when somebody edits the number out of a page. It covers all five
+step pages and the home page: 134 numbers across the steps, and nine more on the
 home page, one of which is the count itself, so the trust panel cannot go stale
 again.
 
@@ -152,6 +154,11 @@ the page beside it. See the cleanUrls trap below.
 checks on a learner's own dataset, and one about permission that no script can
 test, so it asks the learner to confirm it explicitly.
 
+**Step 4 onwards, a notebook's code cells are read out of its page** by
+`cells_from_page` in build_notebooks.py, rather than typed a second time in the
+generator. Steps 0 to 3 still hold two copies of every cell with nothing
+checking that they match; a review found them identical by luck.
+
 **check_pages.py** runs every code block on every step page, in order, in one
 namespace, the way the learner's notebook runs them, and checks that each "You
 should see" box tells the truth. Three steps shipped with roughly fifty of those
@@ -178,8 +185,9 @@ page, add it to the checker in the same commit or it is unguarded.
 Seven rounds of outside review, each hunting one defect class only, have found
 roughly 130 faults across the finished pages. These are the ones still open:
 
-0. **No step has been in front of a real beginner yet.** Four are built. This is
-   the largest open risk in the project and no checker can close it.
+0. **No step has been in front of a real beginner yet.** Five are built, about
+   eighteen hours of material. This is the largest open risk in the project and
+   no checker can close it.
 
 1. The GitHub URL in `setup.html` is a placeholder, so a learner cannot actually
    download the course folder.
@@ -201,8 +209,13 @@ roughly 130 faults across the finished pages. These are the ones still open:
    `band-00`, `band-01`, `band-02`. Step 2 carries a note explaining that;
    renaming the files would break every link.
 
-10. The shared stylesheet is copied into all six pages by hand. A change to a
-    shared rule has to be made six times, and nothing checks that they match.
+10. The shared stylesheet is copied into all seven pages by hand. A change to a
+    shared rule has to be made seven times, and nothing checks that they match.
+
+11. The home page says the course is about ninety-five hours. That is five
+    measured steps scaled up by twenty-seven. It was seventy until Step 4, on no
+    evidence at all. If the later steps are meant to be smaller than these, the
+    number moves again and this line is the place to argue about it.
 
 ### Rules learned by getting them wrong
 
@@ -257,7 +270,7 @@ course for people who have never written code.
 
     python 3.11
     pandas >= 2.0
-    scikit-learn (learners install it in setup; steps 2 and 3 need it)
+    scikit-learn (learners install it in setup; every step from 2 on needs it)
 
 Verified identical on python 3.11.15 with pandas 3.0.2, and python 3.10.12 with
 pandas 2.3.3.

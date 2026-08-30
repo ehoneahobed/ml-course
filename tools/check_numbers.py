@@ -255,6 +255,120 @@ def band_03():
     }
 
 
+def band_04():
+    """Step 4 turns nine columns of words into 38 columns of numbers. Every
+    figure here depends on the encoding as well as the split, so the encoding
+    is done exactly the way the page does it."""
+    from sklearn.model_selection import train_test_split
+    from sklearn.preprocessing import MinMaxScaler
+    from sklearn.tree import DecisionTreeClassifier
+
+    words = ["job", "marital", "education", "default",
+             "housing", "loan", "contact", "month", "poutcome"]
+    many = ["job", "marital", "education", "contact", "month", "poutcome"]
+    plain = ["age", "balance", "day", "campaign", "pdays", "previous"]
+    yy = truth.astype(int)
+
+    ready = df[plain].copy()
+    for name in ["default", "housing", "loan"]:
+        ready[name] = (df[name] == "yes").astype(int)
+    boxes = pd.get_dummies(df[many], dtype=int)
+    ready = pd.concat([ready, boxes], axis=1)
+
+    Xtr, Xte, ytr, yte = train_test_split(ready, yy, test_size=0.25, random_state=0)
+    tree = DecisionTreeClassifier(max_depth=3, random_state=0).fit(Xtr, ytr)
+    g = tree.predict(Xte)
+    found = int(((g == 1) & (yte == 1)).sum())
+    wasted = int(((g == 1) & (yte == 0)).sum())
+
+    flat = DecisionTreeClassifier(max_depth=2, random_state=0).fit(Xtr, ytr)
+    fg = flat.predict(Xte)
+
+    # Step 3's best, so the page can say what the extra columns bought.
+    seven = df[plain].copy()
+    seven["said_yes_before"] = (df["poutcome"] == "success").astype(int)
+    Str, Ste, sytr, syte = train_test_split(seven, yy, test_size=0.25, random_state=0)
+    small = DecisionTreeClassifier(max_depth=2, random_state=0).fit(Str, sytr)
+    sg = small.predict(Ste)
+    small_found = int(((sg == 1) & (syte == 1)).sum())
+
+    # The step's real result: one split says the wider table helps, thirty say
+    # it is inside the noise. Both numbers are promises to the learner.
+    seven_only = df[plain].copy()
+    seven_only["said_yes_before"] = (df["poutcome"] == "success").astype(int)
+    wide_scores, narrow_scores = [], []
+    for seed in range(30):
+        a, b, c, d = train_test_split(ready, yy, test_size=0.25, random_state=seed)
+        wide_scores.append(DecisionTreeClassifier(max_depth=3, random_state=0).fit(a, c).score(b, d))
+        a, b, c, d = train_test_split(seven_only, yy, test_size=0.25, random_state=seed)
+        narrow_scores.append(DecisionTreeClassifier(max_depth=2, random_state=0).fit(a, c).score(b, d))
+    wide_wins = sum(1 for w, n in zip(wide_scores, narrow_scores) if w > n)
+    seed_zero_rank = sorted(wide_scores, reverse=True).index(wide_scores[0]) + 1
+
+    leaf = Xte[(Xte["poutcome_success"] == 0) & (Xte["month_oct"] == 1) & (Xte["day"] > 16.5)]
+    leaf_yes = int(yte.loc[leaf.index].sum())
+
+    newcomers = df.loc[Xte.index[:20]]
+    new_boxes = pd.get_dummies(newcomers[many], dtype=int)
+
+    contacted = df["pdays"] != -1
+    honest_pdays = df.loc[contacted, "pdays"].mean()
+
+    fixed = ready.copy()
+    fixed["contacted_before"] = contacted.astype(int)
+    fixed["pdays"] = df["pdays"].where(contacted, 0)
+    Ftr, Fte, fytr, fyte = train_test_split(fixed, yy, test_size=0.25, random_state=0)
+    fixed_tree = DecisionTreeClassifier(max_depth=3, random_state=0).fit(Ftr, fytr)
+
+    honest_scaler = MinMaxScaler().fit(Xtr[["balance"]])
+    leaky_scaler = MinMaxScaler().fit(ready[["balance"]])
+
+    return {
+        # The nine counts and the printed tree are quoted inside <pre> blocks,
+        # which this checker strips on purpose. check_pages.py runs those cells
+        # and compares their real output, so they are guarded there, not here.
+        "the word columns, counted in the prose": str(len(words)),
+        "the six numbers and three yes-or-no columns": f"({len(df)}, 9)",
+        "people with a mortgage": str(int((df["housing"] == "yes").sum())),
+        "the boxes": f"({len(df)}, {boxes.shape[1]})",
+        "the first four box names": ", ".join(
+            repr(c) for c in list(boxes.columns[:4])),
+        "students, counted two ways": f"{int((df['job'] == 'student').sum())}, then "
+                                      f"{int((df['job'] == 'student').sum())}",
+        "the whole table, encoded": f"({len(ready)}, {ready.shape[1]})",
+        "the wider table at the old depth": f"{flat.score(Xte, yte):.4g}, then "
+                                            f"{int(((fg == 1) & (yte == 1)).sum())}, then "
+                                            f"{int(((fg == 1) & (yte == 0)).sum())}",
+        "the score, found and wasted": f"{tree.score(Xte, yte):.4f}, then {found}, then {wasted}",
+        "what the extra columns bought on this one split": str(found - small_found),
+        "the spread over thirty splits":
+            f"{min(wide_scores):.4f} {max(wide_scores):.4f}",
+        "the two averages over thirty splits":
+            f"{sum(wide_scores) / 30:.4f}, then {sum(narrow_scores) / 30:.4f}",
+        "how often the wider table wins": str(wide_wins),
+        "where the learner's split ranks": WORDS.get(str(seed_zero_rank), str(seed_zero_rank)),
+        "the october leaf, and how many said yes": f"{len(leaf)}, then {leaf_yes}",
+        "the column the tree found on its own": "month_oct",
+        "twenty newcomers, encoded alone": f"({len(newcomers)}, {new_boxes.shape[1]})",
+        "the two widths in the error": f"{new_boxes.shape[1]} {ready.shape[1]}",
+        "what the encoder remembers": str(boxes.shape[1]),
+        "twenty newcomers, done properly": f"({len(newcomers)}, {ready.shape[1]})",
+        "the sentinel, and the two averages":
+            f"{int((~contacted).sum())}, then {df['pdays'].mean():.2f}, then {honest_pdays:.2f}",
+        "people really contacted before": str(int(contacted.sum())),
+        "the score after the sentinel is fixed": f"{fixed_tree.score(Fte, fyte):.4f}",
+        "balance, either side of the split":
+            f"{int(Xtr['balance'].min())} {int(Xtr['balance'].max())}, then "
+            f"{int(ready['balance'].min())} {int(ready['balance'].max())}",
+        # The little table of three scaled rows sits in a <pre>, which this
+        # checker strips, so check_pages.py guards it. The prose repeats the
+        # first person's two numbers, and those are guarded here.
+        "the first person, scaled two ways": (
+            f"{float(honest_scaler.transform([[Xtr['balance'].iloc[0]]])[0, 0]):.4f} or "
+            f"{float(leaky_scaler.transform([[Xtr['balance'].iloc[0]]])[0, 0]):.4f}"),
+    }
+
+
 def home():
     """The home page makes numeric promises too. Guard them the same way."""
     return {
@@ -268,17 +382,17 @@ def home():
         # and that score is the whole reason to click on it. It said 0.99 and
         # 0.61 for weeks. Neither had ever been produced by any code.
         "step 3's collapse, as the ladder promises it": band_03()["big tree, both scores"].split(", then ")[1],
-        "steps built so far": "4 of 27",
+        "steps built so far": "5 of 27",
         # The trust panel prints how many numbers this checker guards. That
         # figure said 89 for two steps after it stopped being true, on the one
         # page whose whole claim is that its numbers are not remembered.
         "numbers this checker guards": str(
-            sum(len(f()) for f in (band_00, band_01, band_02, band_03))),
+            sum(len(f()) for f in (band_00, band_01, band_02, band_03, band_04))),
     }
 
 
-BANDS = {"band-00": band_00, "band-01": band_01,
-         "band-02": band_02, "band-03": band_03}
+BANDS = {"band-00": band_00, "band-01": band_01, "band-02": band_02,
+         "band-03": band_03, "band-04": band_04}
 PAGES = {"index.html": home}
 
 

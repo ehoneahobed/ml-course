@@ -1,0 +1,1271 @@
+<title>Step 4 · Getting the File Into a Usable Shape</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root{
+    --ground:#F1F2EC;--surface:#F8F9F4;--ink:#181F1C;--muted:#5C6660;
+    --rule:#D2D6C9;--rule-soft:#E3E6DC;--accent:#1F5B5E;--accent-soft:#DCE7E4;
+    --warn:#A03B1D;--warn-soft:#F5E6DE;--good:#3F6B36;--good-soft:#E2ECDA;
+    --code-bg:#EAECE3;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+      --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+      --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+      --code-bg:#1E2522;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+    --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+    --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+    --code-bg:#1E2522;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ground);color:var(--ink);font-family:var(--body);
+    font-size:17.5px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:700px;margin:0 auto;padding:0 26px 120px}
+  .mast{padding:60px 0 30px;border-bottom:2px solid var(--ink)}
+  .kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.5vw,50px);
+    line-height:1.03;letter-spacing:-.02em;margin:14px 0 0;text-wrap:balance}
+  .standfirst{font-size:19px;color:var(--muted);margin:14px 0 0}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:18px 0 0;
+    display:flex;gap:18px;flex-wrap:wrap}
+
+  .part{padding-top:52px}
+  .part-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:18px}
+  .part-line{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+  .beat{color:var(--accent);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.3vw,31px);
+    line-height:1.14;letter-spacing:-.015em;margin:8px 0 0;text-wrap:balance}
+  h3{font-family:var(--display);font-weight:600;font-size:18px;margin:28px 0 8px}
+  p{margin:0 0 15px}
+  ul,ol{margin:0 0 15px;padding-left:22px}
+  li{margin-bottom:8px}
+  strong{font-weight:600}
+
+  pre{background:var(--code-bg);border-radius:4px;padding:15px 17px;overflow-x:auto;
+    margin:16px 0;border:1px solid var(--rule-soft)}
+  pre code{font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);background:none;padding:0}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1.5px 5px;border-radius:3px}
+
+  .see,.iff,.note,.bug{border-radius:4px;padding:16px 18px;margin:18px 0;font-size:16.5px}
+  .see{background:var(--good-soft);border-left:3px solid var(--good)}
+  .iff{background:var(--warn-soft);border-left:3px solid var(--warn)}
+  .note{background:var(--surface);border:1px solid var(--rule)}
+  .bug{background:var(--surface);border:1px dashed var(--warn)}
+  .lbl{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;display:block;margin-bottom:7px}
+  .see .lbl{color:var(--good)}
+  .iff .lbl{color:var(--warn)}
+  .note .lbl{color:var(--accent)}
+  .bug .lbl{color:var(--warn)}
+  .see p:last-child,.iff p:last-child,.note p:last-child,.bug p:last-child,
+  .see ul:last-child,.note ol:last-child,.note ul:last-child{margin-bottom:0}
+
+  .words{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:18px 0;margin:20px 0}
+  .words dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;margin:0;font-size:16.5px}
+  .words dt{font-family:var(--display);font-weight:600;font-size:15.5px;padding-top:2px}
+  .words dd{margin:0}
+
+  .steps{counter-reset:s;padding-left:0;list-style:none}
+  .steps > li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:26px}
+  .steps > li::before{content:counter(s);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-weight:600;font-size:14px;color:var(--accent);
+    background:var(--accent-soft);width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center}
+
+  .qs{padding-left:0;list-style:none;counter-reset:q}
+  .qs li{counter-increment:q;padding:15px 0;border-bottom:1px solid var(--rule-soft)}
+  .qs li::before{content:"Q" counter(q);font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px}
+  .qs li.marked{background:var(--warn-soft);border-left:3px solid var(--warn);
+    padding-left:16px;padding-right:16px;border-radius:4px;border-bottom:none;margin:8px 0}
+  .qs li.marked::before{content:"The one that counts";color:var(--warn)}
+
+  details{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:16px 18px;margin:22px 0}
+  summary{font-family:var(--display);font-weight:600;font-size:16px;cursor:pointer;color:var(--accent)}
+  details[open] summary{margin-bottom:12px}
+  details ol{margin-bottom:0}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .tier{border-top:1px solid var(--rule);padding:16px 0}
+  .tier h3{margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+  .tier h3 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+
+  .exit{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:24px 26px;margin-top:36px}
+  .exit h2{margin-top:0;font-size:25px}
+  .end{margin-top:52px;border-top:2px solid var(--ink);padding-top:20px;
+    font-family:var(--mono);font-size:12px;color:var(--muted)}
+  @media (max-width:600px){
+    body{font-size:16.5px}.wrap{padding:0 18px 80px}
+    .words dl{grid-template-columns:1fr;gap:2px}
+    .words dt{padding-top:10px}
+  }
+</style>
+<style>
+  .onward{margin-top:52px;border-top:2px solid var(--ink);padding-top:22px;
+    display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .onward a{text-decoration:none}
+  .onward .prev{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted)}
+  .onward .prev:hover{color:var(--accent)}
+  .onward .next{font-family:var(--display);font-weight:600;font-size:17px;color:var(--accent);text-align:right}
+  .onward .next span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:2px}
+  .onward .next:hover{opacity:.75}
+  .onward .soon{font-size:15px;color:var(--muted);text-align:right;max-width:380px}
+  .onward a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+</style>
+<style>
+  .grid{width:100%;border-collapse:collapse;margin:20px 0;font-size:16px;
+    font-family:var(--body)}
+  .grid th,.grid td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule-soft)}
+  .grid thead th{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+  .grid tbody td:first-child{font-weight:600}
+  .grid td+td{font-family:var(--mono);font-size:14.5px}
+  .see pre.mini{margin:10px 0 8px;background:var(--code-bg);border:none}
+  .see pre.mini code{font-size:13.5px;line-height:1.45}
+</style>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Step 4</div>
+  <h1>Getting the file into a usable shape</h1>
+  <p class="standfirst">Nine of the columns you are allowed to use hold words, and every model in this course refuses them. You turn all nine into numbers, hand the model a table with 47 columns instead of 7, and then find out how hard it is to tell whether that helped.</p>
+  <div class="meta"><span>About 4 hours 30 minutes</span><span>13 parts</span><span>Best over two sittings</span><span>The plumbing step</span></div>
+</header>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Read this first</span><span>3 min</span></div>
+    <h2>What this step gives you</h2>
+  </div>
+
+  <div class="note">
+    <span class="lbl">First, the thing Step 3 asked you to bring</span>
+    <p>Step 3 sent you to <code>data/bank-names.txt</code>, to the heading <code>related with the last contact of the current campaign</code>, and asked what you made of the columns underneath it. Read your lines back now. If you cannot find them, the next paragraph gives you enough to carry on.</p>
+    <p>Four columns sit under that heading: <code>contact</code>, <code>day</code>, <code>month</code> and <code>duration</code>. Only <code>day</code> has been in your seven, so if that is all you found, you read the file properly. The second column worth arguing about is <code>campaign</code>, which is filed under <code>other attributes</code> and gives itself away in its own description rather than by its heading.</p>
+    <p>Here is what I decided, so you can argue with it. <code>day</code> is the day of the month the call happened, and if you are choosing who to ring on the fourteenth then the day is something you know, so it stays. <code>campaign</code> counts the calls made to this person in this campaign <em>including the one being made</em>, so on Monday morning the honest value is one less than the file says. It is off by one, always in the same direction, and a tree cutting at 2.5 does not care much. It stays, with that written down beside it.</p>
+    <p>Neither is like <code>duration</code>. Both are worth a sentence in your README, because the person who reads your work after you will ask.</p>
+  </div>
+
+  <p>Every model in this course from here to the end takes a table of numbers and nothing else. Not words. Not blanks. Not a column where somebody typed <code>-1</code> to mean "never happened".</p>
+  <p>A few models outside this course will take words directly, if you set them up to. They are the exception, they are not on this ladder, and they still need everything else in this step.</p>
+  <p>This step is where you learn to hand a model a table it will accept. It is the least glamorous step in the ladder, and it is where most real mistakes get made.</p>
+
+  <h3>The two things that happen in Parts 5 and 6</h3>
+  <p>Your seven-column table has been scoring 0.893 on people it has never seen since Step 3, catching 22 of the 138 who would say yes.</p>
+  <p>In Part 5 you hand the same model 40 more columns, every job title and every month and everything else the file knows. The score is <strong>0.893</strong>. The catches are <strong>22</strong>. The wasted calls are <strong>5</strong>. Not close to Step 3. The same, to the last digit.</p>
+  <p>In Part 6 you let it ask one more question and the score goes to <strong>0.8983</strong>, catching <strong>28</strong> for the same 5 wasted calls. Six more customers for nothing, and the tree gets there by asking about October, which nobody told it about and which you found by hand in Step 1.</p>
+  <p>Then, in the same part, you do what Step 3 taught you and check whether that win is real. Run the same comparison over 30 different splits and the wider table wins 11 times out of 30, and loses on average. The split you were handed was the sixth best of the thirty.</p>
+  <p>That is the step. Not a win, and not a failure: a result you cannot read off one number, and the first honest look at how small a difference has to be before you stop being able to see it.</p>
+
+  <h3>What you actually do, in order</h3>
+  <ol>
+    <li>Give five job titles a number each, on paper, and find the lie you just told.</li>
+    <li>Count how many different answers each word column holds.</li>
+    <li>Turn the three yes-or-no columns into 0 and 1.</li>
+    <li>Turn the six others into 38 tick boxes.</li>
+    <li>Train on all 47 columns and watch nothing whatsoever happen.</li>
+    <li>Let it ask one more question, watch the score rise, then find out how much to believe it.</li>
+    <li>Send twenty new people through it and watch the whole thing break.</li>
+    <li>Meet the <code>-1</code> from Step 0 again, and decide what to do with it.</li>
+    <li>Scale the columns, and find out what your test rows told your scaler.</li>
+  </ol>
+
+  <div class="note">
+    <span class="lbl">How the time actually goes</span>
+    <p>Parts 0 and 1 are twenty minutes on paper, away from the screen. You do not open the notebook until Part 2. If you have less than an hour tonight, do Parts 0 and 1 and stop there. They stand on their own.</p>
+    <p>The natural break is the end of Part 6. Parts 0 to 6 are one story and about two hours. Parts 7 to 12 are the other half.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 0</span><span class="beat">Unplug</span><span>15 min</span><span>Away from the screen</span></div>
+    <h2>Give five jobs a number</h2>
+  </div>
+
+  <p>Paper and pen. Read the table below, copy the five job titles down the left of your page, then shut the laptop.</p>
+  <p>Here are five of the twelve job titles in the file.</p>
+
+  <table class="grid">
+    <thead><tr><th>Job</th><th>Your number</th></tr></thead>
+    <tbody>
+      <tr><td>student</td><td></td></tr>
+      <tr><td>blue-collar</td><td></td></tr>
+      <tr><td>management</td><td></td></tr>
+      <tr><td>housemaid</td><td></td></tr>
+      <tr><td>retired</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <p>The model needs numbers. So give each job a number, 1 to 5, in whatever order feels natural, writing them beside the titles on your paper. It takes ten seconds and there is no wrong answer.</p>
+
+  <h3>Now read back what you just wrote</h3>
+  <p>Whatever order you chose, you have told the machine four things you did not mean.</p>
+  <ol>
+    <li>That these five things have an order at all.</li>
+    <li>That the gap between number 1 and number 2 is the same size as the gap between 4 and 5.</li>
+    <li>That number 3 sits between number 2 and number 4, in some real sense.</li>
+    <li>That number 4 is, in some way, twice number 2.</li>
+  </ol>
+  <p>A tree hears the first one and only the first one. It asks whether a number is below a cut, so with your numbering it can ask "is this job below 3.5", which lumps your first three jobs together and splits off the other two. That grouping is an accident of the order you happened to write them in. Somebody else numbering the same five jobs gets a different model, and neither of you meant to say anything about order at all.</p>
+  <p>The other three lies are wasted on a tree, which never adds or averages anything. They are not wasted on the models in Steps 9 and 10, which do both. Numbering a word column is the kind of mistake that lies quiet under one model and goes off under the next.</p>
+
+  <div class="note">
+    <span class="lbl">Do this one, it is the whole part</span>
+    <p>Rub out your numbers. Draw five columns instead, one for each job, and write the five job titles across the top.</p>
+    <p>Now take three people: a student, a housemaid, and a manager. Give each of them a row, and put a 1 in the column that matches their job and a 0 in the other four.</p>
+    <p>You have three rows of five numbers. No order. No gaps. Nothing between anything.</p>
+  </div>
+
+  <p>That is <strong>one-hot encoding</strong>, and you have just done all of it. One column per possible answer, one 1 per row, zeroes everywhere else. The name is silly and comes from electronics. The idea is a row of tick boxes.</p>
+
+  <h3>What it costs</h3>
+  <p>Count the columns you just used. Five jobs became five columns. The real file has twelve job titles, so twelve columns. Six word columns with several answers each will become 38.</p>
+  <p>That is fine here. It is not always fine. Write down what you think happens to a column holding five thousand different customer names, and keep it. Step 18 is where that problem gets solved properly.</p>
+
+  <div class="note">
+    <span class="lbl">One question to answer before you open the laptop</span>
+    <p>Three of the nine word columns hold only <code>yes</code> and <code>no</code>. Do those need five columns, or two, or one?</p>
+    <p>Write your answer and why. Part 3 is that question.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 1</span><span class="beat">Words</span><span>5 min</span></div>
+    <h2>Words to know</h2>
+  </div>
+
+  <p>Six words. All six turn up in job adverts for this work.</p>
+
+  <div class="words">
+    <dl>
+      <dt>Encoding</dt><dd>Turning words into numbers so a model will take them. The whole of Parts 3 and 4.</dd>
+      <dt>One-hot</dt><dd>The tick-box way of doing it. One column per answer, a 1 in the one that applies.</dd>
+      <dt>Imputing</dt><dd>Filling a gap with something. The something is a decision, and it is yours.</dd>
+      <dt>Scaling</dt><dd>Putting every column on comparable footing, so that a column measured in thousands cannot shout down a column measured in ones. There are several kinds. This step uses the simplest: squeeze everything onto 0 to 1.</dd>
+      <dt>Fit</dt><dd>Look at the data and work out what to remember. A min-max scaler fits by finding the smallest and largest value; other scalers remember other things.</dd>
+      <dt>Transform</dt><dd>Apply what was remembered. Fit once, on the training rows. Transform everything, including rows that arrive next year.</dd>
+    </dl>
+  </div>
+
+  <div class="note">
+    <span class="lbl">The one sentence to keep</span>
+    <p>Preparing your data is not something that happens before the model. It is part of the model, and everything Step 3 said about the split applies to it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 2</span><span class="beat">Run</span><span>15 min</span></div>
+    <h2>Nine columns of words</h2>
+  </div>
+
+  <p>Open <code>band-04.ipynb</code>. Every cell on this page is already in it, in this order. You run them; you do not type them. The only typing you do in this step is in Part 10, on your own table.</p>
+
+  <p>Step 2 ended on a refusal. You handed the tree a column of job titles and got <code>ValueError: could not convert string to float: 'unemployed'</code>. Since then you have worked with seven columns: the six that were already numbers, and <code>said_yes_before</code>, which you built by hand in Step 2 because you needed one word column badly enough to do it yourself.</p>
+  <p>Here is what you have been leaving out.</p>
+
+<pre><code>import pandas as pd
+from sklearn.tree import DecisionTreeClassifier, export_text
+from sklearn.model_selection import train_test_split
+
+df = pd.read_csv("data/bank.csv", sep=";")
+y = (df["y"] == "yes").astype(int)
+
+words = ["job", "marital", "education", "default",
+         "housing", "loan", "contact", "month", "poutcome"]
+
+for name in words:
+    print(name, df[name].nunique())</code></pre>
+
+  <p><code>.nunique()</code> counts how many different answers a column holds. The loop prints the name and the count for each of the nine, one line each. You met <code>value_counts()</code> in Step 0, which shows every answer and how often it appears; this is the short version, when all you want is how many kinds there are.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>job 12
+marital 3
+education 4
+default 2
+housing 2
+loan 2
+contact 3
+month 12
+poutcome 4</code></pre>
+  </div>
+
+  <p>Nine columns. Three of them hold two answers. Six hold more. That split is the plan for the next two parts, and it is the answer to the question you wrote at the end of Part 0.</p>
+
+  <div class="iff">
+    <span class="lbl">If you get FileNotFoundError</span>
+    <p>Jupyter is not standing in the course folder. Close it, open a terminal, type <code>cd</code> and a space and the path to the folder that holds <code>data</code>, press Enter, then type <code>jupyter lab</code> and press Enter. Parts 6 and 7 of <a href="../../setup.html">the setup page</a> walk through it slowly.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 3</span><span class="beat">Run</span><span>15 min</span></div>
+    <h2>Two answers become 0 and 1</h2>
+  </div>
+
+  <p>A column holding only <code>yes</code> and <code>no</code> does not need tick boxes. Two boxes would be one column of information written twice, because the second is always whatever the first is not.</p>
+  <p>One column is enough, and you have done this before. In Step 2 you wrote <code>(df["poutcome"] == "success").astype(int)</code> to make <code>said_yes_before</code>. Same move, three times.</p>
+
+<pre><code>ready = df[["age", "balance", "day", "campaign", "pdays", "previous"]].copy()
+
+for name in ["default", "housing", "loan"]:
+    ready[name] = (df[name] == "yes").astype(int)
+
+print(ready.shape)
+print(ready["housing"].sum())</code></pre>
+
+  <p>The loop does the same thing to three columns rather than copying the line out three times. <code>ready</code> starts as the six columns that were already numbers, and gains three more.</p>
+  <p>Note what is not in <code>ready</code>: <code>said_yes_before</code> is gone. You built that by hand in Step 2 because you needed one word column badly enough to do it manually. In Part 4 the machine builds it for you, along with 37 others, and it will be called <code>poutcome_success</code>.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(4521, 9)</code>, then <code>2559</code></p>
+    <p>Nine columns, and 2,559 of the 4,521 people have a housing loan. The notes say <code>housing: has housing loan?</code> and nothing more, so a housing loan is what you call it, not a mortgage.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Why 1 for yes and 0 for no, and not the other way round</span>
+    <p>For a tree it makes no difference at all. It will find the same cut either way, because the two groups are the same two groups.</p>
+    <p>It makes a difference to you at two in the morning. Pick the convention that 1 means the thing the column is named after, and never break it. <code>housing</code> is 1 for a person with a housing loan. If half your columns say yes with a 1 and the other half say yes with a 0, every sentence you write about the model will be wrong half the time.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 4</span><span class="beat">Run</span><span>20 min</span></div>
+    <h2>Many answers become boxes</h2>
+  </div>
+
+  <p>Now the six columns with more than two answers. This is Part 0, done by machine.</p>
+
+<pre><code>boxes = pd.get_dummies(df[["job", "marital", "education",
+                           "contact", "month", "poutcome"]], dtype=int)
+
+print(boxes.shape)
+print(list(boxes.columns[:4]))</code></pre>
+
+  <p><code>pd.get_dummies</code> does exactly what you did on paper. It reads a column, finds every different answer in it, and makes one new column per answer, holding 1 for the rows that match and 0 for the rest.</p>
+  <p>The <code>[:4]</code> on the last line means "the first four". A colon inside square brackets asks for a run of things rather than one thing, and with nothing before the colon it starts at the beginning. There are 38 names and four is enough to see the pattern.</p>
+  <p><code>dtype=int</code> asks for 1 and 0 rather than True and False. Both work. Ones and zeroes are easier to read when you print the table, and you are going to print it.</p>
+  <p>The word "dummies" is a statistics term for these columns and it means nothing useful. Read it as "tick boxes" every time you see it.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(4521, 38)</code>, then <code>['job_admin.', 'job_blue-collar', 'job_entrepreneur', 'job_housemaid']</code></p>
+    <p>Six columns became 38, named for the column they came from and the answer they stand for.</p>
+  </div>
+
+  <p>Check that it did what you think it did, rather than trusting the shape.</p>
+
+<pre><code>print(boxes["job_student"].sum())
+print((df["job"] == "student").sum())</code></pre>
+
+  <p>Adding up a column of 1s and 0s counts the 1s. The second line counts the students the Step 1 way, by comparing a column to a value and adding up the Trues. That shape, a column of True and False you use to pick people out, is called a <strong>mask</strong>. Step 1 had you write them all evening without giving them a name; the name is worth having now, because Part 6 stacks three of them.</p>
+  <p>The two numbers have to match, or something is wrong.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>84</code>, then <code>84</code></p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">The habit, not the number</span>
+    <p>Nobody made you run that second cell. Get used to running it anyway.</p>
+    <p>Every time you reshape a table you should check one thing you can count two ways. Nothing about this step turns red when it goes wrong. It just quietly gives you a different table from the one you think you have.</p>
+  </div>
+
+  <p>Join the two halves together.</p>
+
+<pre><code>ready = pd.concat([ready, boxes], axis=1)
+
+print(ready.shape)</code></pre>
+
+  <p><code>pd.concat</code> you met in Step 3, where you stacked the file on top of itself. That used the default, <code>axis=0</code>, which means downwards, adding rows. <code>axis=1</code> means sideways, adding columns. Same tool, turned ninety degrees.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(4521, 47)</code></p>
+    <p>Six numbers, three yes-or-no columns, 38 boxes. Every one of them a number, and not a word left anywhere.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 5</span><span class="beat">Predict</span><span class="beat">Run</span><span>20 min</span></div>
+    <h2>Forty more columns, and nothing happens</h2>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Predict first. Write one number.</span>
+    <p>Since Step 3 your best honest score has been 0.893, catching 22 of the 138 and wasting 5 calls. That came from seven columns.</p>
+    <p>The model is about to get 47. Every job title, every month, every education level, everything the file knows and you have been throwing away.</p>
+    <p>Same depth 2 as Step 3, so that the only thing that changes is the width of the table. What does it score? Write the number down before you run it.</p>
+  </div>
+
+<pre><code>X_train, X_test, y_train, y_test = train_test_split(
+    ready, y, test_size=0.25, random_state=0)
+
+flat = DecisionTreeClassifier(max_depth=2, random_state=0)
+flat.fit(X_train, y_train)
+
+print(round(flat.score(X_test, y_test), 4))
+
+flat_guess = flat.predict(X_test)
+print(((flat_guess == 1) &amp; (y_test == 1)).sum())
+print(((flat_guess == 1) &amp; (y_test == 0)).sum())</code></pre>
+
+  <p>The same split as Step 3, with the same <code>random_state=0</code>, so the same people are held back. The same depth. The only change in the world is that the table is 40 columns wider.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.893</code>, then <code>22</code>, then <code>5</code></p>
+  </div>
+
+  <p>Go back and look at Step 3, Part 4. Those are the same three numbers. Not similar. The same.</p>
+
+  <div class="note">
+    <span class="lbl">Sit with this before you read the explanation</span>
+    <p>You did four parts of work. You turned nine columns of words into 41 columns of numbers, correctly, and checked them. The model was handed all of it.</p>
+    <p>It changed nothing at all. Write down what you think happened, in one line, before you read on.</p>
+  </div>
+
+  <p>A depth 2 tree gets two questions. It asks the two best ones it can find and stops. The two best questions in this file were <code>poutcome_success</code> and one about age or money, and they still are, because none of the 40 new columns beats them.</p>
+  <p>The new columns are not useless. They are just not in the top two, and a tree with two questions never gets to the third.</p>
+  <p>This is worth more to you than a win would have been. Most of the work in a real project is like this: correct, necessary, and worth nothing on its own. The columns you just built pay off in Part 6, in Step 5, and in every model from Step 8 on, all of which can hold more than two ideas at once.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 6</span><span class="beat">Modify</span><span class="beat">Investigate</span><span>35 min</span></div>
+    <h2>One more question, and how much to believe it</h2>
+  </div>
+
+  <p>Give it a third question and see whether the new columns get used.</p>
+
+<pre><code>tree = DecisionTreeClassifier(max_depth=3, random_state=0)
+tree.fit(X_train, y_train)
+
+print(round(tree.score(X_test, y_test), 4))
+
+guess = tree.predict(X_test)
+print(((guess == 1) &amp; (y_test == 1)).sum())
+print(((guess == 1) &amp; (y_test == 0)).sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.8983</code>, then <code>28</code>, then <code>5</code></p>
+  </div>
+
+  <p>0.893 became 0.8983. Twenty-two caught became 28. Wasted calls stayed at 5.</p>
+  <p>Six more customers for nothing. Write it in your README, and then keep reading, because this part is not over.</p>
+
+  <h3>First, find out what it did with them</h3>
+
+<pre><code>print(export_text(tree, feature_names=list(ready.columns)))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>|--- poutcome_success &lt;= 0.50
+|   |--- month_oct &lt;= 0.50
+|   |   |--- age &lt;= 60.50
+|   |   |   |--- class: 0
+|   |   |--- age &gt;  60.50
+|   |   |   |--- class: 0
+|   |--- month_oct &gt;  0.50
+|   |   |--- day &lt;= 16.50
+|   |   |   |--- class: 0
+|   |   |--- day &gt;  16.50
+|   |   |   |--- class: 1
+|--- poutcome_success &gt;  0.50
+|   |--- balance &lt;= 8053.00
+|   |   |--- education_tertiary &lt;= 0.50
+|   |   |   |--- class: 1
+|   |   |--- education_tertiary &gt;  0.50
+|   |   |   |--- class: 1
+|   |--- balance &gt;  8053.00
+|   |   |--- class: 0</code></pre>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Read the second line again</span>
+    <p><code>month_oct</code>.</p>
+    <p>In Step 1 you sat with a table of twelve months and worked out by hand that March, September, October and December were different from the rest. You wrote a wider rule around them and it scored 0.8821, which was worse than saying no to everybody, and you kept the line anyway because the months themselves were a real finding badly used.</p>
+    <p>Nobody told this tree anything about months. It got twelve columns named after month names, in alphabetical order, meaning nothing. It went and found one of your four.</p>
+    <p>It found something you did not give it, which is the same thing that happened in Step 2 when it found your Step 1 rule. A model is not cleverer than you. It is faster, and it never gets bored, and if the thing is there it will find it.</p>
+  </div>
+
+  <p>Read the rule properly before you believe your own summary of it. It is not "October". It is <strong>October, after the sixteenth</strong>. That is one branch of one tree, and you are about to find out how much weight it will take.</p>
+
+  <h3>Two questions that change the answer less than they look</h3>
+  <p>Look at <code>age &lt;= 60.50</code>. Both branches under it end in <code>class: 0</code>. Look at <code>education_tertiary</code>. Both branches end in <code>class: 1</code>.</p>
+  <p>The <em>decision</em> is the same on both sides, so as far as the yes-or-no answer goes, those two questions could be deleted. They are not decoration though, and it matters that you know why: the tree picked them because they were the best splits it had left, and each one changes how sure the model is. On the university branch it moves from about half the people saying yes to about four in five.</p>
+  <p>Today you are reading a yes or a no, so you cannot see that. In Step 9 you start reading the chance instead, and those two lines come back to life.</p>
+
+  <h3>Now check it the way Step 3 taught you</h3>
+  <p>Step 3's Silver task asked you to run the same split with five different <code>random_state</code> values and look at the spread. Here is that task, made compulsory, on a result you have a reason to want to be true.</p>
+
+  <div class="note">
+    <span class="lbl">Predict first, and be honest</span>
+    <p>You are about to run the same comparison over 30 different splits: the wide table with three questions against the Step 3 table with two.</p>
+    <p>How many of the 30 will the wide table win? Write the number down. Nobody will see it but you.</p>
+  </div>
+
+<pre><code>seven = df[["age", "balance", "day", "campaign", "pdays", "previous"]].copy()
+seven["said_yes_before"] = (df["poutcome"] == "success").astype(int)
+
+wide_scores = []
+narrow_scores = []
+wins = 0
+
+for seed in range(30):
+    a, b, c, d = train_test_split(ready, y, test_size=0.25, random_state=seed)
+    wide = DecisionTreeClassifier(max_depth=3, random_state=0)
+    wide.fit(a, c)
+    wide_score = wide.score(b, d)
+
+    a, b, c, d = train_test_split(seven, y, test_size=0.25, random_state=seed)
+    narrow = DecisionTreeClassifier(max_depth=2, random_state=0)
+    narrow.fit(a, c)
+    narrow_score = narrow.score(b, d)
+
+    wide_scores.append(wide_score)
+    narrow_scores.append(narrow_score)
+
+    if wide_score &gt; narrow_score:
+        wins = wins + 1
+
+print(round(min(wide_scores), 4), round(max(wide_scores), 4))
+print(round(sum(wide_scores) / 30, 4))
+print(round(sum(narrow_scores) / 30, 4))
+print(wins)</code></pre>
+
+  <p>Longer than usual, and every line of it is something you have done before. Four things are new and none is hard.</p>
+  <ul>
+    <li><code>wide_scores = []</code> makes an empty list, which is a place to put things in order. Nothing is in it yet.</li>
+    <li><code>wide_scores.append(wide_score)</code> puts one number on the end of it. Thirty passes, thirty numbers, in the order they were made. Every loop you have written so far printed as it went and kept nothing; this one keeps everything and prints at the end.</li>
+    <li><code>range(30)</code> hands out the numbers 0 to 29, one per pass, and each becomes a <code>random_state</code>. So each pass holds a different quarter of the people back and everything else is held still.</li>
+    <li><code>min</code>, <code>max</code> and <code>sum</code> you have used as <code>df["age"].min()</code>, on the end of a column. On a plain list of numbers you write them the other way round, with the list inside the brackets. Same job.</li>
+  </ul>
+  <p>The <code>wins</code> counter starts at 0, and <code>wins = wins + 1</code> means take what is in <code>wins</code>, add one, and put it back. It only happens on the passes where the wide table came out ahead.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.8753 0.9045</code>, then <code>0.8902</code>, then <code>0.8915</code>, then <code>11</code></p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Read those four numbers in order. They are the point of this step.</span>
+    <p>The wide table scores anywhere from 0.8753 to 0.9045 depending on nothing but which quarter of the people you happened to hold back. That is a spread of about three points, and the win you were celebrating was half a point.</p>
+    <p>On average the wide table gets 0.8902 and the Step 3 table gets 0.8915. The wide one is <strong>slightly worse</strong>.</p>
+    <p>It won 11 of the 30. If it were a coin you would expect 15.</p>
+    <p>The split you were handed, <code>random_state=0</code>, was the sixth best of the thirty for the wide table. You did not choose it. It was chosen in Step 3, for other reasons, long before any of this. And it happened to be the one where the new columns look good.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">What this comparison does not separate</span>
+    <p>Two things differ between the two models: the wide one has 47 columns and three questions, the narrow one has 7 and two. So this tells you about the pair as a whole, not about columns or depth on their own.</p>
+    <p>You already know one half of it, because Part 5 held depth still and the columns bought nothing. Separating the rest properly is Step 6's job.</p>
+  </div>
+
+  <h3>What that does and does not mean</h3>
+  <p>It does not mean the work was wasted. Every model from Step 8 onwards can use forty columns properly, and not one of them can use a column of words. You did the work that makes them possible.</p>
+  <p>It does not mean the extra columns are worthless. It means <strong>this measurement cannot tell</strong>, because the difference you are chasing is smaller than the noise in the way you are measuring.</p>
+  <p>What it means is that "0.893 became 0.8983" was never a sentence you were entitled to write. You would have written it. I did write it, in the first version of this page, and somebody who ran 30 splits took it out.</p>
+
+  <div class="note">
+    <span class="lbl">The habit this step exists to give you</span>
+    <p>Before you believe a difference between two numbers, find out how much each number moves on its own when nothing important has changed.</p>
+    <p>One split gives you one number and no idea how much it wobbles. Thirty splits cost you four seconds and tell you whether you are looking at a result or at weather.</p>
+    <p>Step 14 is where this becomes a proper tool with a name. You do not need the name to do it, and you have just done it.</p>
+  </div>
+
+  <h3>And find the six people</h3>
+  <p>One more thing before you leave it. The whole difference in Part 6 was six extra customers caught. Go and look at them.</p>
+
+<pre><code>october_leaf = ((X_test["poutcome_success"] == 0) &amp;
+                (X_test["month_oct"] == 1) &amp;
+                (X_test["day"] &gt; 16.5))
+
+print(october_leaf.sum())
+print((october_leaf &amp; (y_test == 1)).sum())</code></pre>
+
+  <p>Three masks with <code>&amp;</code> between them, which is the shape from Part 4 stacked three deep. Each set of brackets is one question from the tree, read straight off the printed rules above, and together they pick out exactly the people who land in the leaf that says yes about October.</p>
+  <p>The first line counts them. The second adds one more condition, that they really said yes, and counts those.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>6</code>, then <code>6</code></p>
+  </div>
+
+  <p>Six people in the test half reach that leaf. All six said yes.</p>
+  <p>Your entire improvement is six people, and every one of them went the right way. On the training side that leaf holds 34 people, 20 of whom said yes, which is a real signal and not nothing. But six out of six is the kind of luck that does not repeat, and now you know exactly where the half point came from.</p>
+  <p>Step 6 is where you learn to ask which columns are pulling their weight, properly, instead of squinting at one tree.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 7</span><span class="beat">Modify</span><span class="beat">Investigate</span><span>25 min</span></div>
+    <h2>Twenty people arrive on Monday</h2>
+  </div>
+
+  <p>You have a model that works. Now use it, which is the point of having one.</p>
+  <p>Twenty people from the test half arrive as they would in real life: raw, in the shape the file has them, not the shape the model wants.</p>
+
+<pre><code>newcomers = df.loc[X_test.index[:20]]
+
+new_boxes = pd.get_dummies(newcomers[["job", "marital", "education",
+                                      "contact", "month", "poutcome"]], dtype=int)
+
+print(new_boxes.shape)</code></pre>
+
+  <p><code>df.loc[X_test.index[:20]]</code> takes the first twenty row numbers from the test half and pulls those rows out of the original file. They are people the model has never seen, in their original words.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(20, 23)</code></p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Stop. Twenty-three.</span>
+    <p>The model was trained on 38 box columns. These twenty people produced 23.</p>
+    <p>Work out why before you read on. It is not a bug in pandas.</p>
+  </div>
+
+  <p>Twenty people do not have twelve different jobs between them. They do not cover all twelve months. <code>get_dummies</code> makes one column per answer <em>it can see</em>, and twenty people cannot show it everything 4,521 people could.</p>
+  <p>So the table has the wrong shape, and the columns that do exist are in the wrong order. Hand that to the model and see what it says.</p>
+
+<pre><code>print(len(new_boxes.columns), len(X_train.columns))
+
+try:
+    tree.predict(new_boxes)
+except ValueError as error:
+    print("ValueError:", error)</code></pre>
+
+  <p><code>len(...)</code> counts things. You met it in Step 1 as <code>len(df)</code>, counting rows; <code>len(new_boxes.columns)</code> counts the names in the list of columns instead.</p>
+  <p>The <code>try</code> and <code>except</code> shape is the one from Step 2: attempt this, and if it goes wrong, catch the complaint and print it as ordinary text so the rest of the notebook still runs.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>23 47</code>, then a complaint several lines long that begins:</p>
+<pre class="mini"><code>ValueError: The feature names should match those that were passed during fit.</code></pre>
+    <p>and then lists the columns it expected and cannot find. Read the first line. The list underneath is the detail, and it is worth a glance because it names the plain columns like <code>age</code> too, not only the boxes.</p>
+  </div>
+
+  <p>This is one of the standard ways a model that worked in a notebook fails the first time somebody tries to use it, and I have watched it happen. Nothing about the model is wrong. The preparation was done twice, by two different people or by the same person on two different days, and the second one did not know what the first had decided.</p>
+
+  <h3>The fix is a thing that remembers</h3>
+  <p><code>get_dummies</code> looks at whatever you hand it and decides the columns on the spot. You need something that decides once, on the training rows, writes the decision down, and applies the same decision forever after.</p>
+
+<pre><code>from sklearn.preprocessing import OneHotEncoder
+
+many = ["job", "marital", "education", "contact", "month", "poutcome"]
+plain = ["age", "balance", "day", "campaign", "pdays", "previous"]
+
+raw_train = df.loc[X_train.index]
+
+encoder = OneHotEncoder(sparse_output=False, handle_unknown="ignore")
+encoder.set_output(transform="pandas")
+encoder.fit(raw_train[many])
+
+print(len(encoder.get_feature_names_out()))</code></pre>
+
+  <p><code>df.loc[X_train.index]</code> is the same move as the one you used on the newcomers: take the row numbers of the training half and pull those rows, in their original words, out of the file.</p>
+  <p>Four new things, and they are the shape of every tool in the rest of this course.</p>
+  <ul>
+    <li><code>encoder.fit(...)</code> looks at the training rows and remembers every answer it saw. It is the encoder learning, and there is nothing to catch on the left of an equals sign.</li>
+    <li><code>handle_unknown="ignore"</code> decides what happens when a job title turns up that was not in the training rows. Ignore means all twelve boxes stay 0 for that person. The alternative is to stop with an error. Ignoring is usually right, and you should know you chose it.</li>
+    <li><code>sparse_output=False</code> asks for an ordinary grid of numbers. Without it you get a compressed thing that saves memory on very wide tables and prints as gibberish.</li>
+    <li><code>set_output(transform="pandas")</code> asks it to hand back a proper pandas table with column names on, rather than that bare grid. Without this line you get numbers with no names, and putting the names back is a fiddly job you would then have to do by hand every time.</li>
+  </ul>
+  <p><code>get_feature_names_out()</code> is the list of column names it decided on, and <code>len</code> counts them.</p>
+  <p>Notice which rows it was fitted on: <code>raw_train</code> only. Part 9 is about why.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>38</code></p>
+    <p>The same 38 columns, decided once and written down inside the encoder.</p>
+  </div>
+
+  <p>Now one function that puts any set of raw rows into the model's shape.</p>
+
+<pre><code>def prepare(raw):
+    out = raw[plain].copy()
+    for name in ["default", "housing", "loan"]:
+        out[name] = (raw[name] == "yes").astype(int)
+    return pd.concat([out, encoder.transform(raw[many])], axis=1)
+
+print(prepare(newcomers).shape)</code></pre>
+
+  <p>A <code>def</code> gives a block of work a name so you can use it again without copying it out. Everything indented under the first line is the work, and <code>return</code> hands the answer back to whoever asked.</p>
+  <p><code>raw</code> is a stand-in. It means "whatever table somebody hands this thing", and inside the block that is what <code>raw</code> refers to. Below, <code>prepare(newcomers)</code> hands it the twenty newcomers, so on that run every <code>raw</code> in the block means <code>newcomers</code>. Tomorrow you hand it a different table and every <code>raw</code> means that one.</p>
+  <p><code>plain</code>, <code>many</code> and <code>encoder</code> are not handed in. The block reaches out and uses them where they sit. That is fine and normal, and it is also the reason a function like this stops working if you rebuild the encoder later without rerunning it.</p>
+  <p><code>encoder.transform(...)</code> is the other half of fit. Fit remembered; transform applies. Because of the <code>set_output</code> line it hands back a table with the 38 names already on it, which <code>pd.concat</code> then joins sideways to the nine you built by hand.</p>
+  <p>This is the first function in the course and it will not be the last. The alternative is doing these five lines in three places and getting one of them wrong.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(20, 47)</code></p>
+  </div>
+
+  <p>Twenty people, 47 columns, in the same order the model was trained on. Now it works.</p>
+
+<pre><code>print(tree.predict(prepare(newcomers)).sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0</code></p>
+    <p>It says no to all twenty. Roughly 12 people in 100 say yes, and this model only says yes to about 3 in 100, so twenty people producing no yeses at all is ordinary. It is not the error you just fixed coming back.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Write this in your README</span>
+    <p>One line: what <code>get_dummies</code> does that <code>OneHotEncoder</code> does not, and when you would still use <code>get_dummies</code>.</p>
+    <p>There is a real answer to the second half. It is a good tool for looking at a table. It is a bad tool for feeding a model you intend to use twice.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 8</span><span class="beat">Investigate</span><span>25 min</span></div>
+    <h2>The number that is not a number</h2>
+  </div>
+
+  <p>In Step 0 you found that <code>pdays</code> has an average of 39.77, and that the average was a lie, because 3,705 of the 4,521 rows hold <code>-1</code>, which does not mean minus one day. It means this person was never contacted before.</p>
+  <p>That column is sitting in your model right now. Time to deal with it.</p>
+
+<pre><code>print((df["pdays"] == -1).sum())
+print(round(df["pdays"].mean(), 2))
+print(round(df.loc[df["pdays"] != -1, "pdays"].mean(), 2))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>3705</code>, then <code>39.77</code>, then <code>224.87</code></p>
+    <p>The honest average, over the 816 people who really were contacted before, is 224.87 days. Not 39.77. The 39.77 was 3,705 rows of "never" being counted as "one day ago, in the wrong direction".</p>
+  </div>
+
+  <h3>Say what you mean, then fill the gap</h3>
+  <p>The standard tool for a gap is an imputer. Watch what it does here, because this is the trap.</p>
+
+<pre><code>import numpy as np
+from sklearn.impute import SimpleImputer
+
+gaps = df[["pdays"]].replace(-1, np.nan)
+print(gaps["pdays"].isna().sum())
+
+filler = SimpleImputer(strategy="mean")
+filler.fit(gaps)
+
+print(round(filler.statistics_[0], 2))</code></pre>
+
+  <p>A second library appears here. <strong>numpy</strong> is what pandas is built on top of, and it is where the plain number-crunching lives. You will not use much of it directly. <code>as np</code> gives it a short name, the same bargain as <code>as pd</code> on the first line of every notebook you have opened.</p>
+  <p><code>.replace(-1, np.nan)</code> turns the sentinel into a real blank. <code>np.nan</code> is the blank pandas understands: the one <code>.isna()</code> counts, and the one that was not there in Step 0 when you ran <code>df.isna().sum().sum()</code> and got zero.</p>
+  <p>The double brackets in <code>df[["pdays"]]</code> ask for a table with one column in it, rather than the column on its own. Scikit-learn tools always want a table, because they are built to take many columns at once. Single brackets give you a column; double brackets give you a table. It is worth saying out loud once, because it will bite you.</p>
+  <p><code>SimpleImputer(strategy="mean")</code> fills every blank with the average of the ones that are not blank. <code>.statistics_</code> is what it decided to use, one number per column, so <code>[0]</code> takes the first and only one. The trailing underscore is scikit-learn's mark for "this was learned from data, it was not something you set".</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>3705</code>, then <code>224.87</code></p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Read what that would do</span>
+    <p>It is about to write 224.87 into 3,705 rows. That says: every one of these people was last contacted about 225 days ago.</p>
+    <p>Not one of them was contacted at all. You would be inventing a phone call for 3,705 people, and the model would believe you, and the number would look perfectly reasonable to everybody who read it afterwards.</p>
+    <p>The tool is not broken. It did exactly what it was asked. Nobody asked it whether the blanks meant "we do not know" or "it never happened", because it has no way to ask.</p>
+  </div>
+
+  <p>Blank almost never means one thing. Learn to sort it into three, because the right fix is different for each.</p>
+  <ul>
+    <li><strong>It never happened.</strong> Our case. The fix is two columns: a 0-or-1 column saying whether it happened, and the number itself, filled with something harmless like 0. The flag carries the meaning; the number no longer has to.</li>
+    <li><strong>It happened and we lost it.</strong> A weight that was not written down. Here an imputer is the right tool, and you still add a flag, because "we guessed this one" is worth knowing.</li>
+    <li><strong>It cannot exist.</strong> A due date on somebody who is not pregnant. This is usually two kinds of row in one table, and the fix is a conversation, not code.</li>
+  </ul>
+
+<pre><code>fixed = ready.copy()
+fixed["contacted_before"] = (df["pdays"] != -1).astype(int)
+fixed["pdays"] = df["pdays"].where(df["pdays"] != -1, 0)
+
+F_train, F_test, y_train, y_test = train_test_split(
+    fixed, y, test_size=0.25, random_state=0)
+
+fixed_tree = DecisionTreeClassifier(max_depth=3, random_state=0)
+fixed_tree.fit(F_train, y_train)
+
+print(round(fixed_tree.score(F_test, y_test), 4))</code></pre>
+
+  <p><code>.where(condition, other)</code> keeps the value where the condition is true and puts <code>other</code> everywhere else. So the real gaps in days survive, and every <code>-1</code> becomes 0.</p>
+  <p>Two things changed there, not one. The sentinel became 0, and a new column arrived, so <code>fixed</code> has 48 columns rather than 47.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.8983</code></p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Exactly the same score. Sit with that.</span>
+    <p>You just did the right thing and were paid nothing for it. Twice over: the sentinel is gone and a new column arrived, and the tree is identical.</p>
+    <p>Half of that is Step 2's lesson about money in cents. A tree only asks whether a number is below a cut. The smallest real <code>pdays</code> is 1, so swapping <code>-1</code> for 0 keeps everybody in exactly the same order and no cut can tell. The other half is simpler: <code>contacted_before</code> never won a place in the top three questions, so it is sitting in the table doing nothing yet.</p>
+    <p>Be careful with the first half of that argument, because it has a condition. If any real value had been 0, the sentinel would have landed on top of it and two different meanings would share a number. Check the smallest real value before you pick a filler.</p>
+    <p>Who does care? Not much, on this file, today. I measured it: the model in Step 10, which judges people by how far apart they are, moves a little, because <code>-1</code> against 224 is a distance it takes seriously. The model in Step 9 barely moves at all on this column. What does not survive is the reading: a person who runs <code>.mean()</code> on a column of sentinels and puts 39.77 in a slide is wrong by a factor of five, and no model will warn them.</p>
+    <p>So the honest reason to do this is not the score. It is that <code>-1</code> means "never" and the file does not say so anywhere, and every person and every model that meets your table later will take it at face value. You are writing down what you know, in a form the next reader cannot misread.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 9</span><span class="beat">Predict</span><span class="beat">Modify</span><span>25 min</span></div>
+    <h2>What the test rows told your scaler</h2>
+  </div>
+
+  <p>One column left to fix, and it is the one that carries the whole point of this step.</p>
+  <p><code>balance</code> runs from -3313 to 71188. <code>previous</code> runs from 0 to 25. To a tree that is fine, because it never compares one column against another.</p>
+  <p>To some models it is not fine at all. Anything that measures how far apart two people are adds the columns up, so a difference of 5,000 euros drowns a difference of three phone calls, for no better reason than the units somebody chose. That is Step 10. Anything that is told to keep its numbers small will squash the column with the big units hardest, and that is the model in Step 9. Anything that walks downhill towards an answer walks badly across a lopsided landscape, and that is how the Step 9 model is trained.</p>
+  <p>Trees, forests and everything built out of them do not care, which covers Steps 2, 11 and 12. It is worth knowing which of your models care rather than scaling out of habit, because a habit you cannot explain is a habit you cannot defend in a review.</p>
+  <p>The fix is scaling. Squeeze every column onto the same range, usually 0 to 1, by asking where each value sits between the smallest and the largest.</p>
+  <p>Which raises the question this whole step has been walking towards. The smallest and largest <em>of what</em>?</p>
+
+<pre><code>from sklearn.preprocessing import MinMaxScaler
+
+print(X_train["balance"].min(), X_train["balance"].max())
+print(ready["balance"].min(), ready["balance"].max())</code></pre>
+
+  <p>The first line looks at the training half only. The second looks at the whole file.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>-2082 71188</code>, then <code>-3313 71188</code></p>
+    <p>The poorest person in the file, at -3313, is not in the training half. They are one of the 1,131 people you promised not to look at.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Predict first. This is the marked question of the step.</span>
+    <p>You are about to scale one training person's balance twice: once with a scaler fitted on the training rows only, and once with a scaler fitted on the whole file.</p>
+    <p>Will the two numbers be the same? Write yes or no, and why.</p>
+  </div>
+
+<pre><code>honest = MinMaxScaler()
+honest.fit(X_train[["balance"]])
+
+leaky = MinMaxScaler()
+leaky.fit(ready[["balance"]])
+
+three = X_train[["balance"]].head(3).copy()
+three["fitted_on_training"] = honest.transform(three[["balance"]])
+three["fitted_on_everything"] = leaky.transform(three[["balance"]])
+
+print(three.round(4))</code></pre>
+
+  <p>Three real people from the training half, their balances scaled twice. <code>.head(3)</code> is from Step 0 and <code>.copy()</code> is from Step 2, where it stopped you damaging a table you still needed. <code>.round(4)</code> on a whole table rounds every number in it, so the two new columns fit on one line.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>      balance  fitted_on_training  fitted_on_everything
+4384        4              0.0285                0.0445
+2560     1071              0.0430                0.0588
+1470     4103              0.0844                0.0995</code></pre>
+  </div>
+
+  <p>Read that slowly. Take the first row: one person, with 4 euros in the bank, in the training half.</p>
+  <p>Their number is 0.0285 or 0.0445 depending on nothing whatever about them. It depends on whether a stranger in the test half, the one with -3313, was allowed in the room when the scaler decided where the bottom of the range was. Every row in the table shifts, and every one of them is a training row.</p>
+
+  <div class="note">
+    <span class="lbl">This is the whole lesson of the second half</span>
+    <p>Fitting on everything and splitting afterwards feels harmless. Nobody looked at the answers. No <code>y</code> was involved anywhere.</p>
+    <p>But the training rows have been quietly told something about the test rows, and every score you produce afterwards is measured on people who already leaked into the preparation. Your test set is a little less of a stranger than you think it is.</p>
+    <p>Fit on the training rows. Transform everything. Every single time, for every scaler, every imputer, every encoder, forever.</p>
+  </div>
+
+  <h3>How much did it cost, here, today?</h3>
+  <p>Nothing measurable, and you deserve to be told that plainly.</p>
+  <p>I ran it. Fitting the scaler on everything rather than on the training rows changes the tree not at all, and changes the Step 9 and Step 10 models by less than a thousandth, in no reliable direction. A minimum and a maximum are about the weakest thing a preparation step can learn, because they say nothing whatever about who said yes.</p>
+  <p>So why the fuss? Because the shape of the mistake is the thing, not this instance of it. The same mistake, made with a preparation step that <em>does</em> learn something about the answer, is not a thousandth. Replacing a column of job titles with the yes-rate of each job, fitted over the whole file, hands the test rows' answers straight to the training rows. Choosing which columns to keep by looking at all the rows does the same. Both are ordinary things that ordinary people do, and both are this mistake with the volume turned up.</p>
+  <p>There is a worse property than being wrong, and this has it: you cannot say which way it is wrong. An error you can sign, you can correct for. An error like this leaves you with a number you cannot defend in either direction.</p>
+  <p>You are learning the habit now, on a model where getting it wrong is free, so that it is already a habit when it stops being free. Step 15 is where you meet the tool that makes it impossible to get wrong, and it will make no sense at all unless you have done it by hand first.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 10</span><span class="beat">Make</span><span>40 min</span><span>No answer given</span></div>
+    <h2>Your own table, in a shape a model takes</h2>
+  </div>
+
+  <p>No code here and no answer at the end. Your own table, the one you signed up in Step 0.</p>
+
+  <div class="note">
+    <span class="lbl">Use new names</span>
+    <p><code>mine</code>, not <code>df</code>. <code>my_ready</code>, not <code>ready</code>. If you reuse the names above, the cells you already ran will still work and print numbers about the wrong table.</p>
+  </div>
+
+  <h3>The brief</h3>
+  <p>Get every column of your own table into numbers, split it, and train the same depth 3 tree on all of it.</p>
+
+  <h3>It is done when</h3>
+  <ul>
+    <li>You have listed your word columns with <code>.nunique()</code> for each, and decided for every one whether it is a two-answer column, a boxes column, or something else.</li>
+    <li><strong>Something else is a real answer.</strong> A column of dates is not a boxes column. Neither is free text, nor an id number that happens to be stored as a word. Leave those out for now and write down that you did. Step 5 is dates and Step 18 is text.</li>
+    <li>Your boxes came from an encoder that was <strong>fitted on the training rows only</strong>, and you can say in one line what would have gone wrong if you had fitted it on everything.</li>
+    <li>You have a <code>prepare</code> function, or something like it, that takes raw rows and hands back model-shaped rows, and you have run it on five rows of your own to prove it works twice.</li>
+    <li>Every gap and every sentinel in your table is sorted into one of the three kinds from Part 8, in writing, with what you did about each.</li>
+    <li>Your new score sits in your README next to the Step 3 score, and you say in one line whether the extra columns bought anything.</li>
+  </ul>
+
+  <div class="iff">
+    <span class="lbl">If one of your columns has hundreds of different answers</span>
+    <p>Boxes will give you hundreds of columns, most of them almost all zeroes. A tree will usually shrug; the models in Steps 10 and 13 will not, and either way you have paid a lot of columns for very little. Leave it for now.</p>
+    <p>Leave the column out today, and write down how many different answers it has. Step 18 is where that gets handled properly, and the number you write down now is the one that makes that step make sense.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If your score got worse after adding all the columns</span>
+    <p>That happens and it is a real result. More columns give a tree more ways to find something that is only true of your training rows, which is Step 3's lesson arriving in a new place.</p>
+    <p>Write down both scores and keep going. Step 6 is where you learn which columns were worth their place.</p>
+  </div>
+
+  <h3>Working alone</h3>
+  <p>Take your list of word columns to somebody who knows the area the data came from, and read them the answers in one column.</p>
+  <p>You are listening for "oh, those two mean the same thing". Real tables are full of <code>N/A</code> and <code>n/a</code> and <code>Not applicable</code> sitting in the same column as three separate answers, and every one of them becomes its own box, and nothing anywhere will tell you.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 11</span><span class="beat">Ship</span><span>15 min</span></div>
+    <h2>Write it up</h2>
+  </div>
+
+  <p>Add to the README you started in Step 0.</p>
+  <ul>
+    <li>Your two lines about <code>day</code> and <code>campaign</code> from Step 3, and whether you still agree with them.</li>
+    <li>The score at depth 2 before and after the extra columns, which is the same number twice, and the score at depth 3.</li>
+    <li><strong>The four numbers from the 30 splits</strong>, and one line saying what you would now write about whether the extra columns helped.</li>
+    <li>The line about <code>month_oct</code>: what you found by hand in Step 1, what the tree found on its own, and how many test people were sitting in that leaf.</li>
+    <li>What you did with every gap and sentinel in your own table, sorted into the three kinds.</li>
+    <li>One line on what fitting a scaler before the split actually does, in your own words, without using the word leakage.</li>
+  </ul>
+
+  <div class="note">
+    <span class="lbl">Then say it to somebody</span>
+    <p>Find a person who does not code. Explain why a column of job titles cannot just be numbered 1 to 12.</p>
+    <p>Use the five jobs from Part 0 and a pen. If they say "so it thinks a manager is worth three housemaids", they have it, and so do you.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 12</span><span class="beat">Check</span><span>15 min</span></div>
+    <h2>Check yourself</h2>
+  </div>
+
+  <p>Six questions. Answer them in writing before you open the answers.</p>
+  <p>One counts more than the other five. You can get five right and still not pass this step.</p>
+
+  <ol class="qs">
+    <li>You number twelve job titles 1 to 12. Name two things you have told the model that are not true.</li>
+    <li><code>housing</code> holds yes and no. Why does it get one column while <code>marital</code> gets three?</li>
+    <li>Your tree scored 0.8983 with <code>pdays</code> full of <code>-1</code>, and 0.8983 after you fixed it properly. Give the reason, and name one model that would not have shrugged.</li>
+    <li class="marked">
+      <p>This is not the Step 3 question. Read it twice: the colleague is doing something different, and the answer is different.</p>
+      <p>A colleague scales every column of her file so they all sit between 0 and 1. <em>Then</em> she splits into training and test rows, trains, and scores 0.88 on the test rows. Her rows are all different people, with no duplicates, and the split itself is done correctly.</p>
+      <p><strong>What did the test rows tell her scaler? What is her 0.88 worth, and what should she do instead?</strong></p>
+      <p>Answer the first question with something specific, not with the word leakage. Then say, in one line, what you would need to know before you could say how much her 0.88 is off by.</p>
+    </li>
+    <li>You train on 4,521 people and get 38 box columns. Twenty new people arrive and produce 23. What went wrong, and which tool fixes it?</li>
+    <li>An imputer offers to fill your blanks with the mean. Give one case where that is right and one where it is wrong, and say what makes the difference.</li>
+  </ol>
+
+  <details>
+    <summary>Open the answers, once all six are written down</summary>
+    <ol>
+      <li>Any two of: that the jobs have an order; that the gaps between them are equal; that one sits between two others; that job 12 is in some way twelve times job 1. All four are invented by the numbering and none of them are in the data. Full marks if you also said that a tree only hears the first of the four, and the other three are waiting for Steps 9 and 10.</li>
+      <li>Because with two answers the second column is the first one upside down. It carries nothing the first does not, and one column of information written twice is one column too many. Three answers cannot be squeezed into one column without inventing an order, so they get three.</li>
+      <li>A tree only asks whether a number is below a cut, and swapping <code>-1</code> for 0 does not change which people are below which, because no real <code>pdays</code> is below 1. Nothing moved. The model in Step 10 does move, a little, because it measures how far apart people are and <code>-1</code> against 224 is a distance it takes seriously. The reader who runs <code>.mean()</code> on the column moves furthest of all: 39.77 against 224.87.</li>
+      <li>
+        <p>The test rows handed her scaler their own smallest and largest values, so the range it adopted came partly from rows she had promised not to look at. Every training number was then converted using that range. Her training data depends on her test people.</p>
+        <p>What her 0.88 is worth is the harder half, and the honest answer is: nobody can say, including her. A minimum and a maximum carry nothing about who said yes, so the error is small, and it is not reliably in either direction. That is worse than a known bias, not better. An error you can sign is an error you can correct for.</p>
+        <p>To find out how much it cost her she would have to do it both ways and compare, over enough splits to see past the noise, which is Part 6 of this step.</p>
+        <p>She should split first, fit the scaler on the training rows only, then transform both halves with it. Mark yourself right only if you said what the test rows actually handed over, which is the range. Saying "it leaks" is half.</p>
+      </li>
+      <li>Twenty people do not contain every job and every month, and <code>get_dummies</code> makes columns only for the answers it can see. The fix is an encoder fitted once on the training rows, which remembers all 38 columns and produces the same 38 for anybody, including a person whose job it has never seen.</li>
+      <li>Right when the value existed and was lost, like a weight nobody wrote down. Wrong when the thing never happened, like <code>pdays</code>, because then the mean invents an event. The difference is what the blank means, and the file cannot tell you: you have to ask whoever collected it.</li>
+    </ol>
+  </details>
+
+  <div class="note">
+    <span class="lbl">If you got the marked one wrong</span>
+    <p>Go back to Part 9 and run the two scalers again, and this time write down where the number -3313 came from before you read anything else.</p>
+    <p>Every step from here on prepares data before it models. If you do not fully believe that preparation is part of the model, you will do this by accident, and you will be left holding a number you cannot defend in either direction.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Stretch</span><span>Optional</span><span>Harder</span></div>
+    <h2>If you want more</h2>
+  </div>
+
+  <div class="tier">
+    <h3><span>Bronze</span></h3>
+    <p>Part 2 lists the nine word columns by name, written out by hand. Get pandas to find them for you instead: <code>df.select_dtypes(include=["object", "string"])</code> hands back only the columns holding text.</p>
+    <p>Both names are in there for a reason. Older pandas calls a text column <code>object</code> and newer pandas calls it <code>string</code>, so asking for both is how you write one line that works on a colleague's laptop as well as yours. Check that what it finds matches your nine, and note what it does with <code>y</code>.</p>
+  </div>
+
+  <div class="tier">
+    <h3><span>Silver</span></h3>
+    <p>Train the depth 3 tree at every width: the six plain columns, then plus the three yes-or-no columns, then plus the boxes. Three scores.</p>
+    <p>Write down which of the three additions actually paid, and then find the honest way to say the result. One of the three is doing all the work, and a sentence that says "adding the word columns raised the score" is true and misleading at the same time.</p>
+  </div>
+
+  <div class="tier">
+    <h3><span>Gold</span></h3>
+    <p>Build the whole thing properly, in order: split the raw file first, fit the encoder on the training rows only, prepare both halves through <code>prepare</code>, and train.</p>
+    <p>You will get 0.8983 again, and that is the interesting part. Write the paragraph you would put in a code review explaining why the leaky version and the correct version give the same number here, and why that is not an argument for the leaky version.</p>
+  </div>
+</section>
+
+<div class="exit">
+  <h2>Before you move on</h2>
+  <p>All seven, or it is a not yet.</p>
+  <dl>
+    <dt>The thing you built.</dt>
+    <dd>Your own table, every column a number, split, and scored with a depth 3 tree. Before and after in your README.</dd>
+    <dt>The decisions.</dt>
+    <dd>Every word column sorted into two-answer, boxes, or left out, with a reason. Every gap and sentinel sorted into the three kinds from Part 8.</dd>
+    <dt>The thing that remembers.</dt>
+    <dd>An encoder fitted on your training rows only, and a <code>prepare</code> function you have run twice.</dd>
+    <dt>Check yourself.</dt>
+    <dd>Five of six right, including the marked one about the scaler.</dd>
+    <dt>The build log.</dt>
+    <dd>One thing that broke or surprised you, and one prediction you wrote down that turned out wrong. Parts 5, 6 and 9 all asked you to predict.</dd>
+    <dt>It still runs.</dt>
+    <dd>Kernel, then Restart Kernel and Run All Cells. One cell prints a <code>ValueError</code> as ordinary black text on purpose. Nothing should turn red.</dd>
+    <dt>Ninety seconds, out loud.</dt>
+    <dd>Record yourself explaining why job titles cannot be numbered 1 to 12. Every step ends this way.</dd>
+  </dl>
+  <p>Keep your 47-column table and the <code>month_oct</code> line. Step 5 starts from the fact that the tree found October on its own, and asks what it could never have found, however deep you let it go and however many columns you gave it.</p>
+</div>
+
+<div class="onward"><a class="prev" href="../band-03/band-03.html">Step 3</a><span class="soon">Step 5 is being built. It is the one where you stop giving the model columns and start building them, and it is where most of the score in a real project comes from.</span></div>
+
+</div>
+
+<!--progress-->
+<style>
+  .rail{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ground);
+    border-bottom:1px solid var(--rule)}
+  .rail-bar{height:3px;background:var(--accent);width:0%;transition:width .12s linear}
+  .rail-in{max-width:720px;margin:0 auto;padding:7px 26px 8px;display:flex;gap:14px;
+    align-items:baseline;justify-content:space-between;font-family:var(--mono);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .rail-in b{color:var(--ink);font-weight:600;letter-spacing:.06em}
+  .rail-in .done{color:var(--accent);font-weight:600}
+  .rail.finished .rail-bar{background:var(--good)}
+  .rail.finished .done{color:var(--good)}
+  body{padding-top:34px}
+
+  .toc{border:1px solid var(--rule);border-radius:5px;background:var(--surface);
+    margin:30px 0 0;overflow:hidden}
+  .toc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:13px 18px;border-bottom:1px solid var(--rule);background:var(--code-bg);
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted)}
+  .toc-head b{color:var(--accent);font-weight:600}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:baseline;
+    padding:10px 18px;border-top:1px solid var(--rule-soft);font-size:15.5px}
+  .toc li:first-child{border-top:none}
+  .toc li.here{background:var(--accent-soft)}
+  .toc input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;
+    align-self:center}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{color:var(--accent)}
+  .toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  .toc li.ticked a{color:var(--muted);text-decoration:line-through}
+  .toc .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .toc.plain li{grid-template-columns:1fr auto}
+
+  .nextpart{display:block;margin:30px 0 0;padding:13px 0 0;border-top:1px solid var(--rule-soft);
+    font-family:var(--display);font-weight:600;font-size:15px;color:var(--accent);
+    text-decoration:none}
+  .nextpart:hover{opacity:.75}
+  .nextpart span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);display:block;font-weight:500;margin-bottom:2px}
+  @media (max-width:600px){ .rail-in{padding:7px 18px 8px} .rail-in .wide{display:none} }
+</style>
+<script>
+(function () {
+  var TICKS = true;
+
+  // Browsers block storage for pages opened straight off the disk, and in some
+  // private windows. Ticks that silently forget are worse than no ticks, so the
+  // boxes are only offered where they will actually be remembered.
+  var CAN_STORE = (function () {
+    // A page opened straight off the disk gets its own throwaway origin in some
+    // browsers: setItem succeeds and the value is gone by the next load. The
+    // probe below cannot tell the difference, so rule that case out by name.
+    if (location.protocol === "file:") return false;
+    try {
+      localStorage.setItem("ladder:probe", "1");
+      localStorage.removeItem("ladder:probe");
+      return true;
+    } catch (e) { return false; }
+  })();
+
+  function store(key, value) {
+    if (!CAN_STORE) return;
+    try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); }
+    catch (e) { /* nothing to do; the page still works */ }
+  }
+  function read(key) {
+    if (!CAN_STORE) return null;
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  var parts = [].slice.call(document.querySelectorAll("section.part"))
+    .filter(function (s) { return s.querySelector(".part-head h2"); });
+  var exit = document.querySelector(".exit");
+  if (exit) parts.push(exit);
+  if (parts.length < 3) return;
+
+  var key = "ladder:" + location.pathname + ":";
+  var wrap = document.querySelector(".wrap");
+  var mast = document.querySelector(".mast");
+  if (!wrap || !mast) return;
+
+  // the bar across the top
+  var rail = document.createElement("div");
+  rail.className = "rail";
+  rail.innerHTML = '<div class="rail-bar"></div><div class="rail-in">' +
+    '<span class="where">&nbsp;</span><span class="done wide"></span></div>';
+  document.body.insertBefore(rail, document.body.firstChild);
+  var bar = rail.querySelector(".rail-bar");
+  var where = rail.querySelector(".where");
+  var doneOut = rail.querySelector(".done");
+
+  // the contents panel
+  var toc = document.createElement("div");
+  toc.className = "toc" + (TICKS ? "" : " plain");
+  var list = document.createElement("ol");
+  var total = parts.length;
+
+  // "Part 4 of 10" must count the numbered parts, not every section on the page.
+  var numbered = parts.filter(function (part) {
+    var line = part.querySelector(".part-line span");
+    return line && /^Part \d+$/.test(line.textContent.trim());
+  }).length;
+
+  parts.forEach(function (part, i) {
+    if (!part.id) part.id = "part-" + i;
+    var head = part.querySelector(".part-head h2") || part.querySelector("h2");
+    var line = part.querySelector(".part-line span");
+    var label = line ? line.textContent.trim() : (part === exit ? "Finish" : "");
+    if (/^Part \d+$/.test(label)) {
+      label = label + " of " + numbered;
+      line.textContent = label;
+    }
+
+    var li = document.createElement("li");
+    var box = "";
+    if (TICKS && CAN_STORE) {
+      box = '<input type="checkbox" aria-label="Mark this part done" data-i="' + i + '">';
+    }
+    li.innerHTML = box + '<a href="#' + part.id + '">' +
+      (head ? head.textContent.trim() : "Section") + '</a>' +
+      '<span class="lab">' + label + '</span>';
+    list.appendChild(li);
+  });
+
+  if (TICKS && !CAN_STORE) toc.className += " plain";
+  toc.innerHTML = '<div class="toc-head"><span>' +
+    (TICKS ? "What is in this step" : "What is on this page") +
+    '</span><b class="count"></b></div>';
+  toc.appendChild(list);
+  mast.insertAdjacentElement("afterend", toc);
+
+  var rows = [].slice.call(list.children);
+  var count = toc.querySelector(".count");
+
+  function paint() {
+    var done = 0;
+    rows.forEach(function (row, i) {
+      var on = TICKS && read(key + i) === "1";
+      row.classList.toggle("ticked", !!on);
+      var box = row.querySelector("input");
+      if (box) box.checked = !!on;
+      if (on) done++;
+    });
+    if (TICKS && CAN_STORE) {
+      count.textContent = done + " of " + total + " ticked";
+      doneOut.textContent = done + " of " + total + " ticked";
+      rail.classList.toggle("finished", done === total);
+      if (done === total) doneOut.textContent = "All parts ticked";
+    } else if (TICKS) {
+      count.textContent = total + " parts";
+      doneOut.textContent = "Open on the web to tick parts off";
+    } else {
+      count.textContent = total + " sections";
+    }
+  }
+
+  list.addEventListener("change", function (e) {
+    var box = e.target.closest("input[type=checkbox]");
+    if (!box) return;
+    store(key + box.dataset.i, box.checked ? "1" : null);
+    paint();
+  });
+
+  // a pointer at the foot of each part
+  parts.forEach(function (part, i) {
+    if (i + 1 >= parts.length) return;
+    var next = parts[i + 1];
+    var head = next.querySelector(".part-head h2") || next.querySelector("h2");
+    if (!head) return;
+    var a = document.createElement("a");
+    a.className = "nextpart";
+    a.href = "#" + next.id;
+    a.innerHTML = "<span>Next</span>" + head.textContent.trim();
+    part.appendChild(a);
+  });
+
+  function onScroll() {
+    var top = window.scrollY || document.documentElement.scrollTop;
+    var height = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (height > 0 ? Math.min(100, (top / height) * 100) : 0) + "%";
+    var current = 0;
+    parts.forEach(function (part, i) {
+      if (part.getBoundingClientRect().top <= 80) current = i;
+    });
+    rows.forEach(function (row, i) { row.classList.toggle("here", i === current); });
+    var lab = rows[current].querySelector(".lab").textContent;
+    var name = rows[current].querySelector("a").textContent;
+    where.innerHTML = "<b>" + (lab ? lab + " &middot; " : "") + name + "</b>";
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  paint();
+  onScroll();
+})();
+</script>
+<!--/progress-->

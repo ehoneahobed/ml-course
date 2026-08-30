@@ -40,6 +40,45 @@ print(df.shape)
 """
 
 
+# ---------------------------------------------------------------------------
+# From Step 4 on, a notebook's code cells are read out of the step page rather
+# than typed here a second time.
+#
+# The old way kept two copies of every cell, one in the page and one in this
+# file, with nothing checking that they matched. A review found them identical
+# by luck, not by construction. Reading them means a learner's notebook cannot
+# say something different from the page they are following.
+#
+# Markdown is anchored to the first line of the block it goes above, so
+# reordering the page moves the headings with it. An anchor that matches no
+# block, or more than one, stops the build.
+# ---------------------------------------------------------------------------
+
+import html as _html
+import re as _re
+
+
+def cells_from_page(rel, notes):
+    page = (ROOT / rel).read_text(encoding="utf-8")
+    blocks = [_html.unescape(m.group(1)).strip()
+              for m in _re.finditer(r"<pre><code>(.*?)</code></pre>", page, _re.S)]
+    if not blocks:
+        raise SystemExit(f"{rel}: no code blocks found, so this would build an empty notebook")
+
+    for anchor in notes:
+        hits = [b for b in blocks if b.startswith(anchor)]
+        if len(hits) != 1:
+            raise SystemExit(f"{rel}: the anchor {anchor!r} matches {len(hits)} blocks, not 1")
+
+    cells = []
+    for block in blocks:
+        for anchor, note in notes.items():
+            if block.startswith(anchor):
+                cells.append(md(note))
+        cells.append(code(block))
+    return cells
+
+
 def band_00():
     return [
         md("""
@@ -685,9 +724,9 @@ It is Monday morning and you have not rung anybody yet. What is the value of
 > What I would say to a manager who saw 0.9072 and asked why we are not
 > shipping it:
 
-> The two columns I found under "related with the last contact of the current
-> campaign" in data/bank-names.txt that are in my seven, and what I decided
-> about each:
+> The column of my seven that sits under "related with the last contact of the
+> current campaign" in data/bank-names.txt, what I decided about it, and what I
+> decided about campaign:
 """),
 
         md("## Part 7 · Cheat three, the same person twice"),
@@ -749,8 +788,92 @@ person, at the moment I have to answer?
     ]
 
 
-BANDS = {"band-00": band_00, "band-01": band_01,
-         "band-02": band_02, "band-03": band_03}
+def band_04():
+    # The headings carry no part numbers on purpose. The page renumbered its
+    # parts once and the notebook silently went one out of step, so a learner
+    # sent to "Part 8" found the wrong cell. Titles cannot drift that way.
+    notes = {
+        'import pandas as pd\nfrom sklearn.tree': """
+# Step 4 · Getting the file into a usable shape
+
+Run every cell from the top, in order. They are already written; you run them,
+you do not type them. The only typing is at the bottom, on your own table.
+
+**Before the first cell.** Step 3 sent you to `data/bank-names.txt`, to the
+heading "related with the last contact of the current campaign". Four columns
+sit under it: contact, day, month and duration. Only `day` has been in your
+seven. The other column worth arguing about is `campaign`, which is filed
+somewhere else and gives itself away in its own description.
+
+> What I decided about day and campaign:
+
+## Nine columns of words
+""",
+        'ready = df[[': "## Two answers become 0 and 1",
+        'boxes = pd.get_dummies': "## Many answers become boxes",
+        'X_train, X_test': """
+## Forty more columns
+
+**Predict first.** Since Step 3 your best honest score has been 0.893, catching
+22 of 138 for 5 wasted calls, from seven columns. The model is about to get 47,
+at the same depth 2.
+
+> My prediction:
+""",
+        'tree = DecisionTreeClassifier(max_depth=3': """
+## One more question, and how much to believe it
+""",
+        'seven = df[[': """
+**Predict first.** The same comparison over 30 different splits: the wide table
+with three questions against the Step 3 table with two. How many of the 30 does
+the wide table win?
+
+> My prediction:
+""",
+        'october_leaf = ((X_test[': """
+The whole difference was six extra customers caught. Go and look at them.
+""",
+        'newcomers = df.loc': """
+## Twenty people arrive on Monday
+""",
+        'print((df["pdays"] == -1).sum())': """
+## The number that is not a number
+
+The `-1` from Step 0, and what to do about it.
+""",
+        'from sklearn.preprocessing import MinMaxScaler': """
+## What the test rows told your scaler
+
+**Predict first.** Three training people's balances, scaled twice: once by a
+scaler fitted on the training rows only, once by a scaler fitted on the whole
+file. Same numbers or not, and why?
+
+> My prediction:
+""",
+    }
+    tail = [
+        md("""
+## Your own table
+
+New names. `mine`, not `df`. `my_ready`, not `ready`.
+
+Your encoder is fitted on your training rows only, and `prepare` has been run
+twice.
+"""),
+        code("# mine = pd.read_csv(...)\n"),
+        code("# my word columns, and .nunique() for each\n"),
+        code("# the two-answer columns, turned into 0 and 1\n"),
+        code("# my split, on the raw rows, before any encoder is fitted\n"),
+        code("# my encoder, fitted on the training rows only\n"),
+        code("# my prepare function\n"),
+        code("# my depth 3 tree, scored on the test half\n"),
+        code("# every gap and sentinel in my table, sorted into the three kinds\n"),
+    ]
+    return cells_from_page("bands/band-04/band-04.html", notes) + tail
+
+
+BANDS = {"band-00": band_00, "band-01": band_01, "band-02": band_02,
+         "band-03": band_03, "band-04": band_04}
 
 
 def build(name, make_cells):

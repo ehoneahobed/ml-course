@@ -23,21 +23,28 @@ Marked `[gap]` where nothing in the ladder currently teaches it.
 
     df.info() .describe() .head() .shape .columns
     df.isna().sum().sort_values(ascending=False)
-    series.value_counts()  .nunique()  .unique()
+    series.value_counts()  step 0    .nunique()  step 4    .unique()  step 0
     df.corr()  sns.heatmap(corr, annot=True)
-    df.select_dtypes(include=np.number)  .select_dtypes('object')
+    df.select_dtypes(include=["object", "string"])   step 4, Bronze only
+    df.select_dtypes(include=np.number)              [gap]
     df.sample(frac=)  .copy()  .sort_values()  .iloc[]  boolean masks
 
 ## Getting it into a shape a model accepts — band 4 [the whole band is new]
 
-    df.dropna(subset=[target], inplace=True)      kill missing targets first
+    df.dropna(subset=[target], inplace=True)      [gap] kill missing targets first
     inputs = df[input_cols].copy()                DataFrame
     targets = df[target_col]                      Series. Different types, on purpose.
-    SimpleImputer(strategy='mean')  .fit(train)  .transform()  .statistics_
-    MinMaxScaler() / StandardScaler()  .fit(train)  .transform()  .data_min_  .mean_
-    OneHotEncoder(sparse_output=False, handle_unknown='ignore')
-        .fit(train)  .categories_  .get_feature_names_out()  .transform()
-    series.map({'no': 0, 'yes': 1})               two categories, no encoder needed
+    SimpleImputer(strategy='mean')  .fit()  .statistics_    step 4
+    the same imputer's .transform()                        [gap]
+    MinMaxScaler()  .fit(train)  .transform()              step 4
+    StandardScaler()  .data_min_  .mean_                   [gap]
+    OneHotEncoder(sparse_output=False, handle_unknown='ignore')   step 4
+        .set_output(transform='pandas')  .fit(train)              step 4
+        .get_feature_names_out()  .transform()                    step 4
+        .categories_                                              [gap]
+    pd.get_dummies(frame, dtype=int)                              step 4
+    (series == 'yes').astype(int)                 two answers: steps 2 and 4
+    series.map({'no': 0, 'yes': 1})               [gap] same job, other spelling
     X_train = train_inputs[numeric_cols + encoded_cols]
 
 Three things this band exists to drill, and all three are invisible in a lecture:
