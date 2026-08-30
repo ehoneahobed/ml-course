@@ -1,7 +1,7 @@
 # The Ladder
 
 A machine learning engineering course for people who have never written a line of
-code. Twenty-five bands, each adding exactly one new capability, each ending in
+code. Twenty-seven bands, each adding exactly one new capability, each ending in
 something a learner can hold up and show a person.
 
 It goes from "what is a program" to a monitored service somebody else uses, and
@@ -18,36 +18,44 @@ purpose and watching it fail.
 | | Band | State |
 |---|---|---|
 | | Setup: get your laptop ready | built |
-| **Part one** | *Judgement, before any model* | |
+| **Part one** | *Judgement, and getting data into shape* | |
 | 0 | The table is not the truth | built, reviewed twice |
 | 1 | A rule you wrote yourself | built, reviewed twice |
 | 2 | A model that writes its own rules | question written |
 | 3 | The split, and the lie | question written |
-| 4 | Which columns matter, and which one cheats | question written |
-| 5 | The right score, and who pays for it | question written |
+| 4 | The model will not take your table | question written |
+| 5 | Columns you make yourself | question written |
+| 6 | Which columns matter, and which one cheats | question written |
+| 7 | The right score, and who pays for it | question written |
 | **Part two** | *The models themselves* | |
-| 6 | Predicting a number, not a group | question written |
-| 7 | How sure are you? | question written |
-| 8 | Who does this look like? | question written |
-| 9 | Many weak models beat one clever one | question written |
-| 10 | Learning from your own mistakes | question written |
-| 11 | When nobody gives you the answers | question written |
-| 12 | Choosing without fooling yourself | question written |
-| 13 | One pipe, no leaks | question written |
+| 8 | Predicting a number, not a group | question written |
+| 9 | How sure are you? | question written |
+| 10 | Who does this look like? | question written |
+| 11 | Many weak models beat one clever one | question written |
+| 12 | Learning from your own mistakes | question written |
+| 13 | When nobody gives you the answers | question written |
+| 14 | Choosing without fooling yourself | question written |
+| 15 | One pipe, no leaks | question written |
 | **Part three** | *Real data, in the shape it arrives* | |
-| 14 | Getting the data yourself, with SQL | question written |
-| 15 | Time, and why yesterday's model is wrong today | question written |
-| 16 | Input that is not a table | question written |
-| 17 | Explaining it to somebody who will not take your word | question written |
+| 16 | Getting the data yourself, with SQL | question written |
+| 17 | Time, and why yesterday's model is wrong today | question written |
+| 18 | Input that is not a table | question written |
+| 19 | Explaining it to somebody who will not take your word | question written |
 | **Part four** | *Engineering* | |
-| 18 | Out of the notebook, into code | question written |
-| 19 | Tests, and the pipeline that still works next month | question written |
-| 20 | Something a program can call | question written |
-| 21 | Running where your laptop is not | question written |
-| 22 | Watching it in the wild | question written |
+| 20 | Out of the notebook, into code | question written |
+| 21 | Tests, and the pipeline that still works next month | question written |
+| 22 | Something a program can call | question written |
+| 23 | Running where your laptop is not | question written |
+| 24 | Watching it in the wild | question written |
 | **Part five** | *Employment* | |
-| 23 | Your own problem, start to finish | question written |
-| 24 | The portfolio, the take-home and the interview | question written |
+| 25 | Your own problem, start to finish | question written |
+| 26 | The portfolio, the take-home and the interview | question written |
+
+Bands 4 and 5 were added after reading the full transcript of a competing
+course. They are the two things that course does well and this one had missed
+entirely: the mechanical steps between a CSV and `.fit()`, and making columns
+that were not in the file. See `docs/toolkit-checklist.md` for the call-by-call
+list every band gets held against.
 
 Every band has its deciding question written before any content, per section 2.6
 of the brief. A band that could not carry one was cut rather than padded. Two
@@ -56,15 +64,15 @@ become Swap pages and a Gold stretch instead.
 
 ## Build it in versions, not in one line
 
-Twenty-five bands at this standard is roughly a quarter of a million words plus
+Twenty-seven bands at this standard is roughly a quarter of a million words plus
 notebooks, checkers and a review pass each. Two exist. The most likely way this
 project fails is not that it is designed wrong. It is that it never ships.
 
 So each version should be useful on its own:
 
-1. **Version one: bands 0 to 5 and a cut-down capstone.** Four bands of work from
-   here. Already a complete, honest course, with a real promise: you can look at
-   data and not be fooled by it.
+1. **Version one: bands 0 to 7 and a cut-down capstone.** Six bands of work from
+   here. Already a complete, honest course, and after bands 4 and 5 a learner can
+   take a real messy file all the way to a scored model.
 2. **Version two: part two.** Now they can build things and choose between them.
 3. **Version three: parts three, four and five.** Now they are employable.
 
@@ -81,6 +89,7 @@ Building all twenty-five first throws that information away.
     data/bank.csv                the spine: UCI Bank Marketing, 4,521 rows
     data/bank-names.txt          what the people who made it wrote about it
     tools/                       the checkers, and the notebook generator
+    docs/toolkit-checklist.md    every library call the ladder must teach
     vercel.json                  static hosting config
     .github/workflows/checks.yml every check, on every push
 

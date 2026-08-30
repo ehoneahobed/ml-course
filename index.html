@@ -152,7 +152,7 @@
 <header class="mast">
   <div class="kicker">A machine learning engineering course</div>
   <h1>The Ladder</h1>
-  <p class="standfirst">It starts at what a program is. It ends with you handing a working model to somebody who then uses it without you in the room. Twenty-five bands, each adding exactly one new thing.</p>
+  <p class="standfirst">It starts at what a program is. It ends with you handing a working model to somebody who then uses it without you in the room. Twenty-seven bands, each adding exactly one new thing.</p>
   <div class="meta"><span>For people who have never coded</span><span>Free</span><span>Runs on any laptop</span><span>Work at your own pace</span></div>
 </header>
 
@@ -181,6 +181,8 @@
 
   <ol>
     <li>Take a table of real data you have never seen, find three things wrong with it, and say what questions it can never answer.</li>
+    <li>Take a file of words, holes and odd values and turn it into something a model will actually accept, without leaking the answers into it.</li>
+    <li>Make columns that were not there. A date becomes six columns. Two dates become one gap. This is where most of the score comes from.</li>
     <li>Build a model that sorts things into groups, and one that predicts a number.</li>
     <li>Look at any score and say what it means and what it is hiding.</li>
     <li>Find the column that cheats, prove it cheats, and delete it.</li>
@@ -193,7 +195,7 @@
     <li>Move your work out of a notebook. Put it in files another person can read, test and run.</li>
     <li>Put a model behind something a program can call. Run it on a machine that is not yours. Watch it for the day it goes wrong.</li>
     <li>Take a problem of your own from a blank page to a working thing, against criteria you wrote before you started.</li>
-    <li>Sit a take-home test and a job interview knowing what is being looked for. Point at one choice in your own work. Say why it is there, and what would break without it. You will have done that twenty-five times by then.</li>
+    <li>Sit a take-home test and a job interview knowing what is being looked for. Point at one choice in your own work. Say why it is there, and what would break without it. You will have done that twenty-seven times by then.</li>
   </ol>
 </section>
 
@@ -209,7 +211,7 @@
     <li><strong>It is not a cloud course.</strong> There is no AWS, no SageMaker, no Kubernetes. It will leave you ready to start studying for a cloud certificate with the ideas already solid, which is not the same thing as holding one.</li>
     <li><strong>It is not deep learning.</strong> One band works with text. There are no neural networks beyond what a plain laptop can carry, because a course you cannot finish on your own machine is a course most people do not finish.</li>
     <li><strong>It is not maths from the ground up.</strong> You will not derive anything. You will build things, break them, and learn what the maths is protecting you from.</li>
-    <li><strong>It is not fast.</strong> Twenty-five bands, two to four hours each. The last two take longer. That is what it takes to go from never having coded to worth hiring. Anything shorter is selling you something.</li>
+    <li><strong>It is not fast.</strong> Twenty-seven bands, two to four hours each. The last two take longer. That is what it takes to go from never having coded to worth hiring. Anything shorter is selling you something.</li>
   </ul>
 </section>
 
@@ -253,13 +255,13 @@
   </dl>
   <dl class="ev">
     <dt>Explain it out loud</dt>
-    <dd>Ninety seconds. Point at one decision in your own work and say why it is there. This is a job interview, rehearsed twenty-five times until it stops being frightening.</dd>
+    <dd>Ninety seconds. Point at one decision in your own work and say why it is there. This is a job interview, rehearsed twenty-seven times until it stops being frightening.</dd>
   </dl>
 </section>
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>The ladder</span><span>Twenty-five bands</span></div>
+    <div class="part-line"><span>The ladder</span><span>Twenty-seven bands</span></div>
     <h2>What you learn, in order</h2>
   </div>
 
@@ -271,8 +273,8 @@
     <span class="tag live">Ready</span>
   </a>
 
-    <div class="tier-head"><span>Part one</span><h3>Judgement, before any model</h3></div>
-  <p class="tier-note">The half of this job that separates somebody who can be trusted with a decision from somebody who can run a tutorial.</p>
+      <div class="tier-head"><span>Part one</span><h3>Judgement, and getting data into shape</h3></div>
+  <p class="tier-note">The half that separates somebody who can be trusted with a decision from somebody who can run a tutorial. Plus the eight steps between a file and a model, which most courses skip and every job needs.</p>
   <a class="rung" href="/bands/band-00">
     <span class="n">0</span>
     <span><h4>The table is not the truth</h4><p>Find what is wrong with real data, and sign up a dataset of your own to carry through everything else.</p></span>
@@ -284,81 +286,87 @@
     <span class="tag live">Ready</span>
   </a>
   <div class="rung soon"><span class="n">2</span>
-    <span><h4>A model that writes its own rules</h4><p>A decision tree shallow enough to draw on paper, and proof it beats what you wrote by hand.</p></span>
+    <span><h4>A model that writes its own rules</h4><p>A decision tree shallow enough to draw on paper. It ends when you add a column of words and the model refuses it.</p></span>
     <span class="tag soon">Not yet</span></div>
   <div class="rung soon"><span class="n">3</span>
     <span><h4>The split, and the lie</h4><p>Build a leak on purpose. Watch 0.99 fall to 0.61. The most important twenty minutes in the course.</p></span>
     <span class="tag soon">Not yet</span></div>
   <div class="rung soon"><span class="n">4</span>
-    <span><h4>Which columns matter, and which one cheats</h4><p>Find the column that knows the future, prove it, and delete it.</p></span>
+    <span><h4>The model will not take your table</h4><p>Fill the holes, turn words into numbers, put the columns on the same footing. Fitted on your training rows alone, or you have just leaked.</p></span>
     <span class="tag soon">Not yet</span></div>
   <div class="rung soon"><span class="n">5</span>
+    <span><h4>Columns you make yourself</h4><p>A date split into parts. Two dates turned into one gap. Coordinates turned into a distance. This is where the score actually comes from.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">6</span>
+    <span><h4>Which columns matter, and which one cheats</h4><p>Find the column that knows the future, prove it, and delete it.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">7</span>
     <span><h4>The right score, and who pays for it</h4><p>Move a cut-off. Watch the mistakes move onto a different group of people.</p></span>
     <span class="tag soon">Not yet</span></div>
   <div class="tier-head"><span>Part two</span><h3>The models themselves</h3></div>
   <p class="tier-note">Six kinds, one per band. Each has a job it is right for, and a job it quietly fails at.</p>
-  <div class="rung soon"><span class="n">6</span>
-    <span><h4>Predicting a number, not a group</h4><p>Straight lines. A new kind of question, and a new kind of wrong.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">7</span>
-    <span><h4>How sure are you?</h4><p>Models that answer with a chance rather than a yes. And what that 0.7 does not mean.</p></span>
-    <span class="tag soon">Not yet</span></div>
   <div class="rung soon"><span class="n">8</span>
-    <span><h4>Who does this look like?</h4><p>Nearest neighbours, and the day the size of your columns suddenly starts to matter.</p></span>
+    <span><h4>Predicting a number, not a group</h4><p>Fit a line by hand first. Then let the machine do it, and find out what your error is worth.</p></span>
     <span class="tag soon">Not yet</span></div>
   <div class="rung soon"><span class="n">9</span>
-    <span><h4>Many weak models beat one clever one</h4><p>A hundred trees that each guess badly, and are right together.</p></span>
+    <span><h4>How sure are you?</h4><p>Models that answer with a chance rather than a yes. And what that 0.7 does not mean.</p></span>
     <span class="tag soon">Not yet</span></div>
   <div class="rung soon"><span class="n">10</span>
-    <span><h4>Learning from your own mistakes</h4><p>Boosting, which wins on tables more often than anything else, and knows how to overdo it.</p></span>
+    <span><h4>Who does this look like?</h4><p>Nearest neighbours, and the day the size of your columns suddenly starts to matter.</p></span>
     <span class="tag soon">Not yet</span></div>
   <div class="rung soon"><span class="n">11</span>
-    <span><h4>When nobody gives you the answers</h4><p>Finding groups in data with no labels, and the trap of finding exactly as many as you asked for.</p></span>
+    <span><h4>Many weak models beat one clever one</h4><p>Eight hundred people guess the weight of an ox. Why the average is nearly right, and why the guesses must differ.</p></span>
     <span class="tag soon">Not yet</span></div>
   <div class="rung soon"><span class="n">12</span>
-    <span><h4>Choosing without fooling yourself</h4><p>Trying forty settings honestly, which is where careful people cheat by accident.</p></span>
+    <span><h4>Learning from your own mistakes</h4><p>Boosting, in four numbers on a page and no calculus. The thing that wins on tables.</p></span>
     <span class="tag soon">Not yet</span></div>
   <div class="rung soon"><span class="n">13</span>
-    <span><h4>One pipe, no leaks</h4><p>Preparing data without letting the answers seep backwards.</p></span>
+    <span><h4>When nobody gives you the answers</h4><p>Finding groups in data with no labels, and the trap of finding exactly as many as you asked for.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">14</span>
+    <span><h4>Choosing without fooling yourself</h4><p>Trying forty settings honestly, and writing down what you expected before you ran it.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">15</span>
+    <span><h4>One pipe, no leaks</h4><p>Wrap the whole thing so it cannot leak, save it, and push one new row through it.</p></span>
     <span class="tag soon">Not yet</span></div>
   <div class="tier-head"><span>Part three</span><h3>Real data, in the shape it actually arrives</h3></div>
   <p class="tier-note">Nobody hands you a clean file. Most courses skip this part. Most jobs start with it.</p>
-  <div class="rung soon"><span class="n">14</span>
+  <div class="rung soon"><span class="n">16</span>
     <span><h4>Getting the data yourself, with SQL</h4><p>In most jobs the data sits in a database. You go and get it. You find out why a query is not a dataset.</p></span>
     <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">15</span>
+  <div class="rung soon"><span class="n">17</span>
     <span><h4>Time, and why yesterday's model is wrong today</h4><p>The moment your rows have an order, a random split is a lie. This is the most common real failure there is.</p></span>
     <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">16</span>
+  <div class="rung soon"><span class="n">18</span>
     <span><h4>Input that is not a table</h4><p>Text you collected yourself, and the word your model leans on that it should not.</p></span>
     <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">17</span>
-    <span><h4>Explaining it to somebody who will not take your word</h4><p>What the model used, and why that is not the same as why it decided.</p></span>
+  <div class="rung soon"><span class="n">19</span>
+    <span><h4>Explaining it to somebody who will not take your word</h4><p>Change one number in one row and watch the answer flip. Better than any chart, for a person who does not code.</p></span>
     <span class="tag soon">Not yet</span></div>
   <div class="tier-head"><span>Part four</span><h3>Engineering</h3></div>
   <p class="tier-note">Out of the notebook, properly. Plenty of people can build a model. This is the part that gets you paid to run one.</p>
-  <div class="rung soon"><span class="n">18</span>
+  <div class="rung soon"><span class="n">20</span>
     <span><h4>Out of the notebook, into code</h4><p>Functions and files. One shared place your features are built, so training and predicting cannot drift apart.</p></span>
     <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">19</span>
+  <div class="rung soon"><span class="n">21</span>
     <span><h4>Tests, and the pipeline that still works next month</h4><p>Including the tests that check your data and your model, not just your code.</p></span>
     <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">20</span>
+  <div class="rung soon"><span class="n">22</span>
     <span><h4>Something a program can call</h4><p>An API. And what your model says when it is asked about something it has never seen.</p></span>
     <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">21</span>
+  <div class="rung soon"><span class="n">23</span>
     <span><h4>Running where your laptop is not</h4><p>A container, pinned so it still behaves in six months. On a machine that is not yours.</p></span>
     <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">22</span>
+  <div class="rung soon"><span class="n">24</span>
     <span><h4>Watching it in the wild</h4><p>Logging, drift, and when to train it again. Nobody teaches beginners this. Everybody needs it.</p></span>
     <span class="tag soon">Not yet</span></div>
   <div class="tier-head"><span>Part five</span><h3>Employment</h3></div>
   <p class="tier-note">A skill to practise, not a thing to hope for.</p>
-  <div class="rung soon"><span class="n">23</span>
+  <div class="rung soon"><span class="n">25</span>
     <span><h4>Your own problem, start to finish</h4><p>Your data, your user, and five criteria you wrote down before you began.</p></span>
     <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">24</span>
-    <span><h4>The portfolio, the take-home and the interview</h4><p>What a hiring manager looks for. And why five projects at 0.98 beat one at 0.71 with nobody, and why that is the wrong way round.</p></span>
+  <div class="rung soon"><span class="n">26</span>
+    <span><h4>The portfolio, the take-home and the interview</h4><p>The most common take-home is here is train, here is test, send us predictions. You will have done it before.</p></span>
     <span class="tag soon">Not yet</span></div>
 
   <div class="box" style="margin-top:30px">
@@ -381,7 +389,7 @@
     <div class="fact"><b>56</b><span>numbers checked against the data</span></div>
     <div class="fact"><b>3.2</b><span>average reading grade, ceiling of 6</span></div>
     <div class="fact"><b>0</b><span>errors or warnings in the notebooks</span></div>
-    <div class="fact"><b>2 of 25</b><span>bands finished so far</span></div>
+    <div class="fact"><b>2 of 27</b><span>bands finished so far</span></div>
   </div>
 
   <ul>
@@ -404,7 +412,7 @@
     <li><a href="/bands/band-01">Band 1</a>, where you build a thing and find out what it is worth.</li>
   </ol>
 
-  <p>Everything after Band 1 is being built. Two bands are finished to the standard above, and the rest are not started on purpose. One band tells you whether the shape works. Twenty-five half-built ones tell you nothing.</p>
+  <p>Everything after Band 1 is being built. Two bands are finished to the standard above, and the rest are not started on purpose. One band tells you whether the shape works. Twenty-seven half-built ones tell you nothing.</p>
 
   <h3>Working alone</h3>
   <p>Nothing in this course needs another person. Every part that would normally want one has a written way to do it by yourself, and the one that works best is simple: put your work away for a day, come back to it cold, and write down what a stranger would ask you.</p>
