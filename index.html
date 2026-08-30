@@ -1,4 +1,4 @@
-<title>Nine Bands</title>
+<title>The Ladder</title>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
   :root{
@@ -112,126 +112,232 @@
     .words dl{grid-template-columns:1fr;gap:2px}
     .words dt{padding-top:10px}
   }
-</style>
-<style>
-  .ladder{margin:26px 0 0}
-  .rung{display:grid;grid-template-columns:44px 1fr auto;gap:18px;align-items:baseline;
-    padding:15px 0;border-top:1px solid var(--rule-soft);text-decoration:none;color:var(--ink)}
-  .rung:first-of-type{border-top:1px solid var(--rule)}
+</style><style>
+  .tier-head{margin:44px 0 4px;padding-top:22px;border-top:2px solid var(--ink);
+    display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
+  .tier-head h3{font-family:var(--display);font-weight:700;font-size:20px;margin:0;letter-spacing:-.01em}
+  .tier-head span{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--accent)}
+  .tier-note{font-size:15.5px;color:var(--muted);margin:6px 0 10px}
+  .rung{display:grid;grid-template-columns:38px 1fr auto;gap:16px;align-items:baseline;
+    padding:14px 0;border-top:1px solid var(--rule-soft);text-decoration:none;color:var(--ink)}
   a.rung:hover{color:var(--accent)}
   a.rung:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
-  .rung .n{font-family:var(--mono);font-size:20px;font-weight:600;color:var(--accent);line-height:1.2}
+  .rung .n{font-family:var(--mono);font-size:18px;font-weight:600;color:var(--accent);line-height:1.3}
   .rung.soon .n{color:var(--muted)}
-  .rung h3{font-family:var(--display);font-weight:600;font-size:17.5px;margin:0 0 3px}
-  .rung p{margin:0;font-size:15.5px;color:var(--muted)}
-  .rung .tag{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.12em;
-    text-transform:uppercase;padding:4px 9px;border-radius:99px;white-space:nowrap}
+  .rung h4{font-family:var(--display);font-weight:600;font-size:17px;margin:0 0 3px}
+  .rung p{margin:0;font-size:15px;color:var(--muted)}
+  .rung .tag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;
+    text-transform:uppercase;padding:4px 8px;border-radius:99px;white-space:nowrap}
   .rung .tag.live{background:var(--good-soft);color:var(--good)}
   .rung .tag.soon{background:var(--surface);color:var(--muted);border:1px solid var(--rule)}
-  .rung.soon h3{color:var(--muted)}
-  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px 26px;margin:20px 0}
+  .rung.soon h4{color:var(--muted)}
+  .beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 20px;margin:22px 0}
+  .beat-card{padding:14px 0;border-top:2px solid var(--accent)}
+  .beat-card b{display:block;font-family:var(--display);font-size:16px;margin-bottom:3px}
+  .beat-card span{font-size:14.5px;color:var(--muted)}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px 24px;margin:20px 0}
   .fact{padding:13px 0;border-top:1px solid var(--rule-soft)}
-  .fact b{display:block;font-family:var(--mono);font-size:21px;font-weight:600;color:var(--accent);
+  .fact b{display:block;font-family:var(--mono);font-size:20px;font-weight:600;color:var(--accent);
     font-variant-numeric:tabular-nums;line-height:1.2}
   .fact span{font-size:14px;color:var(--muted)}
+  .ev{border-top:1px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:150px 1fr;gap:18px}
+  .ev dt{font-family:var(--display);font-weight:600;font-size:16px}
+  .ev dd{margin:0;color:var(--muted);font-size:15.5px}
+  @media (max-width:600px){ .ev{grid-template-columns:1fr;gap:4px} }
 </style>
-
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
 <div class="wrap">
 
 <header class="mast">
-  <div class="kicker">A machine learning course for people who have never built one</div>
-  <h1>Nine bands</h1>
-  <p class="standfirst">Each band adds one new thing. Each one ends with something you can hold up and show a person. You work alone, at your own pace, and you never have to ask anybody anything.</p>
-  <div class="meta"><span>Band 0 and Band 1 are ready</span><span>Free</span><span>Runs on a plain laptop</span></div>
+  <div class="kicker">A machine learning engineering course</div>
+  <h1>The Ladder</h1>
+  <p class="standfirst">It starts at what a program is. It ends with you handing a working model to somebody who then uses it without you in the room. Seventeen bands, each adding exactly one new thing.</p>
+  <div class="meta"><span>For people who have never coded</span><span>Free</span><span>Runs on any laptop</span><span>Work at your own pace</span></div>
 </header>
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>Start here</span></div>
-    <h2>What this is</h2>
+    <div class="part-line"><span>What this is</span></div>
+    <h2>A course that makes you check</h2>
   </div>
 
-  <p>Most courses hand you a model on page one. You type <code>model.fit()</code>, a number appears, and you have no idea whether it is any good.</p>
-  <p>This one goes the other way. In Band 1 you write a rule by hand, on paper, and score it against the laziest rule there is. By the time you meet your first model you already know what a model is <em>for</em>.</p>
-  <p>There is no lecture on why bad data is bad. In Band 0 you take an average that looks perfectly normal and turns out to mean nothing at all. In Band 3 you build a leak on purpose and watch a score of 0.99 fall apart. You will not need telling twice.</p>
+  <p>Most machine learning courses hand you a model on the first page. You type one line, a number appears, and you have no way of knowing whether that number is good, bad, or a lie.</p>
+  <p>This one goes the other way round. You spend the first two bands with no model at all. You find out what is wrong with a table. You write a prediction rule by hand and score it against the laziest rule there is. Only then do you meet your first model, and by that point you know what a model is <em>for</em>.</p>
+  <p>Then you meet the rest of them. Trees, straight lines, probabilities, nearest neighbours, forests, boosting, and the ones that work with no answers at all. Six kinds of model, and more importantly, when each is the wrong choice.</p>
 
-  <h3>What you need</h3>
-  <ul>
-    <li>A laptop. Any laptop. Nothing here needs a fast machine or a graphics card.</li>
-    <li>About an hour to get set up, then two hours a band.</li>
-    <li>A pen and some paper. Every band starts away from the screen.</li>
-  </ul>
+  <h3>The rule the whole course is built on</h3>
+  <p>Nothing here asks you to take its word. When the course says data leaks are bad, you build a leak on purpose and watch your score fall from 0.99 to 0.61. When it says accuracy is a poor score, you build a rule that catches 58 more real customers and scores worse than doing nothing.</p>
+  <p>You do not get told. You get shown, with your own hands, and then you never need telling again.</p>
+</section>
 
-  <h3>Do you need to know how to code?</h3>
-  <p>No. That is not a softener. The <a href="/setup">setup page</a> starts by telling you what a program is and ends with you deliberately causing an error and reading it. It assumes you have never installed anything in your life.</p>
-  <p>You read and run working code for two bands before you write any of your own. When you do write some, it is one line at a time, and every new piece of Python gets explained the first time you meet it.</p>
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Objectives</span></div>
+    <h2>What you will be able to do</h2>
+  </div>
 
-  <h3>Where to start</h3>
+  <p>Not topics. Things you can do afterwards that you cannot do now.</p>
+
   <ol>
-    <li><a href="/setup">Get your laptop ready</a>. About an hour, and you only do it once.</li>
-    <li><a href="/bands/band-00">Band 0</a>, where the table turns out to be lying to you.</li>
-    <li><a href="/bands/band-01">Band 1</a>, where you build the thing and find out what it is worth.</li>
+    <li>Take a table of real data you have never seen, find three things wrong with it, and say what questions it can never answer.</li>
+    <li>Build a model that sorts things into groups, and one that predicts a number.</li>
+    <li>Look at any score and say what it means and what it is hiding.</li>
+    <li>Find the column that cheats, prove it cheats, and delete it.</li>
+    <li>Choose a cut-off, and name the people your mistakes will land on.</li>
+    <li>Pick between six kinds of model and say out loud why you picked that one.</li>
+    <li>Work with text, not just tables.</li>
+    <li>Put a model somewhere a person can use it while you are not there.</li>
+    <li>Take a problem of your own from a blank page to a working thing, against criteria you wrote before you started.</li>
+    <li>Sit in a job interview, point at one decision in your own work, and say why it is there and what would break without it. You will have rehearsed that seventeen times.</li>
   </ol>
 </section>
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>The ladder</span><span>Nine bands</span></div>
+    <div class="part-line"><span>Honesty</span></div>
+    <h2>What this course does not do</h2>
+  </div>
+
+  <p>Every course should have this section and almost none do.</p>
+
+  <ul>
+    <li><strong>It is not a cloud course.</strong> There is no AWS, no SageMaker, no Kubernetes. It will leave you ready to start studying for a cloud certificate with the ideas already solid, which is not the same thing as holding one.</li>
+    <li><strong>It is not deep learning.</strong> One band works with text. There are no neural networks beyond what a plain laptop can carry, because a course you cannot finish on your own machine is a course most people do not finish.</li>
+    <li><strong>It is not maths from the ground up.</strong> You will not derive anything. You will build things, break them, and learn what the maths is protecting you from.</li>
+    <li><strong>It is not fast.</strong> Seventeen bands at two to four hours each, and the last one takes longer than that on its own.</li>
+  </ul>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>How it works</span></div>
+    <h2>Every band is the same shape</h2>
+  </div>
+
+  <p>After the first one you always know what is coming, so you can spend your attention on the new thing instead of on the format.</p>
+
+  <div class="beats">
+    <div class="beat-card"><b>Predict</b><span>Write down what you think will happen, before anything runs.</span></div>
+    <div class="beat-card"><b>Run</b><span>Run working code somebody else wrote. Watch it.</span></div>
+    <div class="beat-card"><b>Investigate</b><span>Take it apart. Answer questions about why it is written that way.</span></div>
+    <div class="beat-card"><b>Modify</b><span>Change one named thing, and predict again.</span></div>
+    <div class="beat-card"><b>Make</b><span>Build something of your own, against a brief, with no answer given.</span></div>
+    <div class="beat-card"><b>Check</b><span>Six questions. One of them decides whether you pass.</span></div>
+  </div>
+
+  <h3>Every band starts away from the screen</h3>
+  <p>Sorting a pile of paper by asking yes and no questions is a decision tree. Putting five cards face down before you start guessing is a test set. A net that catches boots along with fish is the difference between two scores you will otherwise mix up forever.</p>
+
+  <h3>Every band ends with something you can hold</h3>
+  <p>A tree drawn on paper. A grid of your model's mistakes, printed and stuck on a wall. A short video of somebody else using the thing you built. If a band ended with a number inside a notebook, you would not feel it.</p>
+
+  <h3>There is no failing</h3>
+  <p>A band is passed or it is not yet, and not yet always comes with the one specific thing that would change it. Four kinds of evidence, and you need all four.</p>
+
+  <dl class="ev">
+    <dt>The thing you built</dt>
+    <dd>It runs from a fresh copy, and your notes say what it does and what is wrong with it.</dd>
+  </dl>
+  <dl class="ev">
+    <dt>The build log</dt>
+    <dd>It names one thing that broke and what fixed it, and one guess you got wrong. A log with no failures in it is a log of a project nobody learned anything from.</dd>
+  </dl>
+  <dl class="ev">
+    <dt>Check yourself</dt>
+    <dd>Five of six right, including the one that counts. That one goes after the exact wrong idea the band exists to correct, and you cannot pass it by pattern matching.</dd>
+  </dl>
+  <dl class="ev">
+    <dt>Explain it out loud</dt>
+    <dd>Ninety seconds. Point at one decision in your own work and say why it is there. This is a job interview, rehearsed seventeen times until it stops being frightening.</dd>
+  </dl>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>The ladder</span><span>Seventeen bands</span></div>
     <h2>What you learn, in order</h2>
   </div>
 
-  <div class="ladder">
-    <a class="rung" href="/setup">
-      <span class="n">&middot;</span>
-      <span><h3>Get your laptop ready</h3><p>Install Python, open a notebook, run a cell, break something on purpose. Assumes nothing.</p></span>
-      <span class="tag live">Ready</span>
-    </a>
-    <a class="rung" href="/bands/band-00">
-      <span class="n">0</span>
-      <span><h3>The table is not the truth</h3><p>No model at all. Find what is wrong with a real table, and sign up your own.</p></span>
-      <span class="tag live">Ready</span>
-    </a>
-    <a class="rung" href="/bands/band-01">
-      <span class="n">1</span>
-      <span><h3>A rule you wrote yourself</h3><p>Write a rule by hand. Score it. Put it next to the laziest rule there is.</p></span>
-      <span class="tag live">Ready</span>
-    </a>
-    <div class="rung soon">
-      <span class="n">2</span>
-      <span><h3>A model that writes its own rules</h3><p>A tree shallow enough to draw on paper, and proof it beats what you wrote.</p></span>
-      <span class="tag soon">Not yet</span>
-    </div>
-    <div class="rung soon">
-      <span class="n">3</span>
-      <span><h3>The split, and the lie</h3><p>Build the leak on purpose. Watch the score collapse. Twenty minutes that change how you work.</p></span>
-      <span class="tag soon">Not yet</span>
-    </div>
-    <div class="rung soon">
-      <span class="n">4</span>
-      <span><h3>Which columns matter, and which one cheats</h3><p>Find the column that knows the future, and delete it.</p></span>
-      <span class="tag soon">Not yet</span>
-    </div>
-    <div class="rung soon">
-      <span class="n">5</span>
-      <span><h3>The right score, and who pays for it</h3><p>Move a threshold. Watch the mistakes move onto a different group of people.</p></span>
-      <span class="tag soon">Not yet</span>
-    </div>
-    <div class="rung soon">
-      <span class="n">6</span>
-      <span><h3>Input that is not a table</h3><p>Text you collected yourself, and the word your model leans on that it should not.</p></span>
-      <span class="tag soon">Not yet</span>
-    </div>
-    <div class="rung soon">
-      <span class="n">7</span>
-      <span><h3>Somewhere a person can use it</h3><p>Out of the notebook. Somebody else uses it while you sit on your hands.</p></span>
-      <span class="tag soon">Not yet</span>
-    </div>
-    <div class="rung soon">
-      <span class="n">8</span>
-      <span><h3>Your own problem, start to finish</h3><p>Your data, your user, and criteria you wrote down before you began.</p></span>
-      <span class="tag soon">Not yet</span>
-    </div>
+  <p>Each band adds one thing. The number matters, because it lets you say where you are.</p>
+
+  <a class="rung" href="/setup" style="border-top:2px solid var(--ink)">
+    <span class="n">&middot;</span>
+    <span><h4>Get your laptop ready</h4><p>Install Python, open a notebook, run a cell, break something on purpose. Assumes you have never installed anything.</p></span>
+    <span class="tag live">Ready</span>
+  </a>
+
+  <div class="tier-head"><span>Part one</span><h3>Judgement, before any model</h3></div>
+  <p class="tier-note">The half of this job that separates somebody who can be trusted with a decision from somebody who can run a tutorial.</p>
+
+  <a class="rung" href="/bands/band-00">
+    <span class="n">0</span>
+    <span><h4>The table is not the truth</h4><p>Find what is wrong with real data, and sign up a dataset of your own to carry through everything else.</p></span>
+    <span class="tag live">Ready</span>
+  </a>
+  <a class="rung" href="/bands/band-01">
+    <span class="n">1</span>
+    <span><h4>A rule you wrote yourself</h4><p>Predict by hand, score it, and put it beside the laziest rule there is.</p></span>
+    <span class="tag live">Ready</span>
+  </a>
+  <div class="rung soon"><span class="n">2</span>
+    <span><h4>A model that writes its own rules</h4><p>A decision tree shallow enough to draw on paper, and proof it beats what you wrote by hand.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">3</span>
+    <span><h4>The split, and the lie</h4><p>Build a leak on purpose. Watch 0.99 fall to 0.61. The most important twenty minutes in the course.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">4</span>
+    <span><h4>Which columns matter, and which one cheats</h4><p>Find the column that knows the future, prove it, and delete it.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">5</span>
+    <span><h4>The right score, and who pays for it</h4><p>Move a cut-off. Watch the mistakes move onto a different group of people.</p></span>
+    <span class="tag soon">Not yet</span></div>
+
+  <div class="tier-head"><span>Part two</span><h3>The models themselves</h3></div>
+  <p class="tier-note">Six kinds, one per band, each with the job it is right for and the job it quietly fails at.</p>
+
+  <div class="rung soon"><span class="n">6</span>
+    <span><h4>Predicting a number, not a group</h4><p>Straight lines. A whole new kind of question, and a whole new kind of wrong.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">7</span>
+    <span><h4>How sure are you?</h4><p>Models that answer with a chance rather than a yes. And what that 0.7 does not mean.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">8</span>
+    <span><h4>Who does this look like?</h4><p>Nearest neighbours, and the day the size of your columns suddenly starts to matter.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">9</span>
+    <span><h4>Many weak models beat one clever one</h4><p>A hundred trees that each guess badly, and are right together.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">10</span>
+    <span><h4>Learning from your own mistakes</h4><p>Boosting, which wins on tables more often than anything else, and knows how to overdo it.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">11</span>
+    <span><h4>When nobody gives you the answers</h4><p>Finding groups in data that has no labels, and the trap of finding exactly as many as you asked for.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">12</span>
+    <span><h4>Choosing without fooling yourself</h4><p>Trying forty settings honestly, which is harder than it sounds and is where most people cheat by accident.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">13</span>
+    <span><h4>One pipe, no leaks</h4><p>Preparing data without letting the answers seep backwards. The band that makes the rest safe to run twice.</p></span>
+    <span class="tag soon">Not yet</span></div>
+
+  <div class="tier-head"><span>Part three</span><h3>Out of the notebook</h3></div>
+  <p class="tier-note">Where most courses stop and most jobs start.</p>
+
+  <div class="rung soon"><span class="n">14</span>
+    <span><h4>Input that is not a table</h4><p>Text you collected yourself, and the word your model leans on that it should not.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">15</span>
+    <span><h4>Somewhere a person can use it</h4><p>Out of the notebook and onto something real. Somebody else uses it while you sit on your hands.</p></span>
+    <span class="tag soon">Not yet</span></div>
+  <div class="rung soon"><span class="n">16</span>
+    <span><h4>Your own problem, start to finish</h4><p>Your data, your user, and five criteria you wrote down before you began.</p></span>
+    <span class="tag soon">Not yet</span></div>
+
+  <div class="box" style="margin-top:30px">
+    <p class="label">One question from each band decides it</p>
+    <p>Here is Band 5's, so you know the kind of thing. <em>You lower the cut-off from 0.5 to 0.2. The customers you catch goes up sharply and your boss is pleased. Name the people who are now worse off, and say how many of them there are.</em></p>
+    <p>You cannot answer that by remembering. Any band that could not carry a question like it was cut before a word was written.</p>
   </div>
 </section>
 
@@ -241,35 +347,45 @@
     <h2>Every number here was run, not remembered</h2>
   </div>
 
-  <p>When a page says you should see 0.8848, that is not a guess. A script works it out from the data and then looks for it in the page. If the two ever disagree, the build fails.</p>
-  <p>You can run those checks yourself. They are in the repo.</p>
+  <p>When a page says you should see 0.8848, a script works that number out from the data and then checks it is still in the page. If the two ever disagree, the build fails and nobody ships anything.</p>
+  <p>You can run those checks yourself. They come with the course.</p>
 
   <div class="facts">
-    <div class="fact"><b>52</b><span>numbers checked against the data</span></div>
-    <div class="fact"><b>1.9</b><span>reading grade, Band 1</span></div>
-    <div class="fact"><b>3.2</b><span>reading grade, Band 0</span></div>
+    <div class="fact"><b>56</b><span>numbers checked against the data</span></div>
+    <div class="fact"><b>3.2</b><span>average reading grade, ceiling of 6</span></div>
     <div class="fact"><b>0</b><span>errors or warnings in the notebooks</span></div>
+    <div class="fact"><b>2 of 17</b><span>bands finished so far</span></div>
   </div>
 
-  <p>Two more things you are owed, and can check:</p>
   <ul>
-    <li>Every notebook runs top to bottom in a fresh kernel. They are generated by a script and never edited by hand, so none of them depends on a cell somebody ran out of order.</li>
+    <li>Every notebook runs top to bottom in a fresh session. They are made by a script and never edited by hand, so none of them leans on a cell somebody ran out of order.</li>
     <li>Every checker has been tested by breaking something on purpose and watching it fail. A checker that has never failed is not known to work.</li>
+    <li>Every page is measured for reading level, and any page above grade 6 is treated as a fault to fix.</li>
+    <li>Nothing in the core path needs a fast machine, a graphics card, or a connection after the first download.</li>
   </ul>
 </section>
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>The data</span></div>
-    <h2>What you work on</h2>
+    <div class="part-line"><span>Start</span></div>
+    <h2>Where to begin</h2>
   </div>
 
-  <p>Bands 0 to 5 use one small file of 4,521 phone calls made by a Portuguese bank. It is real, it is public, and it is full of exactly the faults this course is about.</p>
-  <p>You also bring your own table. You sign it up in Band 0, and it goes with you all the way to Band 8. That is the one that will keep you going, because it is about something you actually care about.</p>
+  <ol>
+    <li><a href="/setup">Get your laptop ready</a>. About an hour, once.</li>
+    <li><a href="/bands/band-00">Band 0</a>, where the table turns out to be lying to you.</li>
+    <li><a href="/bands/band-01">Band 1</a>, where you build a thing and find out what it is worth.</li>
+  </ol>
+
+  <p>Everything after Band 1 is being built. Two bands are finished to the standard above, and the rest are not started on purpose. One band tells you whether the shape works. Seventeen half-built ones tell you nothing.</p>
+
+  <h3>Working alone</h3>
+  <p>Nothing in this course needs another person. Every part that would normally want one has a written way to do it by yourself, and the one that works best is simple: put your work away for a day, come back to it cold, and write down what a stranger would ask you.</p>
+  <p>It is still better with one other person. Two people starting in the same week, swapping work at the end of each band, costs nobody anything and is the difference between a course people finish and a course people start.</p>
 
   <ul>
-    <li><a href="/data/bank.csv">The data file</a>, 4,521 rows</li>
-    <li><a href="/data/bank-names.txt">What the people who made it wrote about it</a></li>
+    <li><a href="/data/bank.csv">The data file</a>, 4,521 rows of real phone calls</li>
+    <li><a href="/data/bank-names.txt">What the people who collected it wrote about it</a></li>
   </ul>
 
   <p class="end">Moro, S., Laureano, R. and Cortez, P. (2011). Using Data Mining for Bank Direct Marketing. Proceedings of the European Simulation and Modelling Conference, 117-121. EUROSIS.</p>

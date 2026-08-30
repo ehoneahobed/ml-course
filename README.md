@@ -1,8 +1,8 @@
-# Nine Bands
+# The Ladder
 
-A machine learning course for people who have never built one. Nine bands, each
-adding exactly one new capability, each ending in something a learner can hold
-up and show a person.
+A machine learning engineering course for people who have never written a line of
+code. Seventeen bands, each adding exactly one new capability, each ending in
+something a learner can hold up and show a person.
 
 Built to the standard in the build brief: every notebook runs clean, every
 number in the prose is produced by code that actually ran, every page reads
@@ -11,16 +11,36 @@ purpose and watching it fail.
 
 ## State
 
-| Band | | State |
+| | Band | State |
 |---|---|---|
-| 0 | The table is not the truth | built, reviewed |
-| 1 | A rule you wrote yourself | built, reviewed |
-| 2 to 8 | | not started |
+| | Setup: get your laptop ready | built |
+| **Part one** | *Judgement, before any model* | |
+| 0 | The table is not the truth | built, reviewed twice |
+| 1 | A rule you wrote yourself | built, reviewed twice |
+| 2 | A model that writes its own rules | question written |
+| 3 | The split, and the lie | question written |
+| 4 | Which columns matter, and which one cheats | question written |
+| 5 | The right score, and who pays for it | question written |
+| **Part two** | *The models themselves* | |
+| 6 | Predicting a number, not a group | question written |
+| 7 | How sure are you? | question written |
+| 8 | Who does this look like? | question written |
+| 9 | Many weak models beat one clever one | question written |
+| 10 | Learning from your own mistakes | question written |
+| 11 | When nobody gives you the answers | question written |
+| 12 | Choosing without fooling yourself | question written |
+| 13 | One pipe, no leaks | question written |
+| **Part three** | *Out of the notebook* | |
+| 14 | Input that is not a table | question written |
+| 15 | Somewhere a person can use it | question written |
+| 16 | Your own problem, start to finish | question written |
 
-Bands 2 to 8 are deliberately not started. One band tells you whether the format
-works. Nine tell you nothing you could not have learned from one, at nine times
-the cost. Band 1 has not yet been put in front of a real beginner, and that is
-the next thing that should happen to this repo.
+Every band has its deciding question written before any content, per section 2.6
+of the brief. A band that could not carry one was cut rather than padded.
+
+Bands 2 to 16 are deliberately not started. One band tells you whether the format
+works. Seventeen half-built ones tell you nothing. Band 1 has not yet been put in
+front of a real beginner, and that is still the next thing that should happen.
 
 Design decisions, the nine deciding questions and the exit criteria live in the
 artifact "The Nine-Band Foundation".
