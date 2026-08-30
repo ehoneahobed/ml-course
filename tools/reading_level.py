@@ -21,7 +21,7 @@ def syll(w):
     w = re.sub(r'e$', '', w) or w
     return max(1, len(re.findall(r'[aeiouy]+', w)))
 
-args = sys.argv[1:] or ["index.html", "bands/*/*.html"]
+args = sys.argv[1:] or ["*.html", "bands/*/*.html"]
 tw = ts = ty = 0
 over = []
 for f in sorted(sum((glob.glob(a) for a in args), [])):

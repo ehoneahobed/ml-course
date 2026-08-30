@@ -34,12 +34,8 @@ print(pd.__version__)
 """
 
 LOAD = """
-from pathlib import Path
+df = pd.read_csv("data/bank.csv", sep=";")
 
-here = Path.cwd()
-root = next(p for p in [here, *here.parents] if (p / "data" / "bank.csv").exists())
-
-df = pd.read_csv(root / "data" / "bank.csv", sep=";")
 print(df.shape)
 """
 
@@ -54,7 +50,13 @@ Run every cell from the top. Do not skip any.
 Write your predictions in this notebook **before** you run the cell below them.
 A prediction you did not write down is not a prediction.
 """),
-        md("## Part 2 · Open it and count"),
+        md("""
+## Part 2 · Open it and count
+
+The cell below is a health check. It prints which Python and which pandas you
+have. You are not meant to read it. You are checking that two version numbers
+appear underneath it.
+"""),
         code(PREAMBLE),
         code(LOAD),
         code("print(list(df.columns))"),
@@ -75,17 +77,17 @@ Write one number here before you run the next cell:
 > My prediction:
 """),
         code('print(round(df["pdays"].mean(), 2))'),
-        code("""
-# One of the cells in this notebook is wrong on purpose. This is not it,
-# but the one that is prints something that is not a number and does not crash.
-print(df["pdays"].mean)
+        md("""
+One of the code cells below is wrong on purpose. It prints something that is not
+a number, and it does not crash. Find it.
 """),
+        code('print(df["pdays"].mean)'),
         code("""
 print(df["pdays"].min(), df["pdays"].max())
 print((df["pdays"] == -1).sum())
 """),
         code("""
-notes = (root / "data" / "bank-names.txt").read_text()
+notes = open("data/bank-names.txt").read()
 
 for line in notes.split("\\n"):
     if "pdays" in line:
@@ -102,6 +104,7 @@ print(round(df.loc[called_before, "pdays"].mean(), 2))
 """),
 
         md("## Part 4 · Missing that is not missing"),
+        code('print(df["job"].value_counts())'),
         code("print(df.isna().sum().sum())"),
         code("""
 for name in df.columns:
@@ -154,6 +157,12 @@ checker on it, and write the one page.
         code("# The three faults I found, one line of code each.\n"),
         code("# Fault two.\n"),
         code("# Fault three.\n"),
+        md("""
+### Spare cell
+
+The setup page asks you to break something on purpose. Use the empty cell below.
+"""),
+        code(""),
     ]
 
 
@@ -170,7 +179,7 @@ A prediction you did not write down is not a prediction.
         md("## Part 2 · Look at the table first"),
         code(PREAMBLE),
         code(LOAD),
-        code('print((root / "data" / "bank-names.txt").read_text()[:1500])'),
+        code('print(open("data/bank-names.txt").read()[:1500])'),
         code("df.head(3)"),
         code('print(df["y"].value_counts())'),
 
@@ -265,7 +274,14 @@ print(catches, bad_calls, missed)
 """),
 
         md("## Part 6 · Change one thing"),
-        code('print(df.groupby("month")["y"].agg(calls="size", yes=lambda s: (s == "yes").sum()))'),
+        code("""
+year = ["jan", "feb", "mar", "apr", "may", "jun",
+        "jul", "aug", "sep", "oct", "nov", "dec"]
+
+for m in year:
+    rows = df[df["month"] == m]
+    print(m, len(rows), (rows["y"] == "yes").sum())
+"""),
         md("""
 **Predict first.** The old rule scored 0.8929 and caught 83.
 
@@ -306,9 +322,13 @@ Now change `call_cost` to 10 and `client_worth` to 12. Run the cell again.
 """),
 
         md("""
-### Watch it crash
+### Watch it go wrong
 
-Here is the version I wrote first. It does not work. Read the real error.
+Here is the version I wrote first. It does not work.
+
+The cell below catches the error and prints it as ordinary text, so the rest of
+the notebook still runs. The words after `TypeError:` are exactly what you would
+have seen in red.
 """),
         code("""
 try:
@@ -342,8 +362,11 @@ BANDS = {"band-00": band_00, "band-01": band_01}
 
 
 def build(name, make_cells):
-    folder = ROOT / "bands" / name
-    folder.mkdir(parents=True, exist_ok=True)
+    # Notebooks sit at the repo root on purpose. A learner opens JupyterLab in
+    # the course folder and sees them straight away, and the path to the data
+    # is "data/bank.csv", which is exactly what they see in the file list.
+    # Nesting them cost two dots and a paragraph of explanation.
+    folder = ROOT
     target = folder / f"{name}.ipynb"
 
     nb = nbf.v4.new_notebook(cells=make_cells())

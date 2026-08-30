@@ -126,27 +126,91 @@
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>Part 0</span><span class="beat">Unplug</span><span>10 min</span><span>No computer</span></div>
+    <div class="part-line"><span>Read this first</span><span>3 min</span></div>
+    <h2>What this band gives you</h2>
+  </div>
+
+  <p>By the end of this band you will be able to do one thing, and it is a thing most people who work with data cannot do. You will be able to <strong>open a table you have never seen before and work out what is wrong with it, before you trust a single number in it.</strong></p>
+
+  <p>That is worth saying plainly, because from the outside this band looks like it is not teaching you machine learning at all. There is no model here. You train nothing. You read code rather than write it.</p>
+
+  <h3>Why the course starts here and not with a model</h3>
+  <p>A model is a machine for finding patterns. It cannot tell whether a pattern is real. Feed it a broken table and it will find the broken pattern, print a good score, and nobody will notice for months.</p>
+  <p>In Part 3 a number is going to lie to you. It has two decimal places. It looks exactly like every number you have ever trusted. It means nothing at all. Once that has happened to you once, you check. For the rest of your working life, you check.</p>
+
+  <h3>What you actually do, in order</h3>
+  <ol>
+    <li>Sort a pile of paper, away from the screen, and meet the trick this band is about.</li>
+    <li>Open a real table of 4,521 phone calls and count what is in it.</li>
+    <li>Take an average, believe it, then find out it was nonsense.</li>
+    <li>Watch the standard tool for finding missing values report zero, on a table where one column is 82% missing.</li>
+    <li>Learn to tell a fault from a fact. This is harder than it sounds and it is mostly judgement.</li>
+    <li>Find the thing about this table that can never be fixed by anybody.</li>
+    <li>Sign up a table of your own, about something you care about, and carry it through the eight bands after this one.</li>
+  </ol>
+
+  <h3>What you need before you start</h3>
+  <p>Python and JupyterLab, on your own laptop. If you have never installed either, or do not know what they are, stop and do the <a href="/setup">setup page</a> first. It assumes you have never installed anything in your life, and it takes about an hour.</p>
+  <p>You do not need to know how to code. You will not write a line of your own until Band 1.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 0</span><span class="beat">Unplug</span><span>15 min</span><span>Away from the screen</span></div>
     <h2>Sort a pile of paper</h2>
   </div>
 
-  <p>Close the laptop. Find ten or twenty pieces of paper with writing on them. Receipts. Forms. Old bills. Business cards.</p>
-  <p>Pick one thing they all have. A date, a name, a price.</p>
-  <p>Now sort them into two piles. Pile one: that thing is filled in. Pile two: it is blank.</p>
-  <p>Look at pile one again. Go through it slowly. Pull out any where somebody wrote something to fill the space rather than to say something true. A dash. A zero. The word none. A date of 01/01/2000.</p>
-  <p>Put those in a third pile.</p>
+  <p><strong>Read this whole part first.</strong> Then go and do it away from the laptop. It takes about ten minutes.</p>
+
+  <p>Here is why you are doing it. Later today a number on your screen is going to fool you. This is so that when it does, you have already seen the trick with your own hands, in paper you can touch. Ideas about data are slippery. Paper is not.</p>
+
+  <h3>Find the paper</h3>
+  <p>You need ten to twenty pieces of paper of the same kind. Any one of these will do:</p>
+  <ul>
+    <li>Shop receipts out of a drawer or a wallet</li>
+    <li>Old bills, invoices or bank letters</li>
+    <li>Business cards</li>
+    <li>Filled in forms of any sort</li>
+    <li>If you have none of those, use the tins and packets in your kitchen, or ten pages of any printed list</li>
+  </ul>
+
+  <h3>Then do this</h3>
+  <ol class="steps">
+    <li>
+      <p><strong>Pick one thing that all of them should have.</strong> On a receipt, the total. On a business card, the phone number. On a tin, the weight. Write down which one you picked.</p>
+    </li>
+    <li>
+      <p><strong>Make two piles.</strong> Go through them one at a time. Pile one is where that thing is written in. Pile two is where the space is empty.</p>
+    </li>
+    <li>
+      <p><strong>Now pick pile one back up.</strong> Go through it again, slowly, looking for something different this time.</p>
+      <p>You want the ones where somebody did write something in the space, but what they wrote does not mean anything. Somebody had to put something, so they put anything.</p>
+      <p>This is what that looks like: a phone number of 000 000 0000. A total of 0.00 on a receipt for something that was not free. A date of birth of 01/01/1900. The word none. A dash. The letters n slash a. A weight of 0g.</p>
+      <p>Pull those out into a third pile.</p>
+    </li>
+    <li>
+      <p><strong>Count all three piles</strong> and write the three numbers down where you will still have them in an hour.</p>
+    </li>
+  </ol>
 
   <div class="see">
     <span class="lbl">You should see</span>
-    <p>Three piles, and the third one is the interesting one.</p>
-    <p><strong>Count pile three.</strong> Write the number down. If pile three is empty, you did not look hard enough, or your papers all came from one careful person. Try a different pile of paper.</p>
+    <p>Three piles and three numbers, and the three numbers add up to how much paper you started with.</p>
+    <p>Pile three is usually small. Two or three out of twenty is normal. It is the one that matters.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If pile three is empty</span>
+    <p>Two possible reasons. Either you skimmed rather than read every one, or your papers all came from one careful person or one careful machine.</p>
+    <p>Go back through pile one once more, and this time read the actual value in the space rather than checking that a value is there. If it is still empty, get a different kind of paper. Bank letters and forms filled in by hand are the richest.</p>
   </div>
 
   <div class="note">
-    <span class="lbl">Why this matters</span>
-    <p>Pile two is easy. A computer can find blanks all day.</p>
-    <p>Pile three is the problem. Those look filled in. A computer will count them, add them up, and take an average of them, and it will never tell you.</p>
-    <p>This whole band is pile three.</p>
+    <span class="lbl">What the three piles are</span>
+    <p><strong>Pile two is easy.</strong> The space is blank. A computer finds blanks all day long, and it will tell you about every one.</p>
+    <p><strong>Pile three is the whole problem.</strong> Those spaces are filled in. To a computer they look exactly like real answers. It will count them, add them up, and take averages of them, and it will never once mention it.</p>
+    <p>Nobody in pile three was lying. Somebody just needed to put something in the box. That is how almost all bad data gets made.</p>
+    <p>Keep your three numbers. In Part 3 you are going to meet pile three again, and it will have 3,705 things in it.</p>
   </div>
 </section>
 
@@ -180,21 +244,32 @@
     <h2>Open it and count</h2>
   </div>
 
-  <p>Open <code>bands/band-00/band-00.ipynb</code>. Run the cells from the top. Do not skip any.</p>
+  <p>Open <code>band-00.ipynb</code>. It sits in the course folder, in the file list down the left of JupyterLab.</p>
+  <p>If none of that means anything yet, stop and do the <a href="/setup">setup page</a> first. It takes about an hour and it assumes you have never installed anything in your life.</p>
+  <p>Then run the cells from the top. Do not skip any.</p>
+  <div class="iff">
+    <span class="lbl">If JupyterLab is not open in your browser</span>
+    <p>It does not stay running. You start it fresh every time you sit down to work, and after a break it will be gone.</p>
+    <p>Open a terminal the way Part 4 of the setup page shows. Move into the course folder the way Part 6 shows. Then type <code>jupyter lab</code> and press Enter.</p>
+  </div>
 
   <ol class="steps">
     <li>
       <p><strong>Load the file.</strong></p>
 <pre><code>import pandas as pd
-from pathlib import Path
 
-here = Path.cwd()
-root = next(p for p in [here, *here.parents] if (p / "data" / "bank.csv").exists())
+df = pd.read_csv("data/bank.csv", sep=";")
 
-df = pd.read_csv(root / "data" / "bank.csv", sep=";")
 print(df.shape)</code></pre>
-      <p>The <code>sep=";"</code> is not spare. This file splits its columns with a semicolon, not a comma. Leave it out and every row lands in one column.</p>
-      <p>The three lines above it climb up the folders until they find <code>data</code>. They are there so this works no matter where you started Jupyter from.</p>
+      <p>Four small things are happening. Read them once now. You will see all four in every band from here on.</p>
+      <ul>
+        <li><code>import pandas as pd</code> brings in pandas, the library that handles tables, and gives it the short name <code>pd</code> so you do not have to type the whole word. Every notebook in this course starts with this line.</li>
+        <li><code>pd.read_csv</code> means ask pandas to read a file of this kind. CSV is the plainest way to save a table.</li>
+        <li><code>sep=";"</code> tells it that this file separates its columns with a semicolon. Most files use a comma, so most of the time you leave this off. Leave it off here and all 17 columns get squashed into one.</li>
+        <li><code>df</code> is the name we are giving the table. It is short for data frame, which is what pandas calls a table. Everybody in this field calls it <code>df</code>, so you may as well start now.</li>
+        <li>Coming up in a moment you will see <code>df["age"]</code>. That means the column called age, out of the table called df. The square brackets mean reach inside. The quotes mean this is a name I am typing, not something for Python to go and look up. The name has to match the column exactly, capital letters and all.</li>
+      </ul>
+      <p>Nothing here is yours to invent yet. You are reading working code and running it, which is the whole of Band 0. You start writing in Band 1.</p>
       <div class="see">
         <span class="lbl">You should see</span>
         <p><code>(4521, 17)</code></p>
@@ -205,9 +280,10 @@ print(df.shape)</code></pre>
         <p>Pandas is not installed where this notebook is running. Put <code>%pip install pandas</code> in a cell and run it. The <code>%</code> matters. Then restart the kernel and run from the top.</p>
       </div>
       <div class="iff">
-        <span class="lbl">If you get StopIteration</span>
-        <p>The climb never found a <code>data</code> folder. You are running from outside the course folder.</p>
-        <p>Quit Jupyter. Go into the <code>course</code> folder in your terminal. Start Jupyter there. Open the notebook from the file list. Do not move the notebook, because every later band expects it where it is.</p>
+        <span class="lbl">If you get FileNotFoundError</span>
+        <p>Python looked for <code>data/bank.csv</code> and it was not there. That means JupyterLab was started somewhere other than the course folder.</p>
+        <p>Save your notebook. Close the browser tab. Go to the terminal window you started Jupyter from and press Control and C together to stop it. Then follow Part 6 of the setup page again, so your terminal is standing in the course folder, and start <code>jupyter lab</code> from there.</p>
+        <p>Do not move the notebook to a different folder to make the error go away. It will come back in Band 1.</p>
       </div>
     </li>
 
@@ -286,11 +362,12 @@ print((df["pdays"] == -1).sum())</code></pre>
 
   <p>Do not guess what minus one means. Go and read.</p>
 
-<pre><code>notes = (root / "data" / "bank-names.txt").read_text()
+<pre><code>notes = open("data/bank-names.txt").read()
 
 for line in notes.split("\n"):
     if "pdays" in line:
         print(line)</code></pre>
+  <p>That opens the notes file, cuts it into lines, and prints only the lines with the word pdays in them. You are not expected to be able to write that yet. You are expected to run it and read what comes back.</p>
 
   <div class="see">
     <span class="lbl">You should see</span>
@@ -325,7 +402,17 @@ print(round(df.loc[called_before, "pdays"].mean(), 2))</code></pre>
     <h2>Missing that is not missing</h2>
   </div>
 
-  <p>Pandas has a tool for finding missing values. Run it.</p>
+  <p>First, one new thing you will use constantly. To see what is actually inside a column of words, attach <code>.value_counts()</code> to it.</p>
+
+<pre><code>print(df["job"].value_counts())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>A list of jobs with a count beside each, biggest first. <code>management</code> is top with 969, then <code>blue-collar</code> with 946, then <code>technician</code> with 768.</p>
+    <p>Near the bottom, <code>unknown</code> with 38. Hold that thought.</p>
+  </div>
+
+  <p>Now, pandas has a tool for finding missing values. Run it.</p>
 
 <pre><code>print(df.isna().sum().sum())</code></pre>
 
@@ -336,7 +423,7 @@ print(round(df.loc[called_before, "pdays"].mean(), 2))</code></pre>
     <p>It is not clean. You already know that, because you found 3,705 stand-ins in Part 3, and this said zero.</p>
   </div>
 
-  <p>Now count the word unknown, which is another stand-in, in every column that has it.</p>
+  <p>Now count the word unknown in every column that has it. This next one is a loop. It does the same thing once for each column, and only prints when it finds something.</p>
 
 <pre><code>for name in df.columns:
     hits = (df[name] == "unknown").sum()
@@ -460,9 +547,16 @@ print(sorted(df["month"].unique()))</code></pre>
     <li>One column you would like to guess, with at least two different answers in it, and at least 30 rows holding the less common answer.</li>
     <li>You are allowed to have it. If it is about named people, somebody has to have said yes in writing.</li>
     <li>You can open it and scroll the whole thing. If you cannot, cut it down until you can.</li>
+    <li>It is a CSV file, which means the file name ends in <code>.csv</code>. If yours is a spreadsheet ending in <code>.xlsx</code>, open it, choose File then Save As, and pick CSV from the list of formats. In Google Sheets it is File, then Download, then CSV. A CSV is the same table with the colours and the formulas stripped out, which is all you need.</li>
   </ol>
 
   <p>Run the checker on it. It makes six checks. Five of them it can test on its own. The sixth is the permission one, and only you can answer that, so you say it out loud by adding <code>--i-may-use-this</code> at the end.</p>
+
+  <div class="note">
+    <span class="lbl">This one does not go in a notebook</span>
+    <p>It is a terminal command. Your first terminal is busy running JupyterLab, so leave that one alone and open a second one, the same way Part 4 of the setup page shows. Then move it into the course folder the way Part 6 shows.</p>
+    <p>To fill in the path to your file without typing it, type the command up to the space, then drag your file onto the terminal window and let go. The path appears by itself.</p>
+  </div>
 
 <pre><code>python3 tools/check_my_table.py path/to/your.csv name_of_the_column_to_guess --i-may-use-this</code></pre>
 
@@ -511,7 +605,7 @@ print(sorted(df["month"].unique()))</code></pre>
   <p>Make a folder for your own work. Put three things in it.</p>
   <ol>
     <li>Your table, as a file. The one that passed the checker.</li>
-    <li>Your one page, as a text file called <code>README.md</code>.</li>
+    <li>Your one page, as a text file called <code>README.md</code>. A README is just a plain text file saying what is in a folder. The <code>.md</code> stands for Markdown, which is plain text with a few symbols in it for headings and lists. The easiest way to make one: in JupyterLab's file list, click the plus button, choose Text File, type your page, then right click the file and rename it to <code>README.md</code>.</li>
     <li>Your notebook, with the cells you ran to find the three faults still in it.</li>
   </ol>
 
@@ -594,6 +688,7 @@ print(sorted(df["month"].unique()))</code></pre>
   <ol>
     <li><strong>The thing you built.</strong> Your one page names three faults with a row count for each, and says who collected the data and why, or says plainly that you do not know.</li>
     <li><strong>The build log.</strong> Your notebook still holds the cells where you looked, including the ones that found nothing.</li>
+    <li><strong>It still runs.</strong> In the top menu choose Kernel, then Restart Kernel and Run All Cells. Nothing should turn red except the cell you were told to break.</li>
     <li><strong>Check yourself.</strong> Five of six right against the answers above, and the marked one is one of them.</li>
     <li><strong>Your own table passes.</strong> <code>check_my_table.py</code> prints PASSED. This is the gate into Band 1 and there is no way around it.</li>
   </ol>

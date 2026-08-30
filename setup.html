@@ -1,0 +1,512 @@
+<title>Get Your Laptop Ready</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root{
+    --ground:#F1F2EC;--surface:#F8F9F4;--ink:#181F1C;--muted:#5C6660;
+    --rule:#D2D6C9;--rule-soft:#E3E6DC;--accent:#1F5B5E;--accent-soft:#DCE7E4;
+    --warn:#A03B1D;--warn-soft:#F5E6DE;--good:#3F6B36;--good-soft:#E2ECDA;
+    --code-bg:#EAECE3;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+      --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+      --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+      --code-bg:#1E2522;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+    --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+    --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+    --code-bg:#1E2522;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ground);color:var(--ink);font-family:var(--body);
+    font-size:17.5px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:700px;margin:0 auto;padding:0 26px 120px}
+  .mast{padding:60px 0 30px;border-bottom:2px solid var(--ink)}
+  .kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.5vw,50px);
+    line-height:1.03;letter-spacing:-.02em;margin:14px 0 0;text-wrap:balance}
+  .standfirst{font-size:19px;color:var(--muted);margin:14px 0 0}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:18px 0 0;
+    display:flex;gap:18px;flex-wrap:wrap}
+
+  .part{padding-top:52px}
+  .part-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:18px}
+  .part-line{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+  .beat{color:var(--accent);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.3vw,31px);
+    line-height:1.14;letter-spacing:-.015em;margin:8px 0 0;text-wrap:balance}
+  h3{font-family:var(--display);font-weight:600;font-size:18px;margin:28px 0 8px}
+  p{margin:0 0 15px}
+  ul,ol{margin:0 0 15px;padding-left:22px}
+  li{margin-bottom:8px}
+  strong{font-weight:600}
+
+  pre{background:var(--code-bg);border-radius:4px;padding:15px 17px;overflow-x:auto;
+    margin:16px 0;border:1px solid var(--rule-soft)}
+  pre code{font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);background:none;padding:0}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1.5px 5px;border-radius:3px}
+
+  .see,.iff,.note,.bug{border-radius:4px;padding:16px 18px;margin:18px 0;font-size:16.5px}
+  .see{background:var(--good-soft);border-left:3px solid var(--good)}
+  .iff{background:var(--warn-soft);border-left:3px solid var(--warn)}
+  .note{background:var(--surface);border:1px solid var(--rule)}
+  .bug{background:var(--surface);border:1px dashed var(--warn)}
+  .lbl{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;display:block;margin-bottom:7px}
+  .see .lbl{color:var(--good)}
+  .iff .lbl{color:var(--warn)}
+  .note .lbl{color:var(--accent)}
+  .bug .lbl{color:var(--warn)}
+  .see p:last-child,.iff p:last-child,.note p:last-child,.bug p:last-child,
+  .see ul:last-child,.note ol:last-child,.note ul:last-child{margin-bottom:0}
+
+  .words{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:18px 0;margin:20px 0}
+  .words dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;margin:0;font-size:16.5px}
+  .words dt{font-family:var(--display);font-weight:600;font-size:15.5px;padding-top:2px}
+  .words dd{margin:0}
+
+  .steps{counter-reset:s;padding-left:0;list-style:none}
+  .steps > li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:26px}
+  .steps > li::before{content:counter(s);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-weight:600;font-size:14px;color:var(--accent);
+    background:var(--accent-soft);width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center}
+
+  .qs{padding-left:0;list-style:none;counter-reset:q}
+  .qs li{counter-increment:q;padding:15px 0;border-bottom:1px solid var(--rule-soft)}
+  .qs li::before{content:"Q" counter(q);font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px}
+  .qs li.marked{background:var(--warn-soft);border-left:3px solid var(--warn);
+    padding-left:16px;padding-right:16px;border-radius:4px;border-bottom:none;margin:8px 0}
+  .qs li.marked::before{content:"The one that counts";color:var(--warn)}
+
+  details{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:16px 18px;margin:22px 0}
+  summary{font-family:var(--display);font-weight:600;font-size:16px;cursor:pointer;color:var(--accent)}
+  details[open] summary{margin-bottom:12px}
+  details ol{margin-bottom:0}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .tier{border-top:1px solid var(--rule);padding:16px 0}
+  .tier h3{margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+  .tier h3 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+
+  .exit{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:24px 26px;margin-top:36px}
+  .exit h2{margin-top:0;font-size:25px}
+  .end{margin-top:52px;border-top:2px solid var(--ink);padding-top:20px;
+    font-family:var(--mono);font-size:12px;color:var(--muted)}
+  @media (max-width:600px){
+    body{font-size:16.5px}.wrap{padding:0 18px 80px}
+    .words dl{grid-template-columns:1fr;gap:2px}
+    .words dt{padding-top:10px}
+  }
+</style>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Before Band 0</div>
+  <h1>Get your laptop ready</h1>
+  <p class="standfirst">You do not need to know how to code. You need a laptop, about an hour, and the willingness to type things you do not understand yet.</p>
+  <div class="meta"><span>About 1 hour</span><span>8 parts</span><span>Do this once</span></div>
+</header>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Read this bit</span></div>
+    <h2>What is about to happen</h2>
+  </div>
+
+  <p>By the end of this page you will have typed a line, pressed two keys, and watched your laptop work out an answer. That is all a program is.</p>
+  <p>Right now your laptop cannot do that. It can browse and it can play video, but nobody has put the tools on it. This page puts the tools on it.</p>
+
+  <h3>Why this page is long</h3>
+  <p>Installing things is the part where most people quit. Not because it is hard, but because something goes wrong and nobody says what it means.</p>
+  <p>So every step here tells you what you should see. If you see that, carry on. If you see something else, there is a box underneath telling you what it means and what to do. You will not need to ask anybody.</p>
+
+  <h3>What is wrong with this page</h3>
+  <p>Every other page in this course promises you exact numbers, because the course controls the data. This page cannot. Your laptop is yours, and I have never seen it.</p>
+  <p>So when this page says you should see something, take it as close enough rather than exact. If a version number here says 3.12 and yours says 3.13, you are fine.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 1</span><span class="beat">Words</span><span>5 min</span></div>
+    <h2>Eight words you are about to meet</h2>
+  </div>
+
+  <p>You will see these words everywhere from now on. Read them once. You do not have to remember them. You will meet each one again when it matters.</p>
+
+  <div class="words">
+    <dl>
+      <dt>Program</dt><dd>A list of instructions your laptop follows, in order, from the top.</dd>
+      <dt>Python</dt><dd>The language you write those instructions in. It is the one most people doing this work use.</dd>
+      <dt>Library</dt><dd>Work somebody else already did, that you are allowed to use. You install it once and then it is there.</dd>
+      <dt>Pandas</dt><dd>The library for tables. It opens a table, counts it, and does sums on it. You will use it in every band.</dd>
+      <dt>Terminal</dt><dd>A window where you type commands instead of clicking. You will use it three times on this page and then rarely again.</dd>
+      <dt>Notebook</dt><dd>A page you can write in and run code in at the same time. Yours will be called <code>band-00.ipynb</code>.</dd>
+      <dt>Cell</dt><dd>One box inside a notebook. You put code in it and run it. A notebook is a stack of cells.</dd>
+      <dt>Output</dt><dd>What appears underneath a cell after you run it. If nothing appears, nothing happened.</dd>
+      <dt>Kernel</dt><dd>The part of JupyterLab that actually runs your code, and remembers everything you have run so far. Restarting it makes it forget, so after a restart you run your cells again from the top.</dd>
+    </dl>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Do not memorise these</span>
+    <p>Nobody learned these words by reading them. You will learn them by using them in the next hour. Come back to this list when a word stops making sense.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 2</span><span class="beat">Identify</span><span>2 min</span></div>
+    <h2>Which laptop do you have?</h2>
+  </div>
+
+  <p>The next part is different depending on your laptop. Work out which one you have, then read only your part.</p>
+
+  <ul>
+    <li><strong>Windows.</strong> The start button is at the bottom of the screen. Click it and it says Windows somewhere.</li>
+    <li><strong>Mac.</strong> There is an apple in the top left corner of the screen.</li>
+    <li><strong>Linux.</strong> If you are running Linux, you already know you are.</li>
+  </ul>
+
+  <p>Write down which one you have. Every later step will say which laptop it is for.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 3</span><span class="beat">Run</span><span>20 min</span></div>
+    <h2>Put Python on your laptop</h2>
+  </div>
+
+  <p>Python is free. It comes from one place. Do not download it from anywhere else.</p>
+
+  <h3>If you have Windows</h3>
+  <ol class="steps">
+    <li>
+      <p>Go to <strong>python.org</strong> in your browser. Click Downloads. There is a big yellow button with a version number on it. Click it.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p>A file downloading, with a name that starts <code>python-3</code> and ends <code>.exe</code>.</p>
+      </div>
+    </li>
+    <li>
+      <p>Open the file you just downloaded. A window appears with two buttons and some tick boxes at the bottom.</p>
+      <p><strong>Before you click anything, look at the tick boxes at the bottom.</strong> One of them mentions PATH. Tick it.</p>
+      <p>This is the single most skipped step in all of programming. If you skip it, Python installs fine and then your laptop cannot find it, and the error you get later says nothing about this box.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p>The PATH box with a tick in it. Then click Install Now and wait.</p>
+      </div>
+    </li>
+    <li>
+      <p>When it finishes, close the window.</p>
+    </li>
+  </ol>
+
+  <h3>If you have a Mac</h3>
+  <ol class="steps">
+    <li>
+      <p>Go to <strong>python.org</strong> in your browser. Click Downloads. There is a big yellow button with a version number on it. Click it.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p>A file downloading, with a name that starts <code>python-3</code> and ends <code>.pkg</code>.</p>
+      </div>
+    </li>
+    <li>
+      <p>Open the file. Click Continue until it installs. There is no box to tick on a Mac.</p>
+    </li>
+    <li>
+      <p>Your Mac already had a Python on it before you started. That is normal and it is old. The one you just installed sits alongside it. On a Mac you always type <code>python3</code>, with the 3, so you get the new one.</p>
+    </li>
+  </ol>
+
+  <h3>If you have Linux</h3>
+  <p>You almost certainly have Python already. Skip to Part 4 and check. If the check fails, install it with your package manager.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 4</span><span class="beat">Run</span><span>10 min</span></div>
+    <h2>Open a terminal and prove Python is there</h2>
+  </div>
+
+  <p>You installed something. Now you find out whether it worked. Do not skip this. Finding out now takes two minutes. Finding out in Band 0 costs you an evening.</p>
+
+  <h3>Open the terminal</h3>
+  <ul>
+    <li><strong>Windows.</strong> Click the start button. Type <code>cmd</code>. Press Enter. A black window opens.</li>
+    <li><strong>Mac.</strong> Press Command and the space bar together. Type <code>terminal</code>. Press Enter. A white or black window opens.</li>
+    <li><strong>Linux.</strong> Press Control, Alt and T together.</li>
+  </ul>
+
+  <p>This window is waiting for you to type a command. It will do nothing until you press Enter.</p>
+
+  <h3>Ask Python what version it is</h3>
+  <p>Type this and press Enter. On a Mac and on Linux, use <code>python3</code>. On Windows, use <code>python</code>.</p>
+
+<pre><code>python3 --version</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>A line starting <code>Python 3.</code> and then some more numbers. Anything from <code>3.10</code> upwards is fine.</p>
+    <p>That is Python telling you it is installed and awake. You have just run your first command.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If Windows says 'python' is not recognized</span>
+    <p>This is the PATH box from Part 3. It was not ticked.</p>
+    <p>You do not have to understand PATH. You have to install Python again.</p>
+    <p>Run the installer file again and choose Uninstall. Then run it a second time for a fresh install. On the very first screen, before you click anything, tick the box at the bottom. Depending on your version it says <em>Add python.exe to PATH</em> or <em>Add Python to environment variables</em>. Both are the same box.</p>
+    <p>Then close the terminal, open a new one, and try again.</p>
+    <p>A new terminal matters. An open one does not notice the change.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If Windows opens the Microsoft Store instead</span>
+    <p>Windows does this when it cannot find a real Python. It is the same problem as above. Do not install from the Store. Fix the PATH box instead.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If a Mac says Python 2.7 or command not found</span>
+    <p>You typed <code>python</code> without the 3. On a Mac it is always <code>python3</code>. Try again with the 3 on the end.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If it prints Python 3.9 or lower</span>
+    <p>Your laptop found an older Python that was already there. The course needs 3.10 or above. Install from python.org as in Part 3, then close this terminal and open a new one.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 5</span><span class="beat">Run</span><span>10 min</span></div>
+    <h2>Install the two things you need</h2>
+  </div>
+
+  <p>Python on its own cannot open a table. You need two libraries: pandas, which handles tables, and JupyterLab, which gives you notebooks to work in.</p>
+  <p>You install libraries with a tool called pip. It came with Python. Type this one line and press Enter.</p>
+
+<pre><code>python3 -m pip install pandas jupyterlab</code></pre>
+
+  <p>On Windows, use <code>python</code> instead of <code>python3</code>.</p>
+  <p>Lots of text will scroll past. That is normal. It is downloading. Wait until the typing prompt comes back.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>Near the end, a line starting <code>Successfully installed</code> followed by a long list of names, with <code>pandas</code> and <code>jupyterlab</code> among them.</p>
+    <p>Then the prompt comes back and waits for you again.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If it says Requirement already satisfied</span>
+    <p>Good. It was already there. Carry on.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If it prints a yellow warning about upgrading pip</span>
+    <p>Ignore it. A warning is not an error. The difference matters, and you will meet it again: a warning is your laptop mentioning something. An error is your laptop refusing.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If it says externally-managed-environment</span>
+    <p>Some Linux and Mac systems protect their own Python. Run this instead, which puts the libraries in your own space rather than the system's.</p>
+    <p><code>python3 -m pip install --user pandas jupyterlab</code></p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If it fails with a wall of red text</span>
+    <p>Read the last three lines, not the first thirty. The answer is almost always in the last three.</p>
+    <p>If those lines mention a network or a proxy, you are behind a connection that blocks it. Try a different network.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 6</span><span class="beat">Run</span><span>10 min</span></div>
+    <h2>Get the course folder</h2>
+  </div>
+
+  <p>The course is a folder of files. It has the pages, the notebooks and the data in it.</p>
+
+  <ol class="steps">
+    <li>
+      <p>Open your browser and go to the course page:</p>
+      <p><code>https://github.com/REPLACE-WITH-YOUR-REPO</code></p>
+      <p>That is GitHub, a website where people keep folders of files so other people can copy them. Near the top of the file list there is a green button that says <strong>Code</strong>. Click it, then click <strong>Download ZIP</strong>.</p>
+    </li>
+    <li>
+      <p>Find the file you downloaded and unzip it. On Windows, right click and choose Extract All. On a Mac, double click it.</p>
+    </li>
+    <li>
+      <p>Move the unzipped folder somewhere you will find it again. Your Documents folder is fine. Do not leave it in Downloads, because you will delete it by accident.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p>A folder with <code>band-00.ipynb</code> and <code>band-01.ipynb</code> inside it, and a folder called <code>data</code>, and a folder called <code>bands</code>.</p>
+      </div>
+    </li>
+    <li>
+      <p>Now tell your terminal to go and stand in that folder. Type <code>cd</code>, then a space, then drag the folder from your file browser onto the terminal window and let go. The path appears. Press Enter.</p>
+      <p>The letters cd mean change directory. Directory is an old word for folder.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p>The prompt changes to show the folder name. Then type <code>dir</code> on Windows, or <code>ls</code> on a Mac or Linux, and press Enter.</p>
+        <p>You should see <code>band-00.ipynb</code> in the list. If you do not, your terminal is standing somewhere else.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="note">
+    <span class="lbl">This is the step everything else rests on</span>
+    <p>The notebooks look for the data at <code>data/bank.csv</code>. That only works if your terminal is standing in the course folder when you start.</p>
+    <p>If you get a FileNotFoundError later, this is why, and coming back here fixes it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 7</span><span class="beat">Run</span><span>10 min</span></div>
+    <h2>Run your first cell</h2>
+  </div>
+
+  <p>From the same terminal, in the same folder, type this and press Enter.</p>
+
+<pre><code>jupyter lab</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>Text scrolling in the terminal, and then your browser opens on its own with a page called JupyterLab. Down the left is a list of the files in your course folder.</p>
+    <p>Leave the terminal window open. Closing it stops JupyterLab. It looks like a website but it is running on your own laptop.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If it says jupyter is not recognized or command not found</span>
+    <p>Part 5 did not finish, or it installed somewhere your laptop does not look. Try this instead, which asks Python to run it directly.</p>
+    <p><code>python3 -m jupyter lab</code></p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If the browser does not open on its own</span>
+    <p>Look in the terminal for a line starting <code>http://localhost:8888</code>. Copy that whole line, including the long code after <code>token=</code>, and paste it into your browser.</p>
+  </div>
+
+  <ol class="steps">
+    <li>
+      <p>In the file list on the left, double click <code>band-00.ipynb</code>. It opens as a notebook. You will see boxes. Those are cells.</p>
+    </li>
+    <li>
+      <p>Look at the boxes. There are two kinds and you need to tell them apart.</p>
+      <ul>
+        <li><strong>Code cells</strong> are grey, and have <code>[ ]:</code> written just to their left.</li>
+        <li><strong>Text cells</strong> look like ordinary writing, with no brackets beside them. The first cell in the notebook is one of these.</li>
+      </ul>
+      <p>Click on the first <em>code</em> cell, the first grey one with brackets. A blue bar appears down its left side. That means it is the one that will run.</p>
+    </li>
+    <li>
+      <p>Hold Shift and press Enter.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p>Text appear underneath the cell, and the blue bar move down to the next one.</p>
+        <p>The first cell prints your Python version and your pandas version. Two lines. That is your output.</p>
+      </div>
+      <div class="iff">
+        <span class="lbl">If nothing appears and the cell shows [*]</span>
+        <p>It is still working. The star means running. Wait. The star becomes a number when it is done.</p>
+        <p>If it stays a star for more than a minute on the first cell, go to the top menu, choose Kernel, then Restart Kernel, and run it again.</p>
+      </div>
+    </li>
+  </ol>
+
+  <h3>How to write in a notebook</h3>
+  <p>The bands keep telling you to write things down in your notebook. Here is how, because it is not obvious.</p>
+  <p>Scroll down to a text cell that says <strong>My prediction</strong>. Double click on it. It turns into an editable box, and the neat writing turns into plain text with some symbols in it. Type your answer at the end.</p>
+  <p>Then hold Shift and press Enter, the same as running a cell. It turns back into neat writing with your answer in it.</p>
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p>Your own words sitting in the notebook, in the same style as the rest of the writing.</p>
+    <p>Do that now, once, on any text cell, so you know you can. The bands will ask for it about fifteen times.</p>
+  </div>
+  <p>Paper works too, and for the pen and paper parts it is better. When a band says notebook, either is fine. What is not fine is answering in your head.</p>
+
+  <h3>What you just did</h3>
+  <p>You wrote nothing. You pressed two keys, and your laptop read some instructions somebody else wrote, followed them in order, and told you the answer.</p>
+  <p>That is the whole job. Everything after this is about which instructions, and whether the answer means anything.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 8</span><span class="beat">Modify</span><span>10 min</span></div>
+    <h2>Break it on purpose</h2>
+  </div>
+
+  <p>You will see errors constantly. Everybody does, forever. The difference between somebody who can do this and somebody who cannot is not how many errors they get. It is whether they read them.</p>
+  <p>So make one now, while nothing is at stake.</p>
+
+  <ol class="steps">
+    <li>
+      <p>Go to the empty cell at the very bottom of the notebook. Click in it and type this, exactly, with the spelling mistake.</p>
+<pre><code>prnt("hello")</code></pre>
+      <p>Then hold Shift and press Enter.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p>Red text. The last line says <code>NameError: name 'prnt' is not defined</code>.</p>
+      </div>
+    </li>
+    <li>
+      <p>Read that last line slowly. It is not shouting at you. It is telling you exactly what happened: it looked for something called <code>prnt</code> and there is no such thing.</p>
+      <p>Now fix the spelling and run it again.</p>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p><code>hello</code>, in plain black text, underneath the cell.</p>
+      </div>
+    </li>
+    <li>
+      <p>Now make a different mistake. Type this and run it.</p>
+<pre><code>print("hello"</code></pre>
+      <div class="see">
+        <span class="lbl">You should see</span>
+        <p>Red text again, and this time it says <code>SyntaxError</code>. A different error, because a different thing went wrong. You left a bracket open.</p>
+      </div>
+    </li>
+  </ol>
+
+  <div class="note">
+    <span class="lbl">How to read an error, for the rest of your life</span>
+    <ol>
+      <li>Go to the <strong>last</strong> line. The first thirty lines are your laptop showing its working. The last line is the answer.</li>
+      <li>The word before the colon is the kind of problem. <code>NameError</code> means it could not find something. <code>SyntaxError</code> means you typed something it could not read.</li>
+      <li>The bit after the colon names the thing. If it puts a word in quotes, that word is where to look.</li>
+    </ol>
+    <p>You now know more about errors than most people who have been coding for a month.</p>
+  </div>
+</section>
+
+<div class="exit">
+  <h2>Before you move on</h2>
+  <p>All four, or you will lose an evening in Band 0.</p>
+  <ol>
+    <li><code>python3 --version</code> prints 3.10 or higher.</li>
+    <li><code>jupyter lab</code> opens in your browser.</li>
+    <li>The first cell of <code>band-00.ipynb</code> runs and prints two lines.</li>
+    <li>You have made an error on purpose, read the last line, and fixed it.</li>
+  </ol>
+  <p>Point four is not padding. Band 0 has a broken cell hidden in it that you are meant to find, and a course that never showed you an error would be setting you up to fail at it.</p>
+</div>
+
+<p class="end">Setup &middot; Next: Band 0, where the table turns out to be lying to you</p>
+
+</div>

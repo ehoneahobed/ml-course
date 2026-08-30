@@ -28,8 +28,10 @@ artifact "The Nine-Band Foundation".
 ## Layout
 
     index.html                   the course home page
+    setup.html                   the on-ramp: install Python, run a first cell
+    band-00.ipynb                the learner's notebook, generated, with outputs
+    band-01.ipynb
     bands/band-00/band-00.html   the band's pages
-    bands/band-00/band-00.ipynb  the learner's notebook, generated, with outputs
     data/bank.csv                the spine: UCI Bank Marketing, 4,521 rows
     data/bank-names.txt          what the people who made it wrote about it
     tools/                       the checkers, and the notebook generator
@@ -89,6 +91,14 @@ Static. No build step.
 2. In Vercel, import it. Framework preset **Other**, build command empty,
    output directory `.`.
 3. `vercel.json` handles clean URLs, so `/bands/band-00` serves the band.
+
+## Why the notebooks sit at the repo root
+
+A learner opens JupyterLab in the course folder and sees `band-00.ipynb` straight
+away, and the path inside it is `data/bank.csv`, which is exactly what they see
+in the file list beside it. Nesting them under `bands/` cost two dots, a
+paragraph of explanation, and a generator expression in the first cell of a
+course for people who have never written code.
 
 ## Environment
 
