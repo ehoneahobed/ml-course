@@ -34,6 +34,9 @@ jobs:
           git diff --exit-code --stat -- '*.ipynb' \
             || (echo "A notebook's output changed. Commit the rebuilt notebook." && exit 1)
 
+      - name: The made-up shop table is what its script builds
+        run: python3 tools/make_stores.py --check
+
       - name: Every promised number holds
         run: python3 tools/check_numbers.py
 

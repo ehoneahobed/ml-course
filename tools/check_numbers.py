@@ -369,6 +369,144 @@ def band_04():
     }
 
 
+def band_05():
+    """Step 5 uses a second, made-up table on purpose. Its numbers are guarded
+    the same way as the real one's, and tools/make_stores.py --check guards the
+    file itself against drifting from the script that builds it."""
+    from sklearn.model_selection import train_test_split
+    from sklearn.tree import DecisionTreeClassifier
+
+    stores = pd.read_csv(ROOT / "data" / "stores.csv")
+    X = stores[["opened_month", "sold_month"]]
+    ys = stores["big_sale"]
+    Xtr, Xte, ytr, yte = train_test_split(X, ys, test_size=0.25, random_state=0)
+
+    flat = DecisionTreeClassifier(max_depth=2, random_state=0).fit(Xtr, ytr)
+    deeper = DecisionTreeClassifier(max_depth=3, random_state=0).fit(Xtr, ytr)
+    loose = DecisionTreeClassifier(random_state=0).fit(Xtr, ytr)
+
+    gap = stores.copy()
+    gap["months_open"] = gap["sold_month"] - gap["opened_month"]
+    G = gap[["opened_month", "sold_month", "months_open"]]
+    Gtr, Gte, gytr, gyte = train_test_split(G, ys, test_size=0.25, random_state=0)
+    one = DecisionTreeClassifier(max_depth=1, random_state=0).fit(Gtr, gytr)
+    cut = float(one.tree_.threshold[0])
+
+    # the twelve rows the learner plots on paper in Part 0
+    twelve = stores.loc[[164, 409, 374, 101, 71, 155, 418, 424, 235, 525, 62, 245]]
+
+    # the bank half of the step
+    yy = truth.astype(int)
+    plain = ["age", "balance", "day", "campaign", "pdays", "previous"]
+    many = ["job", "marital", "education", "contact", "month", "poutcome"]
+    ready = df[plain].copy()
+    for name in ["default", "housing", "loan"]:
+        ready[name] = (df[name] == "yes").astype(int)
+    ready = pd.concat([ready, pd.get_dummies(df[many], dtype=int)], axis=1)
+
+    extras = ready.copy()
+    peak = df["month"].isin(["mar", "sep", "oct", "dec"])
+    extras["peak_month"] = peak.astype(int)
+    extras["contacts_total"] = df["campaign"] + df["previous"]
+    extras["balance_per_year"] = (df["balance"] / df["age"]).round(2)
+    extras["contacted_before"] = (df["pdays"] != -1).astype(int)
+
+    def thirty(table):
+        out = []
+        for seed in range(30):
+            a, b, c, d = train_test_split(table, yy, test_size=0.25, random_state=seed)
+            out.append(DecisionTreeClassifier(max_depth=3, random_state=0).fit(a, c).score(b, d))
+        return out
+
+    base_scores, extra_scores = thirty(ready), thirty(extras)
+    wins = sum(1 for a, b in zip(extra_scores, base_scores) if a > b)
+
+    alone = {}
+    for name in ["peak_month", "contacts_total", "balance_per_year", "contacted_before"]:
+        one_more = ready.copy()
+        one_more[name] = extras[name]
+        alone[name] = sum(thirty(one_more)) / 30
+
+    a, b, c, d = train_test_split(extras, yy, test_size=0.25, random_state=0)
+    single = DecisionTreeClassifier(max_depth=3, random_state=0).fit(a, c)
+    sg = single.predict(b)
+
+    # How often the tree actually reaches for each new column. The page first
+    # claimed peak_month was ignored; it is used in almost every split, and it
+    # is the using that does the damage.
+    used = dict.fromkeys(["peak_month", "contacts_total", "balance_per_year",
+                          "contacted_before"], 0)
+    for seed in range(30):
+        A, B, C, D = train_test_split(extras, yy, test_size=0.25, random_state=seed)
+        t = DecisionTreeClassifier(max_depth=3, random_state=0).fit(A, C)
+        picked = {extras.columns[f] for f in t.tree_.feature if f >= 0}
+        for name in used:
+            used[name] += name in picked
+
+    without_pdays = sum(thirty(ready.drop(columns=["pdays"]))) / 30
+    yes_by_month = df.groupby("month")["y"].apply(lambda x: int((x == "yes").sum()))
+    counts = df["month"].value_counts()
+
+    # the twelve paper rows, and what a tree of each size does with them
+    tw = twelve[["opened_month", "sold_month"]]
+    by_depth = []
+    for depth in (1, 2, 3):
+        m = DecisionTreeClassifier(max_depth=depth, random_state=0).fit(tw, twelve["big_sale"])
+        by_depth.append(int((m.predict(tw) == twelve["big_sale"]).sum()))
+
+    leaves = sorted(int(n) for n, f in zip(loose.tree_.n_node_samples, loose.tree_.feature) if f < 0)
+
+    return {
+        "the shop table": f"({len(stores)}, {stores.shape[1]})",
+        "how many were big sales": f"{ys.mean():.4f}",
+        "saying yes to everybody, on the test half": f"{(yte == 1).mean():.4f}",
+        "two questions on two columns": f"{flat.score(Xte, yte):.4f}",
+        "three questions, then the unlimited tree":
+            f"{deeper.score(Xte, yte):.4f}, then {round(loose.score(Xtr, ytr), 4)}, "
+            f"then {loose.score(Xte, yte):.4f}, then {int(loose.get_n_leaves())}",
+        "the gap, smallest and largest": f"{gap['months_open'].min()} {gap['months_open'].max()}",
+        "one question, both halves":
+            f"{round(one.score(Gtr, gytr), 4)}, then {round(one.score(Gte, gyte), 4)}",
+        # The cut it found sits in a <pre>, which this checker strips.
+        # check_pages.py runs that cell and compares its real output.
+        "the cut, in years, in the prose": WORDS[str(int(cut // 12))],
+        "the twelve rows on paper": " ".join(
+            f"{int(r.opened_month)} {int(r.sold_month)} {'yes' if r.big_sale else 'no'}"
+            for r in twelve.itertuples()),
+        "the bank table before the extras": f"({len(ready)}, {ready.shape[1]})",
+        "the bank table after them": f"({len(extras)}, {extras.shape[1]})",
+        "calls made in the four months": str(int(peak.sum())),
+        "thirty splits, both averages and the wins":
+            f"{sum(base_scores) / 30:.4f}, then {sum(extra_scores) / 30:.4f}, then {wins}",
+        "the single split the learner knows":
+            f"{single.score(b, d):.4f}, catching {int(((sg == 1) & (d == 1)).sum())} "
+            f"of the people who would say yes for {int(((sg == 1) & (d == 0)).sum())} wasted calls",
+        "how often the tree reaches for peak_month": f"{used['peak_month']} of the 30",
+        "the sum and the ratio, how often used":
+            ("once" if used["contacts_total"] == 1 else WORDS[str(used["contacts_total"])])
+            + " out of thirty and balance_per_year "
+            + WORDS[str(used["balance_per_year"])] + " times",
+        "what peak_month costs in catches": f"{int(((sg == 1) & (d == 1)).sum())}",
+        "the average without pdays": f"{round(without_pdays, 4)}",
+        # October is 37 of 80, which is 0.4625 exactly and lands on a rounding
+        # tie, so this promises the counts. Step 1 learned that the hard way.
+        "the four months, by count":
+            f"{int(yes_by_month['oct'])} of {int(counts['oct'])} calls ended in a yes. "
+            f"In December it was {int(yes_by_month['dec'])} of {int(counts['dec'])} "
+            f"and in March {int(yes_by_month['mar'])} of {int(counts['mar'])}",
+        "october and december, by size": f"{int(counts['oct'])} calls to December's {int(counts['dec'])}",
+        "one line on the twelve": f"{by_depth[0]} of the 12",
+        "two lines, then three":
+            f"Two straight lines, one across and one up and down, get "
+            f"{WORDS[str(by_depth[1])]} of the twelve. "
+            f"{WORDS[str(by_depth[2] - by_depth[1] + 2)].capitalize()} get all twelve",
+        "the smallest leaves in the staircase": ", ".join(str(n) for n in leaves[:6]),
+        "the four averages, one at a time": ", ".join(
+            f"{n} {alone[n]:.4f}" for n in
+            ["peak_month", "contacts_total", "balance_per_year", "contacted_before"]),
+    }
+
+
 def home():
     """The home page makes numeric promises too. Guard them the same way."""
     return {
@@ -382,17 +520,18 @@ def home():
         # and that score is the whole reason to click on it. It said 0.99 and
         # 0.61 for weeks. Neither had ever been produced by any code.
         "step 3's collapse, as the ladder promises it": band_03()["big tree, both scores"].split(", then ")[1],
-        "steps built so far": "5 of 27",
+        "steps built so far": "6 of 27",
         # The trust panel prints how many numbers this checker guards. That
         # figure said 89 for two steps after it stopped being true, on the one
         # page whose whole claim is that its numbers are not remembered.
         "numbers this checker guards": str(
-            sum(len(f()) for f in (band_00, band_01, band_02, band_03, band_04))),
+            sum(len(f()) for f in (band_00, band_01, band_02, band_03, band_04, band_05))),
     }
 
 
 BANDS = {"band-00": band_00, "band-01": band_01, "band-02": band_02,
-         "band-03": band_03, "band-04": band_04}
+         "band-03": band_03, "band-04": band_04,
+         "band-05": band_05}
 PAGES = {"index.html": home}
 
 

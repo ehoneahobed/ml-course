@@ -1,0 +1,1148 @@
+<title>Step 5 · Making Columns That Were Not There</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root{
+    --ground:#F1F2EC;--surface:#F8F9F4;--ink:#181F1C;--muted:#5C6660;
+    --rule:#D2D6C9;--rule-soft:#E3E6DC;--accent:#1F5B5E;--accent-soft:#DCE7E4;
+    --warn:#A03B1D;--warn-soft:#F5E6DE;--good:#3F6B36;--good-soft:#E2ECDA;
+    --code-bg:#EAECE3;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+      --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+      --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+      --code-bg:#1E2522;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+    --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+    --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+    --code-bg:#1E2522;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ground);color:var(--ink);font-family:var(--body);
+    font-size:17.5px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:700px;margin:0 auto;padding:0 26px 120px}
+  .mast{padding:60px 0 30px;border-bottom:2px solid var(--ink)}
+  .kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.5vw,50px);
+    line-height:1.03;letter-spacing:-.02em;margin:14px 0 0;text-wrap:balance}
+  .standfirst{font-size:19px;color:var(--muted);margin:14px 0 0}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:18px 0 0;
+    display:flex;gap:18px;flex-wrap:wrap}
+
+  .part{padding-top:52px}
+  .part-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:18px}
+  .part-line{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+  .beat{color:var(--accent);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.3vw,31px);
+    line-height:1.14;letter-spacing:-.015em;margin:8px 0 0;text-wrap:balance}
+  h3{font-family:var(--display);font-weight:600;font-size:18px;margin:28px 0 8px}
+  p{margin:0 0 15px}
+  ul,ol{margin:0 0 15px;padding-left:22px}
+  li{margin-bottom:8px}
+  strong{font-weight:600}
+
+  pre{background:var(--code-bg);border-radius:4px;padding:15px 17px;overflow-x:auto;
+    margin:16px 0;border:1px solid var(--rule-soft)}
+  pre code{font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);background:none;padding:0}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1.5px 5px;border-radius:3px}
+
+  .see,.iff,.note,.bug{border-radius:4px;padding:16px 18px;margin:18px 0;font-size:16.5px}
+  .see{background:var(--good-soft);border-left:3px solid var(--good)}
+  .iff{background:var(--warn-soft);border-left:3px solid var(--warn)}
+  .note{background:var(--surface);border:1px solid var(--rule)}
+  .bug{background:var(--surface);border:1px dashed var(--warn)}
+  .lbl{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;display:block;margin-bottom:7px}
+  .see .lbl{color:var(--good)}
+  .iff .lbl{color:var(--warn)}
+  .note .lbl{color:var(--accent)}
+  .bug .lbl{color:var(--warn)}
+  .see p:last-child,.iff p:last-child,.note p:last-child,.bug p:last-child,
+  .see ul:last-child,.note ol:last-child,.note ul:last-child{margin-bottom:0}
+
+  .words{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:18px 0;margin:20px 0}
+  .words dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;margin:0;font-size:16.5px}
+  .words dt{font-family:var(--display);font-weight:600;font-size:15.5px;padding-top:2px}
+  .words dd{margin:0}
+
+  .steps{counter-reset:s;padding-left:0;list-style:none}
+  .steps > li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:26px}
+  .steps > li::before{content:counter(s);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-weight:600;font-size:14px;color:var(--accent);
+    background:var(--accent-soft);width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center}
+
+  .qs{padding-left:0;list-style:none;counter-reset:q}
+  .qs li{counter-increment:q;padding:15px 0;border-bottom:1px solid var(--rule-soft)}
+  .qs li::before{content:"Q" counter(q);font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px}
+  .qs li.marked{background:var(--warn-soft);border-left:3px solid var(--warn);
+    padding-left:16px;padding-right:16px;border-radius:4px;border-bottom:none;margin:8px 0}
+  .qs li.marked::before{content:"The one that counts";color:var(--warn)}
+
+  details{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:16px 18px;margin:22px 0}
+  summary{font-family:var(--display);font-weight:600;font-size:16px;cursor:pointer;color:var(--accent)}
+  details[open] summary{margin-bottom:12px}
+  details ol{margin-bottom:0}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .tier{border-top:1px solid var(--rule);padding:16px 0}
+  .tier h3{margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+  .tier h3 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+
+  .exit{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:24px 26px;margin-top:36px}
+  .exit h2{margin-top:0;font-size:25px}
+  .end{margin-top:52px;border-top:2px solid var(--ink);padding-top:20px;
+    font-family:var(--mono);font-size:12px;color:var(--muted)}
+  @media (max-width:600px){
+    body{font-size:16.5px}.wrap{padding:0 18px 80px}
+    .words dl{grid-template-columns:1fr;gap:2px}
+    .words dt{padding-top:10px}
+  }
+</style>
+<style>
+  .onward{margin-top:52px;border-top:2px solid var(--ink);padding-top:22px;
+    display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .onward a{text-decoration:none}
+  .onward .prev{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted)}
+  .onward .prev:hover{color:var(--accent)}
+  .onward .next{font-family:var(--display);font-weight:600;font-size:17px;color:var(--accent);text-align:right}
+  .onward .next span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:2px}
+  .onward .next:hover{opacity:.75}
+  .onward .soon{font-size:15px;color:var(--muted);text-align:right;max-width:380px}
+  .onward a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+</style>
+<style>
+  .grid{width:100%;border-collapse:collapse;margin:20px 0;font-size:16px;
+    font-family:var(--body)}
+  .grid th,.grid td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule-soft)}
+  .grid thead th{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+  .grid tbody td:first-child{font-weight:600}
+  .grid td+td{font-family:var(--mono);font-size:14.5px}
+  .see pre.mini{margin:10px 0 8px;background:var(--code-bg);border:none}
+  .see pre.mini code{font-size:13.5px;line-height:1.45}
+
+  .grid-fig{width:100%;height:auto;margin:22px 0;overflow:visible}
+  .grid-fig .ax{stroke:var(--rule);stroke-width:1.5}
+  .grid-fig .tick{fill:var(--muted);font-family:var(--mono);font-size:10px}
+  .grid-fig .lab{fill:var(--muted);font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.06em;text-anchor:middle}
+  .grid-fig .cap{fill:var(--ink);font-family:var(--display);font-size:12.5px;font-weight:600}
+  .grid-fig .yes{fill:none;stroke:var(--accent);stroke-width:2}
+  .grid-fig .no{stroke:var(--warn);stroke-width:2;stroke-linecap:round}
+  .grid-fig .cut{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+  .grid-fig .cut.good{stroke:var(--good);stroke-dasharray:none;stroke-width:2.2}
+  @media (max-width:600px){ .grid-fig .cap{font-size:11px} }
+</style>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Step 5</div>
+  <h1>Making columns that were not there</h1>
+  <p class="standfirst">Twelve shops on a grid, and no straight line separates them. That is a picture of something a model cannot say for itself, and of the one column that fixes it. Then four sensible columns for the bank file, measured properly, and not one of them pays.</p>
+  <div class="meta"><span>About 3 hours 30 minutes</span><span>10 parts</span><span>Best over two sittings</span><span>The one about knowing when to stop</span></div>
+</header>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Read this first</span><span>3 min</span></div>
+    <h2>What this step gives you</h2>
+  </div>
+
+  <p>Halfway through Step 4 a tree found October on its own, out of twelve month columns nobody explained to it. Then the rest of that step was about how little you could safely conclude from it.</p>
+  <p>This step starts from the other side of that. There are things it could never find, however deep you let it go and however many columns you hand it, and they are not exotic. The commonest one is the gap between two numbers.</p>
+
+  <div class="note">
+    <span class="lbl">The one sentence</span>
+    <p>A model can only use what it can say <em>cheaply</em>. A tree says "is this number below this cut", one question at a time, so a relationship between two columns costs it many questions and it still only gets close. Hand the relationship over as a column and it costs one.</p>
+  </div>
+
+  <h3>The two halves of this step</h3>
+  <p>In the first half you meet a small table where the answer is exactly that: a gap. You watch a tree fail on it, then hand it one column you built yourself, and watch a single question get every person right.</p>
+  <p>In the second half you go back to the bank file and try the same trick four times, properly measured, and it does not work once. Then you work out why, which is worth more than the trick.</p>
+  <p>The two halves together are the actual skill: knowing which missing column is worth building, and being willing to find out that the answer is none of them.</p>
+
+  <h3>What you actually do, in order</h3>
+  <ol>
+    <li>Plot twelve shops on a grid, by hand, and try to separate them with a straight line.</li>
+    <li>Open a small table with two dates in it and watch a tree struggle.</li>
+    <li>Build one column, and watch one question get everybody right.</li>
+    <li>Take the lid off and see what the tree was doing instead.</li>
+    <li>Build four columns for the bank file that ought to help.</li>
+    <li>Measure them the way Step 4 taught you, and watch all four fail.</li>
+    <li>Build the one your own table needs, and measure it the same way.</li>
+  </ol>
+
+  <div class="note">
+    <span class="lbl">How the time actually goes</span>
+    <p>Parts 0 and 1 are half an hour on paper, and you do not open the notebook until Part 2. Part 0 takes longer than it looks, because plotting twelve points by hand is slower than reading about it.</p>
+    <p>If you have an hour and a half, Parts 0 to 4 are a whole story and a good place to stop. If you have three quarters of an hour, do Parts 0 and 1 tonight and open the notebook next time. If you have twenty minutes, this is not the night for Step 5.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 0</span><span class="beat">Unplug</span><span>25 min</span><span>Away from the screen</span></div>
+    <h2>Draw the rule on a grid</h2>
+  </div>
+
+  <p>Paper and pen. You want a page with room for a square about the size of your hand.</p>
+  <p>A chain of shops. For each shop you know the month it opened, counted from the month the company started, and the month a particular sale happened, counted the same way. Some sales were big and some were not.</p>
+  <p>Here are twelve real rows out of the table you will open in Part 2.</p>
+
+  <table class="grid">
+    <thead><tr><th>Opened, month</th><th>Sale, month</th><th>Big sale</th></tr></thead>
+    <tbody>
+      <tr><td>5</td><td>48</td><td>yes</td></tr>
+      <tr><td>8</td><td>17</td><td>no</td></tr>
+      <tr><td>14</td><td>83</td><td>yes</td></tr>
+      <tr><td>21</td><td>69</td><td>yes</td></tr>
+      <tr><td>25</td><td>82</td><td>yes</td></tr>
+      <tr><td>30</td><td>73</td><td>yes</td></tr>
+      <tr><td>35</td><td>40</td><td>no</td></tr>
+      <tr><td>40</td><td>48</td><td>no</td></tr>
+      <tr><td>44</td><td>53</td><td>no</td></tr>
+      <tr><td>58</td><td>114</td><td>yes</td></tr>
+      <tr><td>61</td><td>64</td><td>no</td></tr>
+      <tr><td>64</td><td>69</td><td>no</td></tr>
+    </tbody>
+  </table>
+
+  <h3>Draw it</h3>
+  <p>Draw two lines for the edges of a square, one along the bottom and one up the left.</p>
+  <p>Along the bottom is <strong>opened</strong>. Mark 0 at the left, then 20, 40 and 60, evenly spaced. Up the left is <strong>sale</strong>. Mark 0 at the bottom, then 40, 80 and 120, evenly spaced. Squared paper makes this easier, and the back of an envelope is fine.</p>
+  <p>Now put a mark for each of the twelve shops: across to its opened month, up to its sale month. Use a small circle for the big sales and a cross for the rest. Twelve marks in all. Being a few millimetres out will not matter.</p>
+
+  <div class="note">
+    <span class="lbl">Now the exercise, and give it a proper try</span>
+    <p>Draw <strong>one</strong> straight line, either straight up and down or straight across, with circles on one side of it and crosses on the other.</p>
+    <p>Spend three minutes on it. Try up and down. Try across. Count how many of the twelve your best line gets right, and write the number down.</p>
+  </div>
+
+  <p>You cannot do it with one line. The best line across gets 10 of the 12, and so does the best line up and down. Never better, either way.</p>
+  <p>Now break the rule. Draw one line at any angle you like.</p>
+  <p>A line running diagonally, up and to the right, puts all six circles above it and all six crosses below. Every one of the twelve, and with room to spare: you can be quite sloppy about the angle and still get all of them.</p>
+  <p>Here is the same thing drawn properly, so you can check yours. The left panel is the best straight-across line there is, with the two shops it gets wrong. The right panel is one line at an angle.</p>
+
+  <svg class="grid-fig" viewBox="0 0 630 300" role="img"
+     aria-label="Twelve shops plotted by the month they opened and the month of the sale. No straight horizontal or vertical line separates the big sales from the rest. A diagonal line does.">
+  <g transform="translate(0,0)">
+  <text x="34" y="16" class="cap">One line across, the best there is: 10 of 12</text>
+  <line x1="34" y1="266" x2="294" y2="266" class="ax"/>
+  <line x1="34" y1="10" x2="34" y2="266" class="ax"/>
+  <text x="34" y="281" class="tick">0</text>
+  <text x="107" y="281" class="tick">20</text>
+  <text x="179" y="281" class="tick">40</text>
+  <text x="252" y="281" class="tick">60</text>
+  <text x="28" y="270" class="tick" text-anchor="end">0</text>
+  <text x="28" y="186" class="tick" text-anchor="end">40</text>
+  <text x="28" y="102" class="tick" text-anchor="end">80</text>
+  <text x="28" y="18" class="tick" text-anchor="end">120</text>
+  <text x="167" y="294" class="lab">opened, month</text>
+  <text transform="translate(11,150) rotate(-90)" class="lab" text-anchor="middle">sale, month</text>
+  <line x1="34" y1="132" x2="294" y2="132" class="cut"/>
+  <circle cx="52" cy="165" r="5" class="yes"/>
+  <path d="M59 226 L67 234 M59 234 L67 226" class="no"/>
+  <circle cx="85" cy="92" r="5" class="yes"/>
+  <circle cx="110" cy="121" r="5" class="yes"/>
+  <circle cx="125" cy="94" r="5" class="yes"/>
+  <circle cx="143" cy="113" r="5" class="yes"/>
+  <path d="M157 178 L165 186 M157 186 L165 178" class="no"/>
+  <path d="M175 161 L183 169 M175 169 L183 161" class="no"/>
+  <path d="M190 151 L198 159 M190 159 L198 151" class="no"/>
+  <circle cx="244" cy="27" r="5" class="yes"/>
+  <path d="M251 128 L259 136 M251 136 L259 128" class="no"/>
+  <path d="M262 117 L270 125 M262 125 L270 117" class="no"/>
+  </g>
+  <g transform="translate(330,0)">
+  <text x="34" y="16" class="cap">One line at an angle: all 12</text>
+  <line x1="34" y1="266" x2="294" y2="266" class="ax"/>
+  <line x1="34" y1="10" x2="34" y2="266" class="ax"/>
+  <text x="34" y="281" class="tick">0</text>
+  <text x="107" y="281" class="tick">20</text>
+  <text x="179" y="281" class="tick">40</text>
+  <text x="252" y="281" class="tick">60</text>
+  <text x="28" y="270" class="tick" text-anchor="end">0</text>
+  <text x="28" y="186" class="tick" text-anchor="end">40</text>
+  <text x="28" y="102" class="tick" text-anchor="end">80</text>
+  <text x="28" y="18" class="tick" text-anchor="end">120</text>
+  <text x="167" y="294" class="lab">opened, month</text>
+  <text transform="translate(11,150) rotate(-90)" class="lab" text-anchor="middle">sale, month</text>
+  <line x1="34" y1="211" x2="288" y2="64" class="cut good"/>
+  <circle cx="52" cy="165" r="5" class="yes"/>
+  <path d="M59 226 L67 234 M59 234 L67 226" class="no"/>
+  <circle cx="85" cy="92" r="5" class="yes"/>
+  <circle cx="110" cy="121" r="5" class="yes"/>
+  <circle cx="125" cy="94" r="5" class="yes"/>
+  <circle cx="143" cy="113" r="5" class="yes"/>
+  <path d="M157 178 L165 186 M157 186 L165 178" class="no"/>
+  <path d="M175 161 L183 169 M175 169 L183 161" class="no"/>
+  <path d="M190 151 L198 159 M190 159 L198 151" class="no"/>
+  <circle cx="244" cy="27" r="5" class="yes"/>
+  <path d="M251 128 L259 136 M251 136 L259 128" class="no"/>
+  <path d="M262 117 L270 125 M262 125 L270 117" class="no"/>
+  </g>
+</svg>
+
+  <p>Two straight lines, one across and one up and down, get eleven of the twelve. Three get all twelve, which is worth knowing, because that is exactly what a tree with three questions would do. It is not that a tree cannot separate these twelve. It is what it costs, and what happens to the thirteenth shop it has never seen.</p>
+
+  <div class="note">
+    <span class="lbl">Write this down and keep it</span>
+    <p>Look at the twelve rows again. Add a fourth column on your paper and, for each shop, subtract the opened month from the sale month. Twelve subtractions, done on the page rather than in your head.</p>
+    <p>Then write one sentence saying what the circles have in common that the crosses do not.</p>
+    <p>Write your sentence down before Part 2. If you get it now, the rest of the first half will feel obvious, and that is exactly the right way for it to feel.</p>
+  </div>
+
+  <h3>What you just found out about trees</h3>
+  <p>Every question a tree asks is one number against one cut. On a grid, that is a line straight up and down, or straight across. Never at an angle.</p>
+  <p>More questions means more lines, so a tree builds a staircase alongside a diagonal. With enough questions and enough shops the staircase gets close. It never becomes the diagonal, and every extra step costs a question and covers fewer shops.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 1</span><span class="beat">Words</span><span>5 min</span></div>
+    <h2>Words to know</h2>
+  </div>
+
+  <div class="words">
+    <dl>
+      <dt>Feature</dt><dd>A column a model is allowed to look at. Everything in your table that is not the answer.</dd>
+      <dt>Feature engineering</dt><dd>Building a new column out of the ones you have, because the model cannot build it for itself.</dd>
+      <dt>Express</dt><dd>What a model can say, and how dearly. A tree says "balance is under 1,200" in one question. To say "sold minus opened is over 24" it needs a staircase of them, and it never quite arrives.</dd>
+      <dt>Interaction</dt><dd>When two columns only mean something together. A gap is one. So is "in October, and after the sixteenth", which Step 4's tree spent two of its three questions on.</dd>
+      <dt>Box</dt><dd>Step 4's word for a one-and-zero column standing for one answer, one per possible answer. The bank table has 38 of them, twelve for the months alone.</dd>
+      <dt>Domain knowledge</dt><dd>What somebody who does the work knows and your table does not say. It is where good features come from, and it is why you keep being sent to talk to people.</dd>
+    </dl>
+  </div>
+
+  <div class="note">
+    <span class="lbl">The test for a new column, and you can use it today</span>
+    <p>Before you build one, ask: <strong>could the model already say this?</strong></p>
+    <p>Splitting age into five bands is something a tree can already do, so it gains nothing. Subtracting one date from another is not, so it might gain everything.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 2</span><span class="beat">Predict</span><span class="beat">Run</span><span>20 min</span></div>
+    <h2>A table with two dates in it</h2>
+  </div>
+
+  <p>Open <code>band-05.ipynb</code>. Every cell on this page is already in it, in this order. You run them; you do not type them. The typing is in Part 7, on your own table.</p>
+  <p>If it is a while since you started JupyterLab: open a terminal, move into the course folder with <code>cd</code>, then type <code>jupyter lab</code>. Parts 6 and 7 of <a href="../../setup.html">the setup page</a> walk through it slowly.</p>
+
+  <div class="note">
+    <span class="lbl">Where this table comes from, so that you can trust it</span>
+    <p>The rest of this course runs on one real file. This part uses a made-up one, and you should know that before you draw any conclusions from it.</p>
+    <p>It holds 600 shops and exactly one relationship, so that you can see that relationship on its own. The bank file has no gap like this in it, for a reason that is the whole of Part 6.</p>
+    <p>It is built by <code>tools/make_stores.py</code>, out of real numbers from the bank file rather than out of a random generator, so that everybody gets the same 600 shops.</p>
+  </div>
+
+<pre><code>import pandas as pd
+from sklearn.tree import DecisionTreeClassifier, export_text
+from sklearn.model_selection import train_test_split
+
+stores = pd.read_csv("data/stores.csv")
+
+print(stores.shape)
+print(stores["big_sale"].mean().round(4))</code></pre>
+
+  <p>A plain <code>read_csv</code> with no <code>sep=";"</code> this time, because this file uses commas like most of them do. The bank file was the odd one.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(600, 3)</code>, then <code>0.6267</code></p>
+    <p>600 shops, three columns, and 62.67 percent of the sales were big ones. So the lazy rule here is say yes to everybody, rather than say no as it was for the bank.</p>
+    <p>Hold that number loosely. In a moment you will keep a quarter of the shops back, and the lazy rule scores slightly differently on that quarter, the same way the bar in Step 3 was 0.878 on the test half and 0.8848 across the whole file.</p>
+  </div>
+
+<pre><code>print(stores.head(5))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>   opened_month  sold_month  big_sale
+0            34         101         1
+1            48         109         1
+2             6          45         1
+3            15          83         1
+4            46         110         1</code></pre>
+    <p>The same shape as your paper grid. Two months and an answer. The first five all happen to be big sales, which is what a 63 percent yes rate looks like when you only glance at five rows, and is a good reason never to judge a table by its head.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Predict first. Write two numbers.</span>
+    <p>You are about to split these 600 shops the usual way and train the usual trees on the two columns as they stand.</p>
+    <p>What does a tree with two questions score on the shops it has never seen? What does a tree with no limit at all score?</p>
+    <p>You have an advantage here that you did not have in Step 3: you already know, from your paper grid, what the answer depends on. Use it. A good prediction now is worth more than a good score later.</p>
+  </div>
+
+<pre><code>X = stores[["opened_month", "sold_month"]]
+y = stores["big_sale"]
+
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.25, random_state=0)
+
+flat = DecisionTreeClassifier(max_depth=2, random_state=0)
+flat.fit(X_train, y_train)
+
+print(round(flat.score(X_test, y_test), 4))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.7933</code></p>
+  </div>
+
+  <p>Better than saying yes to everybody, which scores 0.5667 on this particular test half. That is the 62.67 percent from two cells ago, measured on the 150 shops that were held back rather than on all 600. Better than lazy, then, and not good.</p>
+
+<pre><code>deeper = DecisionTreeClassifier(max_depth=3, random_state=0)
+deeper.fit(X_train, y_train)
+print(round(deeper.score(X_test, y_test), 4))
+
+loose = DecisionTreeClassifier(random_state=0)
+loose.fit(X_train, y_train)
+print(round(loose.score(X_train, y_train), 4))
+print(round(loose.score(X_test, y_test), 4))
+print(loose.get_n_leaves())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.8733</code>, then <code>1.0</code>, then <code>0.9467</code>, then <code>20</code></p>
+  </div>
+
+  <p>Read the last three together, because you have seen this shape before. Perfect on the shops it learned from, 0.9467 on the ones it has not, and twenty endings to do it. That is Step 3's memorising tree, in a new place, and this time you can see exactly what it is memorising: a staircase, climbing beside a diagonal it cannot draw.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 3</span><span class="beat">Predict</span><span class="beat">Run</span><span>20 min</span></div>
+    <h2>One column you build yourself</h2>
+  </div>
+
+  <p>Now the thing you worked out on paper.</p>
+
+<pre><code>stores["months_open"] = stores["sold_month"] - stores["opened_month"]
+
+print(stores["months_open"].min(), stores["months_open"].max())
+print(stores.head(3))</code></pre>
+
+  <p>One line. Subtract one column from another and pandas does it for all 600 rows at once, the same way multiplying a column by a hundred did in Step 2.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0 71</code>, then a table with a fourth column on the end holding <code>67</code>, <code>61</code> and <code>39</code>.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Predict first. One number.</span>
+    <p>Now a tree with <strong>one</strong> question, on all three columns, including the new one.</p>
+    <p>One question. Write down what it scores on the shops it has never seen.</p>
+  </div>
+
+<pre><code>X2 = stores[["opened_month", "sold_month", "months_open"]]
+
+X2_train, X2_test, y_train, y_test = train_test_split(
+    X2, y, test_size=0.25, random_state=0)
+
+one_question = DecisionTreeClassifier(max_depth=1, random_state=0)
+one_question.fit(X2_train, y_train)
+
+print(round(one_question.score(X2_train, y_train), 4))
+print(round(one_question.score(X2_test, y_test), 4))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>1.0</code>, then <code>1.0</code></p>
+  </div>
+
+  <p>Every shop it learned from, and every shop it never saw. One question.</p>
+  <p>In Step 3 a perfect score was a warning. Here it is not, and there are two separate reasons, and you should have both.</p>
+
+  <div class="note">
+    <span class="lbl">The first reason, and I am telling you because you would be right to ask</span>
+    <p>This table was <strong>built</strong> so that a big sale is exactly a gap of more than 24. That is in <code>tools/make_stores.py</code>, and you can read it. There is no noise in it at all, so a model that can say the rule gets every row, and nothing you ever do on real data will be this clean.</p>
+    <p>That is on purpose. You are being shown a mechanism, not a result. Part 5 is the same idea meeting a real file, and it goes very differently.</p>
+  </div>
+
+  <p>The second reason is that nothing leaked, and here is the test, which is narrower than you might guess.</p>
+
+  <div class="note">
+    <span class="lbl">When a new column is safe</span>
+    <p>A column is safe when each row is worked out <strong>from that row alone</strong>, out of things you would have for a new person on the day, using arithmetic you can read.</p>
+    <p>All three parts matter. Row by row is the one people miss: the moment a column is worked out across the whole table, the other rows have had a say in it, and some of those rows are your test set. The marked question at the end of this step is exactly that mistake.</p>
+    <p><code>months_open</code> passes on all three. Every shop's gap is its own two numbers subtracted, and no other shop is consulted.</p>
+  </div>
+
+<pre><code>print(export_text(one_question, feature_names=list(X2.columns)))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>|--- months_open &lt;= 24.50
+|   |--- class: 0
+|--- months_open &gt;  24.50
+|   |--- class: 1</code></pre>
+  </div>
+
+  <p>Two years. A shop that has been open more than two years makes big sales, and one that has not does not.</p>
+  <p>The tree threw away both of the columns it was given and used only the one you built. It was never going to find that rule on its own, and it found it immediately once somebody wrote it down.</p>
+
+  <div class="note">
+    <span class="lbl">This is the sentence to take out of the step</span>
+    <p>You did not add any information. Both numbers were already there, in every row, in front of the model, from the beginning.</p>
+    <p>What you added was a way of saying it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 4</span><span class="beat">Investigate</span><span>20 min</span></div>
+    <h2>What a tree can and cannot say</h2>
+  </div>
+
+  <p>Look at what the unlimited tree was doing instead. This is the first four questions of the twenty-ending tree from Part 2.</p>
+
+<pre><code>print(export_text(loose, feature_names=list(X.columns), max_depth=2))</code></pre>
+
+  <p><code>max_depth=2</code> here is a limit on the <em>printing</em>, not on the tree. The tree is unchanged; you are just asking to see the top of it.</p>
+
+  <div class="see">
+    <span class="lbl">You should see the top of a tree that starts</span>
+<pre class="mini"><code>|--- sold_month &lt;= 51.50
+|   |--- opened_month &lt;= 17.50
+|   |   |--- sold_month &lt;= 36.00</code></pre>
+    <p>and six questions in all at this printing depth, with <code>truncated branch of depth</code> lines where it has stopped showing you.</p>
+  </div>
+
+  <p>Read the first three cuts as lines on your paper grid. One across at 51.5, one up and down at 17.5, then another across at 36. Across, up and down, across, and on it goes: twenty boxes in all, each a small rectangle with a single answer in it.</p>
+  <p>That is a staircase. It follows the diagonal, roughly, and every extra step costs a question and covers fewer shops. Sorted by size, the twenty boxes hold 1, 1, 2, 2, 4, 5 shops and upwards. Two of them hold a single shop each. Step 2 put it this way: a rule built around one person is not a rule, it is a note about that person.</p>
+
+  <h3>The general shape of it, stated carefully</h3>
+  <p>It is not that a tree cannot get there. Given enough questions and enough rows it will build a staircase against almost any boundary, and Part 2 watched it climb to 0.9467 doing exactly that.</p>
+  <p>What is true is narrower and more useful:</p>
+  <ul>
+    <li><strong>One question can only be a line straight up or straight across.</strong> Anything at an angle costs many questions.</li>
+    <li><strong>Questions are the thing you are short of.</strong> Every one you spend on a staircase is one you are not spending on something else, and the deeper you go the fewer rows each ending holds, which is Step 3's whole subject.</li>
+    <li><strong>The staircase is fitted to your rows.</strong> The diagonal is a fact about the world. A staircase drawn round your 450 shops will be drawn slightly differently round the next 450.</li>
+  </ul>
+  <p>So the column does not tell the model anything new. It makes something cheap that was expensive, and cheap is what you are buying.</p>
+
+  <div class="note">
+    <span class="lbl">And it depends on the model, not just the data</span>
+    <p>A tree is unusually bad at gaps because it looks at one column at a time. The model in Step 9 is not: it adds the columns up with weights it works out for itself, and a gap is a subtraction, which is an addition with one weight turned negative. On this shop table that model gets every shop right from the two raw columns, without your help.</p>
+    <p>Gold at the bottom asks you to run it. The lesson is not that trees are poor. It is that "the model cannot express this" is a question about a particular model, and you have to know which one you are holding.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Which is why the phone calls matter</span>
+    <p>You cannot find <code>months_open</code> by staring at a table. You find it by knowing that shops take time to establish, which is something a shopkeeper knows and a spreadsheet does not.</p>
+    <p>Every step has asked you to show your work to somebody who does not code. This is the step where that stops being a courtesy and starts being the method.</p>
+  </div>
+
+  <h3>Two kinds of new column, and one of them is nearly always a waste</h3>
+  <ul>
+    <li><strong>Something one question can already say.</strong> Age in five bands. Balance rounded to the nearest hundred. A column that is another column times two. A tree can cut age anywhere it likes, so these hand it nothing it did not have, and they usually do nothing at all. Usually, not always: if your model is short of questions, a band can save it one, and then it helps for that reason rather than because you added anything.</li>
+    <li><strong>Something one question cannot.</strong> A gap between two columns. A ratio. A count of how many of five things are true at once. These are the ones that can pay, and Parts 5 and 6 are about how often they do not.</li>
+  </ul>
+  <p>Ask which kind you are about to build before you write any code. It will save you most of the time people waste on this.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 5</span><span class="beat">Modify</span><span>25 min</span></div>
+    <h2>Four columns for the bank file</h2>
+  </div>
+
+  <p>Back to the real file, and to the 47-column table you built in Step 4.</p>
+  <p>Here are four columns a sensible person would build for it. Each one is a real idea, and one of them is yours.</p>
+
+  <ul>
+    <li><code>peak_month</code>: one for March, September, October and December, zero otherwise. This is <strong>your Step 1 rule</strong>, the four months you found by hand, written as a column.</li>
+    <li><code>contacts_total</code>: this campaign's calls plus the previous campaign's. How much this person has been bothered altogether.</li>
+    <li><code>balance_per_year</code>: money in the bank divided by age. A rough measure of how well somebody is doing for their age, which a bank might care about.</li>
+    <li><code>contacted_before</code>: one if this person was ever called in an earlier campaign, zero otherwise. The flag from Step 4's Part 8.</li>
+  </ul>
+
+  <p>One is a sum and one is a ratio, which Part 4 says can pay. Two are things one question could arguably already say. Before you run anything, write down which is which, and which single one you would bet on.</p>
+
+<pre><code>bank = pd.read_csv("data/bank.csv", sep=";")
+y_bank = (bank["y"] == "yes").astype(int)
+
+plain = ["age", "balance", "day", "campaign", "pdays", "previous"]
+many = ["job", "marital", "education", "contact", "month", "poutcome"]
+
+ready = bank[plain].copy()
+for name in ["default", "housing", "loan"]:
+    ready[name] = (bank[name] == "yes").astype(int)
+
+ready = pd.concat([ready, pd.get_dummies(bank[many], dtype=int)], axis=1)
+
+print(ready.shape)</code></pre>
+
+  <p>Step 4's Part 4, in one cell. Every piece of it is from that step: <code>.copy()</code>, the loop turning three yes-or-no columns into ones and zeros, <code>get_dummies</code> making 38 boxes, and <code>concat</code> joining them on sideways.</p>
+
+  <div class="note">
+    <span class="lbl">If you are wondering why this uses get_dummies</span>
+    <p>You should be. Step 4's Part 7 showed you that <code>get_dummies</code> breaks the moment you send new rows through a trained model, and had you write down when you would still use it.</p>
+    <p>This is that case. Nothing here is ever asked about a row from outside this table: every score comes from splitting these same 4,521 people. For looking at a table and comparing models on it, <code>get_dummies</code> is fine and shorter. The encoder is for the day you use the model.</p>
+    <p>If that made you stop and check, you did the right thing, and it is exactly what Step 4 was for.</p>
+  </div>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(4521, 47)</code></p>
+  </div>
+
+<pre><code>extras = ready.copy()
+
+extras["peak_month"] = bank["month"].isin(["mar", "sep", "oct", "dec"]).astype(int)
+extras["contacts_total"] = bank["campaign"] + bank["previous"]
+extras["balance_per_year"] = (bank["balance"] / bank["age"]).round(2)
+extras["contacted_before"] = (bank["pdays"] != -1).astype(int)
+
+print(extras.shape)
+print(extras["peak_month"].sum())</code></pre>
+
+  <p><code>.isin([...])</code> is from Step 1, where you used it to write the wider rule. The division and the addition work a column at a time, like the subtraction in Part 3.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(4521, 51)</code>, then <code>201</code></p>
+    <p>Only 201 of the 4,521 calls were made in one of your four months. That is worth noticing now rather than in Part 6: the column you were most confident about is switched on for one call in twenty-two.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Predict first. Two numbers, and be honest about them.</span>
+    <p>You are about to run Step 4's thirty splits on the 47-column table and the 51-column one, side by side.</p>
+    <p>What does each average? And how many of the thirty does the wider one win?</p>
+  </div>
+
+<pre><code>base_scores = []
+extra_scores = []
+wins = 0
+
+for seed in range(30):
+    a, b, c, d = train_test_split(ready, y_bank, test_size=0.25, random_state=seed)
+    plain_tree = DecisionTreeClassifier(max_depth=3, random_state=0)
+    plain_tree.fit(a, c)
+    base_score = plain_tree.score(b, d)
+
+    a, b, c, d = train_test_split(extras, y_bank, test_size=0.25, random_state=seed)
+    extra_tree = DecisionTreeClassifier(max_depth=3, random_state=0)
+    extra_tree.fit(a, c)
+    extra_score = extra_tree.score(b, d)
+
+    base_scores.append(base_score)
+    extra_scores.append(extra_score)
+
+    if extra_score &gt; base_score:
+        wins = wins + 1
+
+print(round(sum(base_scores) / 30, 4))
+print(round(sum(extra_scores) / 30, 4))
+print(wins)</code></pre>
+
+  <p>The same loop as Step 4's Part 6, with one thing changed: both models get three questions, so the only difference between them is the four new columns.</p>
+  <p>The four short names come out of <code>train_test_split</code> in its fixed order, and it is worth saying them out loud once more: <code>a</code> is the training columns, <code>b</code> the test columns, <code>c</code> the training answers, <code>d</code> the test answers. Short names here because they are used twice and thrown away.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.8902</code>, then <code>0.8882</code>, then <code>5</code></p>
+  </div>
+
+  <p>Four thought-out columns, built from a real finding and two honest ratios, and the average went <em>down</em>. They won 5 of the 30.</p>
+
+  <div class="note">
+    <span class="lbl">And this time the single split agrees</span>
+    <p>In Step 4 the one split you were handed happened to flatter the new columns. Not this time. I ran <code>random_state=0</code> on its own, and the wider table scores 0.8912, catching 23 of the people who would say yes for 8 wasted calls, against Step 4's 0.8983 catching 28 for 5. You do not need to run it; the cell above already told you the important thing.</p>
+    <p>Worse on the average and worse on the split. There is nothing to argue about, which is a comfortable place to be and does not happen often.</p>
+  </div>
+
+  <p>I also ran them one at a time, because four columns failing together could hide one that helps. The averages, against the 0.8902 to beat: <code>peak_month</code> 0.8882, <code>contacts_total</code> 0.8902, <code>balance_per_year</code> 0.8901, <code>contacted_before</code> 0.8902. Bronze at the bottom asks you to reproduce that.</p>
+  <p>One of the four is doing all the damage, and it is the one you were most sure of.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 6</span><span class="beat">Investigate</span><span>20 min</span></div>
+    <h2>Why none of them paid</h2>
+  </div>
+
+  <p>This is the part that is worth the step, and it starts with a question you can put to the model directly rather than guessing at: <strong>did it even use the column?</strong></p>
+
+<pre><code>new_names = ["peak_month", "contacts_total",
+             "balance_per_year", "contacted_before"]
+
+used = pd.Series(0, index=new_names)
+
+for seed in range(30):
+    a, b, c, d = train_test_split(extras, y_bank, test_size=0.25, random_state=seed)
+    tree = DecisionTreeClassifier(max_depth=3, random_state=0)
+    tree.fit(a, c)
+    weight = pd.Series(tree.feature_importances_, index=extras.columns)
+    used = used + (weight[new_names] &gt; 0)
+
+print(used.to_string())</code></pre>
+
+  <p>Three new things, all small.</p>
+  <ul>
+    <li><code>pd.Series(0, index=new_names)</code> makes four counters with names on them, all starting at zero. You met <code>pd.Series</code> in Step 1, where you made a column of False the same way.</li>
+    <li><code>tree.feature_importances_</code> is one number per column, saying how much work that column did. The trailing underscore means the tree worked it out, like <code>statistics_</code> in Step 4. <strong>Step 6 is about what the size of these numbers means. Today you only care whether one is zero</strong>, because zero means the tree never asked about that column at all.</li>
+    <li><code>weight[new_names] &gt; 0</code> gives four True or False answers, and adding those to the counters turns each True into a 1, the way <code>.astype(int)</code> has all course.</li>
+  </ul>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>peak_month          29
+contacts_total       1
+balance_per_year     5
+contacted_before     0</code></pre>
+  </div>
+
+  <p>Not one of them is what I expected when I wrote this page, and the first line is the opposite of it. Take them in turn.</p>
+
+  <h3>peak_month did not get ignored. It got used, and it did harm.</h3>
+  <p>This is the one I got wrong when I first wrote this page, and it is more interesting than what I expected.</p>
+  <p>I assumed the tree would leave it alone, because it already had twelve month columns and had picked October out of them. It does the opposite. It reaches for <code>peak_month</code> in <strong>29 of the 30</strong> splits, and it reaches high, because lumping four good months together makes a bigger, cleaner-looking split than any single month can.</p>
+  <p>Print the tree at <code>random_state=0</code> and you can watch the damage. In Step 4 the second question was <code>month_oct</code>, and under it sat the leaf that caught six people in October after the sixteenth. With <code>peak_month</code> available, the tree asks that instead, and then both leaves underneath say no. The leaf that was catching people is gone, and the catches drop from 28 to 23.</p>
+  <p>So the coarse column won the argument and then had nothing useful to say. That is worth remembering: a tree takes the biggest split it can see right now, and the biggest split now is not always the best three questions later. Nobody warns you about this, and it is why Step 12 exists.</p>
+  <p>One correction to something you may believe from Step 1, while you are here. October is not special. In October 37 of 80 calls ended in a yes. In December it was 9 of 20 and in March 21 of 49, which are the same kind of rate. October wins because it holds 80 calls to December's 20, so the tree can build a bigger, steadier leaf out of it. Four months are genuinely good, and the tree picks the one it can lean on hardest.</p>
+
+  <h3>contacts_total and balance_per_year were the right shape and the wrong idea</h3>
+  <p>These two are the kind Part 4 said to look for: a sum and a ratio, neither of which one question can say.</p>
+  <p>The tree barely touched them: <code>contacts_total</code> once out of thirty and <code>balance_per_year</code> five times, and the average did not move.</p>
+  <p>The reason is simpler than the shape. Whether somebody opens a savings account has very little to do with their total number of phone calls, or with their money divided by their age. The arithmetic was legal. The idea was wrong.</p>
+  <p>A feature is a guess about how the world works, written as a column. Getting the shape right does not make the guess right, and no amount of care with the shape will rescue a guess that is not true.</p>
+
+  <h3>contacted_before was already in the file three times over</h3>
+  <p>Zero out of thirty. That bottom line is what a column with nothing whatever to add looks like, and Step 4 half told you already: it said <code>contacted_before</code> "never won a place in the top three questions". Now you have watched it lose thirty times.</p>
+  <p>It is the same 816 people, three times. <code>pdays</code> is <code>-1</code> for exactly the other 3,705, so a cut anywhere between -1 and 1 makes the same two groups. <code>poutcome_unknown</code>, one of your 38 boxes, marks exactly the same 3,705, not almost. And <code>previous</code> is 0 for exactly those people too, so <code>previous &lt;= 0.5</code> is a third way to say it.</p>
+  <p>Three columns already said it in one question each. You built a fourth.</p>
+
+  <div class="note">
+    <span class="lbl">Now the one that is not in the file at all</span>
+    <p>The gap that would matter for this data is time. How long since this campaign began, how long between the last campaign and this one, whether this call came before or after the neighbouring bank went under.</p>
+    <p>You cannot build any of it. The file has a day and a month and <strong>no year</strong>, and you found that out in Step 0, in Part 6, when you went looking for a year column and there wasn't one.</p>
+    <p>That is what a missing column actually looks like in real work. Not a gap you can fill with arithmetic. A question the table cannot answer, which no amount of cleverness will fix, and which somebody has to be told.</p>
+  </div>
+
+  <h3>One column here was engineered, and somebody else did it</h3>
+  <p>Look at <code>pdays</code> again. Days since this person was last contacted. That is not something the bank's computer recorded on the day. It is a subtraction between two dates that somebody did before they gave you the file, which makes it the one hand-built gap in the whole table.</p>
+  <p>Hold it to the same standard as your four.</p>
+
+<pre><code>without_pdays = ready.drop(columns=["pdays"])
+
+scores = []
+for seed in range(30):
+    a, b, c, d = train_test_split(without_pdays, y_bank, test_size=0.25, random_state=seed)
+    tree = DecisionTreeClassifier(max_depth=3, random_state=0)
+    tree.fit(a, c)
+    scores.append(tree.score(b, d))
+
+print(round(sum(scores) / 30, 4))</code></pre>
+
+  <p><code>.drop(columns=["pdays"])</code> hands back a copy of the table with that column missing. It leaves <code>ready</code> alone, the way <code>.copy()</code> does.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.891</code></p>
+    <p>Against 0.8902 with it. Very slightly better without.</p>
+  </div>
+  <p>So somebody did the job you are learning, on the right column, for the right reason, and on this file it did not pay either. That is the honest shape of this work, and it is why the measuring matters more than the ideas.</p>
+
+  <div class="note">
+    <span class="lbl">Write this in your README</span>
+    <p>Three lines. The two averages and the win count. Which of the four columns you would defend in a review even though it lost. And one sentence naming a column this table would need that cannot be built from what is in it.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 7</span><span class="beat">Make</span><span>40 min</span><span>No answer given</span></div>
+    <h2>Your own table</h2>
+  </div>
+
+  <p>No code here and no answer at the end. Your own table, the one you signed up in Step 0 and got into shape in Step 4.</p>
+
+  <div class="note">
+    <span class="lbl">Use new names</span>
+    <p><code>mine</code>, not <code>bank</code>. <code>my_extras</code>, not <code>extras</code>. If you reuse the names above, the cells you already ran will still work and print numbers about the wrong table.</p>
+  </div>
+
+  <h3>The brief</h3>
+  <p>Build the columns your table needs, decide which of them are worth anything, and prove it with thirty splits rather than one.</p>
+
+  <h3>It is done when</h3>
+  <ul>
+    <li>You have written down, before touching any code, three columns you think your table is missing, and one sentence each on why somebody who knows the subject would expect them to matter.</li>
+    <li>For each of the three, you have said whether your model could already express it. If it could, you have said so and not built it.</li>
+    <li>You have built the ones that survived that test, and measured them with the thirty-split loop from Part 5, one at a time and then all together.</li>
+    <li>Your README holds the averages and the win counts, including for the ones that lost.</li>
+    <li><strong>You have written down one column your table would need and cannot have</strong>, and what somebody would have to start recording for you to get it. This one matters more than the rest of the part.</li>
+  </ul>
+
+  <div class="iff">
+    <span class="lbl">If your table has two dates in it</span>
+    <p>Start there. The gap between two dates is the most reliable feature in this whole business, and it is the one your model is least able to find. Days between, months between, and whether one came before the other.</p>
+    <p>Step 17 is where dates get their own step, and everything you write down now feeds it.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If a column of yours helps a lot</span>
+    <p>Be suspicious in the direction Step 3 taught you. Ask the Part 6 question of it: would you have this, for a new row, at the moment you have to answer?</p>
+    <p>A feature built out of columns you will not have on the day is still leakage, however honest the arithmetic that made it.</p>
+  </div>
+
+  <h3>Working alone</h3>
+  <p>Take your three ideas to somebody who works in the area your data comes from, before you build them. Ask what they would look at, then ask what they wish somebody had written down.</p>
+  <p>The second question is the one that pays. Write down their answer word for word, because it is the fifth item on your list above and you will not think of it yourself.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 8</span><span class="beat">Ship</span><span>15 min</span></div>
+    <h2>Write it up</h2>
+  </div>
+
+  <p>Add to the README you started in Step 0.</p>
+  <ul>
+    <li>The shop table: what the tree scored on two columns, and what one question scored on three.</li>
+    <li>Your sentence from Part 0, the one you wrote before you ran anything, and whether it was right.</li>
+    <li>The four bank columns, the two averages, the win count, and one line on why they failed.</li>
+    <li>Your own three columns, what each of them measured, and which survived.</li>
+    <li>The column your table cannot have, and who would have to start recording what.</li>
+  </ul>
+
+  <div class="note">
+    <span class="lbl">Then say it to somebody</span>
+    <p>Find a person who does not code and draw them the grid from Part 0, with the dots and the diagonal.</p>
+    <p>Then tell them that the computer is only allowed to draw lines straight up and straight across. If they say "so you had to do the diagonal for it", you have explained the whole step in twenty seconds, and so have they.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 9</span><span class="beat">Check</span><span>15 min</span></div>
+    <h2>Check yourself</h2>
+  </div>
+
+  <p>Six questions. Answer them in writing before you open the answers.</p>
+  <p>One counts more than the other five. You can get five right and still not pass this step.</p>
+  <p>Two of the answers below offer half marks. Half is not a pass on the marked one: if you got half there, read the answer, then come back tomorrow and write it out again from memory before you go on. Half on any of the other five is a pass.</p>
+
+  <ol class="qs">
+    <li>A tree with no limit scored 0.9467 on the shops. One question on a column you built scored 1.0. What did the new column give the tree that it did not have before?</li>
+    <li>Your model is a tree. You replace <code>age</code> with five age bands and the score does not move at all. A colleague says the bands must be wrong. What do you say?</li>
+    <li><code>contacts_total</code> is a sum of two columns, which is exactly the shape Part 4 said to look for, and it did nothing. Why not?</li>
+    <li class="marked">
+      <p>A colleague has a table of hospital visits, one row per visit. It holds <code>admitted_on</code> and <code>discharged_on</code> as dates, the ward, the patient's age, and twenty other columns. She is predicting whether a patient will be readmitted within a month. Her tree scores badly and she asks you which of three new columns to build.</p>
+      <ol>
+        <li>The length of stay in days, from the two dates.</li>
+        <li>Age in five bands instead of the raw number.</li>
+        <li>The share of visits to that ward that ended in a readmission, worked out across her whole table.</li>
+      </ol>
+      <p><strong>For each of the three, say whether it can help her and why. One of them has almost nothing to offer a tree, and one of them is not safe to build the way she has described it.</strong></p>
+    </li>
+    <li>The bank file has a day and a month and no year. Name one column you would build if it had a year, and say what a tree would do with it that it cannot do now.</li>
+    <li>You build a new column and your score improves by half a point on one split. Name the two things you do before you tell anybody.</li>
+  </ol>
+
+  <details>
+    <summary>Open the answers, once all six are written down</summary>
+    <ol>
+      <li>Nothing it did not have. Both numbers were in front of it all along. What the column gave it was a cheap way of saying the relationship between them: one question instead of a twenty-box staircase that was fitted to those particular shops and got the edges slightly wrong.</li>
+      <li>That the bands are probably fine and that this is what should have happened. A tree can already cut age wherever it likes, so bands say nothing new. Columns of that kind usually do nothing, and when one does help it is because it saved your model a question rather than because it added anything. Say all that before you build it, not after.</li>
+      <li>Because the shape of a feature and the truth of a feature are different things. A sum is something one question cannot say, so it was allowed to help. Whether somebody opens a savings account has very little to do with how many times they have been rung altogether, so it had nothing to say. The tree used it in one split out of thirty.</li>
+      <li>
+        <p><strong>Length of stay: build this one.</strong> It is the gap between two columns, which costs a tree a staircase and costs you one subtraction, and it is the thing a nurse would tell you matters. It is the shop table with a different hat on. It is also safe: worked out row by row, from two things she has the moment a patient leaves.</p>
+        <p><strong>Age bands: very little to offer.</strong> A tree can already cut age anywhere it likes, so the bands say nothing it could not say. The one case where they help is if her tree is short of questions and a band saves it one, and that is a reason to give the tree another question rather than to build the column. Full marks if you said that; half if you said they cannot help at all.</p>
+        <p><strong>The ward readmission rate: not like that.</strong> It is built from <em>the answers of other rows</em>, and worked out across the whole table, so rows in her test set have helped build a column her training rows learn from. That is Step 4's scaler with a new face, and it is worse than the scaler, because a scaler learns a range and this learns the answer.</p>
+        <p>How badly does it flatter her? Nobody can tell her without measuring, and how much depends on how many visits each ward has: a ward with 40 visits leaks a lot into each row, a ward with 4,000 leaks almost nothing, and the same code gives both. If she wants the column, it is worked out on the training rows only, applied to the rest, and measured the Part 5 way over thirty splits before she believes a word of it.</p>
+        <p>Mark yourself right only if you said the third one is built out of answers <em>and</em> that it is worked out across the whole table. Either fault alone is half.</p>
+      </li>
+      <li>Anything time-shaped. Days since the campaign started, days between the previous campaign and this call, or whether the call came before or after a particular date. A tree cannot subtract two dates, so with a year in the file you would build the gap yourself and hand it over as one column, exactly as you did for the shops.</li>
+      <li>Run it over thirty splits and see whether the average moves, and check whether the column would exist for a new row on the day you need the answer. One tells you whether it is real, the other tells you whether it is honest.</li>
+    </ol>
+  </details>
+
+  <div class="note">
+    <span class="lbl">If you got the marked one wrong</span>
+    <p>Go back to Part 4 and read the two kinds of new column again, then read Step 4's Part 9 about the scaler.</p>
+    <p>Those three columns are the three mistakes people actually make with features, and you will be handed all three within a month of starting work.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Stretch</span><span>Optional</span><span>Harder</span></div>
+    <h2>If you want more</h2>
+  </div>
+
+  <div class="tier">
+    <h3><span>Bronze</span></h3>
+    <p>Run the four bank columns one at a time rather than all together: four loops of thirty splits, four averages against the 0.8902 to beat.</p>
+    <p>You should get 0.8882, 0.8902, 0.8901 and 0.8902. Then answer this: if one of them had come out at 0.8915, what would you have needed to do before believing it?</p>
+  </div>
+
+  <div class="tier">
+    <h3><span>Silver</span></h3>
+    <p>Take <code>months_open</code> away again and find out what the tree buys with extra rows instead. Split the shops the usual way first, so that you have 450 to train on and 150 held back. Then train an unlimited tree on the first 100 of the training rows, then 200, then 300, then all 450, scoring every one of them on the same 150.</p>
+    <p><strong>Take the training rows out of the training half, not out of the whole table.</strong> Slicing the first 100 rows off the full 600 puts some of your held-back shops into the training set, which is Step 3's duplicate trap in a new coat, and your last score would be a memory test.</p>
+    <p>Write down the four scores and the four leaf counts. It climbs and then flattens out somewhere below 1.0, and the flattening is the point: one column got there with one question and 450 rows. Say in one line what a feature buys you, in the currency of rows.</p>
+  </div>
+
+  <div class="tier">
+    <h3><span>Gold</span></h3>
+    <p>Go back to the shop table, the two raw columns, no <code>months_open</code>, and train a different model on them:</p>
+<pre><code>from sklearn.linear_model import LogisticRegression
+
+straight = LogisticRegression()
+straight.fit(X_train, y_train)
+
+print(round(straight.score(X_test, y_test), 4))
+print(straight.coef_.round(3))</code></pre>
+    <p>You have not met this model and Step 9 is where it belongs, so run it, do not study it. It scores 1.0 on shops it has never seen, from the two columns a tree needed twenty boxes for, and the two numbers it prints are close to equal and opposite.</p>
+    <p>Write the paragraph explaining why. What does one weight of about -1.7 and one of about +1.7 do to a pair of columns, and what does that have to do with the column you built by hand in Part 3? Then say what it costs: name one thing the tree could do on this table that this model cannot.</p>
+  </div>
+</section>
+
+<div class="exit">
+  <h2>Before you move on</h2>
+  <p>All six, or it is a not yet.</p>
+  <dl>
+    <dt>The thing you built.</dt>
+    <dd>Three columns for your own table, each with the sentence that justified it written before the code, and the thirty-split average for each.</dd>
+    <dt>The one you did not build.</dt>
+    <dd>A column your model could already express, named, with the reason you left it alone.</dd>
+    <dt>The one you cannot have.</dt>
+    <dd>A column your table would need and does not support, and what somebody would have to start recording.</dd>
+    <dt>Check yourself.</dt>
+    <dd>Five of six right, including the marked one about the hospital visits.</dd>
+    <dt>The build log.</dt>
+    <dd>One thing that surprised you, and one prediction you wrote down that turned out wrong. Parts 2, 3 and 5 all asked you to predict.</dd>
+    <dt>It still runs.</dt>
+    <dd>Kernel, then Restart Kernel and Run All Cells. Nothing should turn red.</dd>
+  </dl>
+  <p>Keep the sentence you wrote in Part 0, and the shop grid. Step 6 asks which of your columns are pulling their weight, and it starts by handing you a way to ask the model directly instead of guessing.</p>
+</div>
+
+<div class="onward"><a class="prev" href="../band-04/band-04.html">Step 4</a><span class="soon">Step 6 is being built. It is the one where you stop testing columns one at a time and let the model tell you which of them it is actually using.</span></div>
+
+</div>
+
+<!--progress-->
+<style>
+  .rail{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ground);
+    border-bottom:1px solid var(--rule)}
+  .rail-bar{height:3px;background:var(--accent);width:0%;transition:width .12s linear}
+  .rail-in{max-width:720px;margin:0 auto;padding:7px 26px 8px;display:flex;gap:14px;
+    align-items:baseline;justify-content:space-between;font-family:var(--mono);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .rail-in b{color:var(--ink);font-weight:600;letter-spacing:.06em}
+  .rail-in .done{color:var(--accent);font-weight:600}
+  .rail.finished .rail-bar{background:var(--good)}
+  .rail.finished .done{color:var(--good)}
+  body{padding-top:34px}
+
+  .toc{border:1px solid var(--rule);border-radius:5px;background:var(--surface);
+    margin:30px 0 0;overflow:hidden}
+  .toc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:13px 18px;border-bottom:1px solid var(--rule);background:var(--code-bg);
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted)}
+  .toc-head b{color:var(--accent);font-weight:600}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:baseline;
+    padding:10px 18px;border-top:1px solid var(--rule-soft);font-size:15.5px}
+  .toc li:first-child{border-top:none}
+  .toc li.here{background:var(--accent-soft)}
+  .toc input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;
+    align-self:center}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{color:var(--accent)}
+  .toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  .toc li.ticked a{color:var(--muted);text-decoration:line-through}
+  .toc .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .toc.plain li{grid-template-columns:1fr auto}
+
+  .nextpart{display:block;margin:30px 0 0;padding:13px 0 0;border-top:1px solid var(--rule-soft);
+    font-family:var(--display);font-weight:600;font-size:15px;color:var(--accent);
+    text-decoration:none}
+  .nextpart:hover{opacity:.75}
+  .nextpart span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);display:block;font-weight:500;margin-bottom:2px}
+  @media (max-width:600px){ .rail-in{padding:7px 18px 8px} .rail-in .wide{display:none} }
+</style>
+<script>
+(function () {
+  var TICKS = true;
+
+  // Browsers block storage for pages opened straight off the disk, and in some
+  // private windows. Ticks that silently forget are worse than no ticks, so the
+  // boxes are only offered where they will actually be remembered.
+  var CAN_STORE = (function () {
+    // A page opened straight off the disk gets its own throwaway origin in some
+    // browsers: setItem succeeds and the value is gone by the next load. The
+    // probe below cannot tell the difference, so rule that case out by name.
+    if (location.protocol === "file:") return false;
+    try {
+      localStorage.setItem("ladder:probe", "1");
+      localStorage.removeItem("ladder:probe");
+      return true;
+    } catch (e) { return false; }
+  })();
+
+  function store(key, value) {
+    if (!CAN_STORE) return;
+    try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); }
+    catch (e) { /* nothing to do; the page still works */ }
+  }
+  function read(key) {
+    if (!CAN_STORE) return null;
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  var parts = [].slice.call(document.querySelectorAll("section.part"))
+    .filter(function (s) { return s.querySelector(".part-head h2"); });
+  var exit = document.querySelector(".exit");
+  if (exit) parts.push(exit);
+  if (parts.length < 3) return;
+
+  var key = "ladder:" + location.pathname + ":";
+  var wrap = document.querySelector(".wrap");
+  var mast = document.querySelector(".mast");
+  if (!wrap || !mast) return;
+
+  // the bar across the top
+  var rail = document.createElement("div");
+  rail.className = "rail";
+  rail.innerHTML = '<div class="rail-bar"></div><div class="rail-in">' +
+    '<span class="where">&nbsp;</span><span class="done wide"></span></div>';
+  document.body.insertBefore(rail, document.body.firstChild);
+  var bar = rail.querySelector(".rail-bar");
+  var where = rail.querySelector(".where");
+  var doneOut = rail.querySelector(".done");
+
+  // the contents panel
+  var toc = document.createElement("div");
+  toc.className = "toc" + (TICKS ? "" : " plain");
+  var list = document.createElement("ol");
+  var total = parts.length;
+
+  // "Part 4 of 10" must count the numbered parts, not every section on the page.
+  var numbered = parts.filter(function (part) {
+    var line = part.querySelector(".part-line span");
+    return line && /^Part \d+$/.test(line.textContent.trim());
+  }).length;
+
+  parts.forEach(function (part, i) {
+    if (!part.id) part.id = "part-" + i;
+    var head = part.querySelector(".part-head h2") || part.querySelector("h2");
+    var line = part.querySelector(".part-line span");
+    var label = line ? line.textContent.trim() : (part === exit ? "Finish" : "");
+    if (/^Part \d+$/.test(label)) {
+      label = label + " of " + numbered;
+      line.textContent = label;
+    }
+
+    var li = document.createElement("li");
+    var box = "";
+    if (TICKS && CAN_STORE) {
+      box = '<input type="checkbox" aria-label="Mark this part done" data-i="' + i + '">';
+    }
+    li.innerHTML = box + '<a href="#' + part.id + '">' +
+      (head ? head.textContent.trim() : "Section") + '</a>' +
+      '<span class="lab">' + label + '</span>';
+    list.appendChild(li);
+  });
+
+  if (TICKS && !CAN_STORE) toc.className += " plain";
+  toc.innerHTML = '<div class="toc-head"><span>' +
+    (TICKS ? "What is in this step" : "What is on this page") +
+    '</span><b class="count"></b></div>';
+  toc.appendChild(list);
+  mast.insertAdjacentElement("afterend", toc);
+
+  var rows = [].slice.call(list.children);
+  var count = toc.querySelector(".count");
+
+  function paint() {
+    var done = 0;
+    rows.forEach(function (row, i) {
+      var on = TICKS && read(key + i) === "1";
+      row.classList.toggle("ticked", !!on);
+      var box = row.querySelector("input");
+      if (box) box.checked = !!on;
+      if (on) done++;
+    });
+    if (TICKS && CAN_STORE) {
+      count.textContent = done + " of " + total + " ticked";
+      doneOut.textContent = done + " of " + total + " ticked";
+      rail.classList.toggle("finished", done === total);
+      if (done === total) doneOut.textContent = "All parts ticked";
+    } else if (TICKS) {
+      count.textContent = total + " parts";
+      doneOut.textContent = "Open on the web to tick parts off";
+    } else {
+      count.textContent = total + " sections";
+    }
+  }
+
+  list.addEventListener("change", function (e) {
+    var box = e.target.closest("input[type=checkbox]");
+    if (!box) return;
+    store(key + box.dataset.i, box.checked ? "1" : null);
+    paint();
+  });
+
+  // a pointer at the foot of each part
+  parts.forEach(function (part, i) {
+    if (i + 1 >= parts.length) return;
+    var next = parts[i + 1];
+    var head = next.querySelector(".part-head h2") || next.querySelector("h2");
+    if (!head) return;
+    var a = document.createElement("a");
+    a.className = "nextpart";
+    a.href = "#" + next.id;
+    a.innerHTML = "<span>Next</span>" + head.textContent.trim();
+    part.appendChild(a);
+  });
+
+  function onScroll() {
+    var top = window.scrollY || document.documentElement.scrollTop;
+    var height = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (height > 0 ? Math.min(100, (top / height) * 100) : 0) + "%";
+    var current = 0;
+    parts.forEach(function (part, i) {
+      if (part.getBoundingClientRect().top <= 80) current = i;
+    });
+    rows.forEach(function (row, i) { row.classList.toggle("here", i === current); });
+    var lab = rows[current].querySelector(".lab").textContent;
+    var name = rows[current].querySelector("a").textContent;
+    where.innerHTML = "<b>" + (lab ? lab + " &middot; " : "") + name + "</b>";
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  paint();
+  onScroll();
+})();
+</script>
+<!--/progress-->

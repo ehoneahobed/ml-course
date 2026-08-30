@@ -48,6 +48,7 @@ PAGES = sys.argv[1:] or [
     "bands/band-02/band-02.html",
     "bands/band-03/band-03.html",
     "bands/band-04/band-04.html",
+    "bands/band-05/band-05.html",
 ]
 
 # A runnable block is exactly <pre><code>. The expected-output block inside a

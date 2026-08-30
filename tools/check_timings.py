@@ -24,7 +24,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["setup.html", "bands/band-00/band-00.html", "bands/band-01/band-01.html",
-         "bands/band-02/band-02.html", "bands/band-03/band-03.html", "bands/band-04/band-04.html"]
+         "bands/band-02/band-02.html", "bands/band-03/band-03.html", "bands/band-04/band-04.html",
+         "bands/band-05/band-05.html"]
 
 SLACK = 10   # minutes
 

@@ -24,7 +24,7 @@ purpose and watching it fail.
 | 2 | Rules the computer works out | built, reviewed twice |
 | 3 | Cheating, on purpose | built |
 | 4 | Getting the file into a usable shape | built |
-| 5 | Making columns that were not there | question written |
+| 5 | Making columns that were not there | built |
 | 6 | Which columns are pulling their weight | question written |
 | 7 | Marking it properly, and who pays | question written |
 | **Part two** | *The models themselves* | |
@@ -122,8 +122,8 @@ ran out of order. Any error or anything written to stderr fails the build.
 
 **check_numbers.py** computes every number the pages promise, then looks for it
 in the prose. It fails in both directions: when the data stops producing a
-number, and when somebody edits the number out of a page. It covers all five
-step pages and the home page: 134 numbers across the steps, and nine more on the
+number, and when somebody edits the number out of a page. It covers all six
+step pages and the home page: 158 numbers across the steps, and nine more on the
 home page, one of which is the count itself, so the trust panel cannot go stale
 again.
 

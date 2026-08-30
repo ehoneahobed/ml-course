@@ -872,8 +872,105 @@ twice.
     return cells_from_page("bands/band-04/band-04.html", notes) + tail
 
 
+def band_05():
+    notes = {
+        'import pandas as pd\nfrom sklearn.tree': """
+# Step 5 · Making columns that were not there
+
+Run every cell from the top, in order. They are already written; you run them,
+you do not type them. The typing is at the bottom, on your own table.
+
+**Before the first cell.** Part 0 asked you to plot twelve shops on paper and
+write one sentence about what the big sales have in common. Paste your sentence
+here first, because the next few cells will either confirm it or correct it.
+
+> What I wrote on paper:
+
+## A table with two dates in it
+
+`data/stores.csv` is a made-up table of 600 shops, built by
+`tools/make_stores.py` out of real numbers from the bank file so that everybody
+gets the same one. It holds exactly one relationship, so you can see it alone.
+""",
+        'stores["months_open"]': """
+## One column you build yourself
+
+**Predict first.** A tree with one question, on all three columns including the
+new one. What does it score on shops it has never seen?
+
+> My prediction:
+""",
+        'print(export_text(loose': """
+## What a tree can and cannot say
+
+The top of the twenty-ending tree. `max_depth=2` here limits the printing, not
+the tree.
+""",
+        'bank = pd.read_csv': """
+## Four columns for the bank file
+
+Step 4's table, rebuilt in one cell.
+""",
+        'extras = ready.copy()': """
+Four columns a sensible person would build. Before you run the comparison,
+write down which two are gaps or ratios, which two the tree could arguably
+already say, and which single one you would bet on.
+
+> My bet:
+""",
+        'base_scores = []': """
+**Predict first.** Thirty splits, the 47-column table against the 51-column
+one, both with three questions. What does each average, and how many of the
+thirty does the wider one win?
+
+> My two predictions:
+""",
+        'new_names = [': """
+## Why none of them paid
+
+First, ask the model directly: did it even use the column?
+""",
+        'without_pdays = ready.drop': """
+`pdays` is the one hand-built gap already in the bank file. Hold it to the same
+standard as your four.
+""",
+        'from sklearn.linear_model import LogisticRegression': """
+---
+
+### Gold, optional
+
+Everything below here is the Gold task at the bottom of the page. It runs a
+model you have not met, on the shop table, and Step 9 is where it belongs. Run
+it if you want the surprise now; skip it if you would rather meet it properly.
+""",
+    }
+    tail = [
+        md("""
+## Your own table
+
+New names. `mine`, not `bank`. `my_extras`, not `extras`.
+
+Three columns you think your table is missing, each with the sentence that
+justifies it written **before** the code. Then the thirty-split loop, one at a
+time and then together.
+"""),
+        code("# mine = pd.read_csv(...)\n"),
+        code("# the three columns I think are missing, and why\n"),
+        code("# the ones my model could already express, which I am not building\n"),
+        code("# my new columns\n"),
+        code("# thirty splits, without the new columns\n"),
+        code("# thirty splits, with them\n"),
+        md("""
+> One column my table would need and cannot have, and what somebody would have
+> to start recording for me to get it:
+"""),
+    ]
+    return cells_from_page("bands/band-05/band-05.html", notes) + tail
+
+
 BANDS = {"band-00": band_00, "band-01": band_01, "band-02": band_02,
-         "band-03": band_03, "band-04": band_04}
+         "band-03": band_03, "band-04": band_04,
+         "band-05": band_05}
 
 
 def build(name, make_cells):
