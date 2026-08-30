@@ -111,11 +111,24 @@ def band_01():
     }
 
 
+def home():
+    """The home page makes numeric promises too. Guard them the same way."""
+    return {
+        "row count": f"{len(df):,}",
+        "pdays mean, the lie": f"{df['pdays'].mean():.2f}",
+        "the sentinel": str(int(df["pdays"].min())),
+        "rows holding it": f"{int((~called_before).sum()):,}",
+        "rows called before": str(int(called_before.sum())),
+        "pdays mean, honest": f"{df.loc[called_before, 'pdays'].mean():.2f}",
+    }
+
+
 BANDS = {"band-00": band_00, "band-01": band_01}
+PAGES = {"index.html": home}
 
 
-def check(name, claims):
-    page = ROOT / "bands" / name / f"{name}.html"
+def check(name, claims, page=None):
+    page = page or ROOT / "bands" / name / f"{name}.html"
     if not page.exists():
         print(f"  {name}: no page at {page.relative_to(ROOT)}")
         return False
@@ -135,8 +148,13 @@ def check(name, claims):
 
 
 if __name__ == "__main__":
-    wanted = sys.argv[1:] or sorted(BANDS)
-    ok = [check(name, BANDS[name]()) for name in wanted]
+    wanted = sys.argv[1:] or sorted(BANDS) + sorted(PAGES)
+    ok = []
+    for name in wanted:
+        if name in PAGES:
+            ok.append(check(name, PAGES[name](), ROOT / name))
+        else:
+            ok.append(check(name, BANDS[name]()))
     print()
     if all(ok):
         print("Every promised number holds.")

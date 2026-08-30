@@ -113,317 +113,398 @@
     .words dt{padding-top:10px}
   }
 </style><style>
-  .tier-head{margin:44px 0 4px;padding-top:22px;border-top:2px solid var(--ink);
-    display:flex;gap:14px;align-items:baseline;flex-wrap:wrap}
-  .tier-head h3{font-family:var(--display);font-weight:700;font-size:20px;margin:0;letter-spacing:-.01em}
-  .tier-head span{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;
+  .wrap{max-width:720px}
+  .mast{padding:72px 0 34px}
+  .hero-sub{font-size:20px;line-height:1.5;margin:18px 0 0}
+  .cta{display:flex;gap:12px;flex-wrap:wrap;margin:28px 0 0}
+  .cta a{font-family:var(--display);font-weight:600;font-size:15.5px;text-decoration:none;
+    padding:11px 20px;border-radius:4px;border:1.5px solid var(--accent);color:var(--accent)}
+  .cta a.solid{background:var(--accent);color:var(--ground);border-color:var(--accent)}
+  .cta a:hover{opacity:.85}
+  .cta a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+
+  .taste{border:1px solid var(--rule);border-radius:5px;overflow:hidden;margin:24px 0;background:var(--surface)}
+  .taste-bar{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);padding:9px 16px;border-bottom:1px solid var(--rule);background:var(--code-bg)}
+  .taste-step{padding:16px 18px;border-bottom:1px solid var(--rule-soft)}
+  .taste-step:last-child{border-bottom:none}
+  .taste-step .said{font-size:16px;margin:0 0 10px;color:var(--muted)}
+  .taste-step pre{margin:0 0 10px}
+  .out{font-family:var(--mono);font-size:15px;font-weight:600;color:var(--ink);
+    display:flex;align-items:center;gap:10px;margin:0}
+  .out i{font-style:normal;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);font-weight:500}
+  .taste-punch{background:var(--warn-soft);padding:18px;border-top:2px solid var(--warn)}
+  .taste-punch p{margin:0 0 10px;font-size:16.5px}
+  .taste-punch p:last-child{margin:0}
+
+  .part-block{border-top:2px solid var(--ink);padding:24px 0 8px;margin-top:34px}
+  .part-block .tag{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.14em;
     text-transform:uppercase;color:var(--accent)}
-  .tier-note{font-size:15.5px;color:var(--muted);margin:6px 0 10px}
-  .rung{display:grid;grid-template-columns:38px 1fr auto;gap:16px;align-items:baseline;
-    padding:14px 0;border-top:1px solid var(--rule-soft);text-decoration:none;color:var(--ink)}
-  a.rung:hover{color:var(--accent)}
-  a.rung:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
-  .rung .n{font-family:var(--mono);font-size:18px;font-weight:600;color:var(--accent);line-height:1.3}
-  .rung.soon .n{color:var(--muted)}
-  .rung h4{font-family:var(--display);font-weight:600;font-size:17px;margin:0 0 3px}
-  .rung p{margin:0;font-size:15px;color:var(--muted)}
-  .rung .tag{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.12em;
-    text-transform:uppercase;padding:4px 8px;border-radius:99px;white-space:nowrap}
-  .rung .tag.live{background:var(--good-soft);color:var(--good)}
-  .rung .tag.soon{background:var(--surface);color:var(--muted);border:1px solid var(--rule)}
-  .rung.soon h4{color:var(--muted)}
-  .beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 20px;margin:22px 0}
-  .beat-card{padding:14px 0;border-top:2px solid var(--accent)}
-  .beat-card b{display:block;font-family:var(--display);font-size:16px;margin-bottom:3px}
-  .beat-card span{font-size:14.5px;color:var(--muted)}
-  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:2px 24px;margin:20px 0}
-  .fact{padding:13px 0;border-top:1px solid var(--rule-soft)}
+  .part-block h3{font-family:var(--display);font-weight:700;font-size:22px;margin:8px 0 6px;letter-spacing:-.01em}
+  .part-block .gist{font-size:17px;margin:0 0 14px}
+  .bandlist{list-style:none;padding:0;margin:0}
+  .bandlist li{display:grid;grid-template-columns:34px 1fr;gap:12px;padding:8px 0;
+    border-top:1px solid var(--rule-soft);font-size:15.5px}
+  .bandlist li b{font-family:var(--mono);font-weight:600;color:var(--accent);font-size:14px}
+  .bandlist li span{color:var(--muted)}
+  .bandlist li span em{font-style:normal;color:var(--ink);font-weight:600}
+  .ready{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--good);background:var(--good-soft);
+    padding:2px 7px;border-radius:99px;margin-left:6px;white-space:nowrap}
+
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:0 30px;margin:20px 0}
+  .two > div{border-top:2px solid var(--rule);padding-top:14px}
+  .two h4{font-family:var(--display);font-weight:600;font-size:16px;margin:0 0 8px}
+  .two ul{margin:0;padding-left:18px;font-size:15.5px}
+  .two li{margin-bottom:7px}
+  @media (max-width:600px){ .two{grid-template-columns:1fr;gap:0} .two > div{margin-top:12px} }
+
+  .beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:0 18px;margin:20px 0}
+  .beat-card{padding:13px 0;border-top:2px solid var(--accent)}
+  .beat-card b{display:block;font-family:var(--display);font-size:15.5px;margin-bottom:3px}
+  .beat-card span{font-size:14px;color:var(--muted)}
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:2px 22px;margin:20px 0}
+  .fact{padding:12px 0;border-top:1px solid var(--rule-soft)}
   .fact b{display:block;font-family:var(--mono);font-size:20px;font-weight:600;color:var(--accent);
     font-variant-numeric:tabular-nums;line-height:1.2}
-  .fact span{font-size:14px;color:var(--muted)}
-  .ev{border-top:1px solid var(--rule);padding:16px 0;display:grid;grid-template-columns:150px 1fr;gap:18px}
-  .ev dt{font-family:var(--display);font-weight:600;font-size:16px}
-  .ev dd{margin:0;color:var(--muted);font-size:15.5px}
-  @media (max-width:600px){ .ev{grid-template-columns:1fr;gap:4px} }
+  .fact span{font-size:13.5px;color:var(--muted)}
 </style>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
 <div class="wrap">
 
 <header class="mast">
-  <div class="kicker">A machine learning engineering course</div>
-  <h1>The Ladder</h1>
-  <p class="standfirst">It starts at what a program is. It ends with you handing a working model to somebody who then uses it without you in the room. Twenty-seven bands, each adding exactly one new thing.</p>
-  <div class="meta"><span>For people who have never coded</span><span>Free</span><span>Runs on any laptop</span><span>Work at your own pace</span></div>
+  <div class="kicker">Free &middot; Work at your own pace &middot; No experience needed</div>
+  <h1>Machine learning engineering, starting from zero</h1>
+  <p class="hero-sub">You have never written a line of code. By the end you will have built something that makes predictions, put it where other people can use it, and be able to say who it gets wrong. Twenty-seven steps. Each one adds exactly one new thing.</p>
+  <div class="cta">
+    <a class="solid" href="#taste">See what it is like</a>
+    <a href="#ladder">See all 27 steps</a>
+  </div>
+  <div class="meta"><span>About 70 hours</span><span>Any laptop</span><span>Nothing to pay</span><span>2 of 27 steps built so far</span></div>
 </header>
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>What this is</span></div>
-    <h2>A course that makes you check</h2>
+    <div class="part-line"><span>First, the obvious question</span></div>
+    <h2>What is a machine learning engineer?</h2>
   </div>
 
-  <p>Most machine learning courses hand you a model on the first page. You type one line, a number appears, and you have no way of knowing whether that number is good, bad, or a lie.</p>
-  <p>This one goes the other way round. You spend the first two bands with no model at all. You find out what is wrong with a table. You write a prediction rule by hand and score it against the laziest rule there is. Only then do you meet your first model, and by that point you know what a model is <em>for</em>.</p>
-  <p>Then you meet the rest of them. Trees, straight lines, probabilities, nearest neighbours, forests, boosting, and the ones that work with no answers at all. Six kinds of model, and more importantly, when each is the wrong choice.</p>
+  <p>Every day a computer decides something about a person. Whether your card payment goes through. Which ten of four hundred job applications a human ever reads. Whether a scan gets looked at today or in three weeks.</p>
+  <p>Nobody sat down and wrote those rules by hand. Somebody showed a computer a large pile of past cases and let it work out its own rules. That is machine learning. The set of rules it works out is called a <strong>model</strong>.</p>
+  <p>A machine learning engineer is the person who does that. Then they do the harder part, which is the part most courses never mention.</p>
+  <ul>
+    <li>They go and get the data. It is almost never clean, and almost never in one place.</li>
+    <li>They build the model, and work out whether it is any good. That is not the same as whether its mark is high.</li>
+    <li>They put it somewhere it runs every day without them.</li>
+    <li>They keep watching it, because a model that was right last year can be quietly wrong now.</li>
+    <li>They can say who it gets wrong, and what that costs those people.</li>
+  </ul>
+  <p>Far more people can do the second one than can do all five. That gap is where the work is.</p>
 
-  <h3>The rule the whole course is built on</h3>
-  <p>Nothing here asks you to take its word. When the course says data leaks are bad, you build a leak on purpose and watch your score fall from 0.99 to 0.61. When it says accuracy is a poor score, you build a rule that catches 58 more real customers and scores worse than doing nothing.</p>
-  <p>You do not get told. You get shown, with your own hands, and then you never need telling again.</p>
+  <div class="box">
+    <p class="label">Since you are going to ask</p>
+    <p>The job title to search for is <strong>machine learning engineer</strong>. In the United Kingdom, Indeed puts the average at <strong>&pound;76,198</strong> a year, from 811 salaries reported, updated in May 2026.</p>
+    <p>Read that honestly. It is an average across everybody in the role, including people with ten years behind them. A first job pays a good deal less than that, and this course does not promise you one. It is here so you can look the number up yourself rather than take a stranger's word that the work exists.</p>
+  </div>
+</section>
+
+<section class="part" id="taste">
+  <div class="part-head">
+    <div class="part-line"><span>A taste</span><span>Two minutes</span></div>
+    <h2>One minute out of the first day</h2>
+  </div>
+
+  <p>Here is a real piece of the first step. It uses a table of 4,521 phone calls a bank made to its customers. Think of a spreadsheet: 4,521 lines, one per call.</p>
+  <p>One of the columns says how many days ago the bank last called that person. You want the average.</p>
+  <p>Below, the grey boxes are the instructions you type. <code>df</code> is just the name we give the table. <code>print</code> means show me on screen, not on paper.</p>
+
+  <div class="taste">
+    <div class="taste-bar">Step 0 &middot; The table is not the truth</div>
+    <div class="taste-step">
+      <p class="said">You ask for the average. This is the whole of it, one line.</p>
+<pre><code>print(round(df["pdays"].mean(), 2))</code></pre>
+      <p class="out"><i>On screen</i> 39.77</p>
+    </div>
+    <div class="taste-step">
+      <p class="said">About 40 days. That sounds about right. So you look at the smallest value in the column.</p>
+<pre><code>print(df["pdays"].min())</code></pre>
+      <p class="out"><i>On screen</i> -1</p>
+    </div>
+    <div class="taste-step">
+      <p class="said">Nobody was called minus one days ago. So you count how many lines say that. The <code>.sum()</code> on the end is what turns it into a count.</p>
+<pre><code>print((df["pdays"] == -1).sum())</code></pre>
+      <p class="out"><i>On screen</i> 3705</p>
+    </div>
+    <div class="taste-punch">
+      <p>The notes that came with the file say minus one means the bank had never called that person before. So 3,705 of your 4,521 lines are not a number of days at all.</p>
+      <p>Your 39.77 was 816 real day counts and 3,705 non-days, added up and divided by everything. The true figure, for people who really had been called before, is <strong>224.87</strong>.</p>
+      <p>Nothing warned you. It printed. It had two decimal places. It looked exactly like every number you have ever trusted.</p>
+    </div>
+  </div>
+
+  <p>Now here is the question you have to answer to pass that step.</p>
+
+  <div class="box flag">
+    <p class="label">The question that decides step 0</p>
+    <p><em>Your file has 4,521 lines. You print the average of <code>pdays</code> and get 39.8. Then you find that 3,705 of those lines hold minus one, and the notes say minus one means the person was never called before. <strong>What was your 39.8? Say what it is an average of.</strong></em></p>
+    <p>You could very nearly answer that already, having read one page. That is the whole design. You are never told a thing is true. It happens to you, on your own screen, and then you never need telling again.</p>
+  </div>
 </section>
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>Objectives</span></div>
-    <h2>What you will be able to do</h2>
+    <div class="part-line"><span>Practicalities</span></div>
+    <h2>What you are actually doing, for seventy hours</h2>
   </div>
 
-  <p>Not topics. Things you can do afterwards that you cannot do now.</p>
+  <p>Fair question, and most course pages never answer it.</p>
 
-  <ol>
-    <li>Take a table of real data you have never seen, find three things wrong with it, and say what questions it can never answer.</li>
-    <li>Take a file of words, holes and odd values and turn it into something a model will actually accept, without leaking the answers into it.</li>
-    <li>Make columns that were not there. A date becomes six columns. Two dates become one gap. This is where most of the score comes from.</li>
-    <li>Build a model that sorts things into groups, and one that predicts a number.</li>
-    <li>Look at any score and say what it means and what it is hiding.</li>
-    <li>Find the column that cheats, prove it cheats, and delete it.</li>
-    <li>Choose a cut-off, and name the people your mistakes will land on.</li>
-    <li>Pick between six kinds of model and say out loud why you picked that one.</li>
-    <li>Get your own data out of a database, rather than waiting for a file.</li>
-    <li>Work with text, not just tables.</li>
-    <li>Split data by time, not at random, and say why that is the honest way when rows have an order.</li>
-    <li>Say what your model used. Then say why that is not the same as why it decided.</li>
-    <li>Move your work out of a notebook. Put it in files another person can read, test and run.</li>
-    <li>Put a model behind something a program can call. Run it on a machine that is not yours. Watch it for the day it goes wrong.</li>
-    <li>Take a problem of your own from a blank page to a working thing, against criteria you wrote before you started.</li>
-    <li>Sit a take-home test and a job interview knowing what is being looked for. Point at one choice in your own work. Say why it is there, and what would break without it. You will have done that twenty-seven times by then.</li>
-  </ol>
+  <h3>Where the typing happens</h3>
+  <p>You install two free things on your own laptop. One is called Python. It is a language for writing instructions a computer follows, in order, from the top. A list of instructions like that is a <strong>program</strong>.</p>
+  <p>The other gives you a <strong>notebook</strong>. Not a paper one. It is a page on your screen, split into boxes. You put instructions in a box, press two keys, and the answer appears underneath that box. That is where you spend most of the seventy hours.</p>
+  <p>Nothing you install will slow your laptop down, and all of it can be removed again.</p>
+
+  <h3>What a mark out of one means</h3>
+  <p>You will see numbers like 0.88 everywhere. That is a mark, and it counts out of one instead of out of a hundred. So 0.88 means it got 88 right out of every 100.</p>
+  <p>A large part of this course is about why that number tells you far less than it looks like it does.</p>
+
+  <h3>You bring your own data on day one</h3>
+  <p>In step 0 you go and find a table about something you actually care about. Your work, your town, your football team, your shop. It comes with you through all twenty-six steps after that, so everything you learn gets done twice: once on mine, once on yours.</p>
+  <p>That is the difference between finishing this and not finishing it.</p>
+
+  <h3>When you get stuck at eleven at night</h3>
+  <p>You will. Everybody does. So every single step where something is likely to go wrong has a box attached to it, right there, saying what that message means and what to do next.</p>
+  <p>The setup page ends by having you misspell a word on purpose, so you see red text, read it, and fix it while nothing is at stake. Getting used to errors early is most of what separates people who keep going from people who stop.</p>
+
+  <h3>How long that is in real life</h3>
+  <p>Seventy hours is two evenings a week for about nine months, or a month of full days. It is not a weekend and I would rather say so on the front page.</p>
 </section>
 
 <section class="part">
   <div class="part-head">
     <div class="part-line"><span>Honesty</span></div>
-    <h2>What this course does not do</h2>
+    <h2>Is this for you, and where the course actually is</h2>
   </div>
 
-  <p>Every course should have this section and almost none do.</p>
+  <div class="two">
+    <div>
+      <h4>Yes, if</h4>
+      <ul>
+        <li>You have never written a line of code and nobody has ever shown you.</li>
+        <li>You can use a laptop for email and documents. That is the bar.</li>
+        <li>You want to change what you do for a living, or there is data at work nobody is using.</li>
+        <li>You would rather understand one thing properly than half understand ten.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Not really, if</h4>
+      <ul>
+        <li>You want this in a weekend. It is about seventy hours.</li>
+        <li>You want a certificate more than the skill. There is no certificate.</li>
+        <li>You are after the AI that writes text or makes pictures. This is the other kind, the quiet kind that runs inside banks, hospitals and shops.</li>
+        <li>You already build models for a living. Start at step 16.</li>
+      </ul>
+    </div>
+  </div>
 
+  <div class="box flag">
+    <p class="label">Where the course is today, said at the front rather than the back</p>
+    <p><strong>Two of the twenty-seven steps are finished. The setup page is finished. The other twenty-five are not started.</strong> That is about five hours of real material and a plan for the rest.</p>
+    <p>They are deliberately not started. One step, put in front of a real beginner, tells you whether the whole shape works. Twenty-seven half-built ones tell you nothing, and cost twenty-seven times as much to fix.</p>
+    <p>So: the two that exist are finished properly and you can judge them today. If you need a complete course this month, this is not it yet, and you should know that before you spend an hour installing anything.</p>
+  </div>
+
+  <h3>Do I need maths?</h3>
+  <p>No. Nothing here is derived from first principles and there are no equations to learn. The hardest sum in the course is four numbers subtracted from four other numbers, on paper, in step 12. If you can work out a tip you have enough.</p>
+
+  <h3>What it does not cover, plainly</h3>
+  <p>No image generators, no chatbots, no writing tools. No cloud exam. You will finish ready to <em>begin</em> studying for one of those exams, which is not the same as holding one, and I would rather say that now than let you find out later.</p>
+
+  <h3>What you need</h3>
   <ul>
-    <li><strong>It is not a cloud course.</strong> There is no AWS, no SageMaker, no Kubernetes. It will leave you ready to start studying for a cloud certificate with the ideas already solid, which is not the same thing as holding one.</li>
-    <li><strong>It is not deep learning.</strong> One band works with text. There are no neural networks beyond what a plain laptop can carry, because a course you cannot finish on your own machine is a course most people do not finish.</li>
-    <li><strong>It is not maths from the ground up.</strong> You will not derive anything. You will build things, break them, and learn what the maths is protecting you from.</li>
-    <li><strong>It is not fast.</strong> Twenty-seven bands, two to four hours each. The last two take longer. That is what it takes to go from never having coded to worth hiring. Anything shorter is selling you something.</li>
+    <li>Any laptop. No fast machine, no graphics card. A hand-me-down is fine.</li>
+    <li>About an hour to set it up, once.</li>
+    <li>A pen and paper. Every step starts away from the screen.</li>
   </ul>
 </section>
 
 <section class="part">
   <div class="part-head">
     <div class="part-line"><span>How it works</span></div>
-    <h2>Every band is the same shape</h2>
+    <h2>Every step is the same shape</h2>
   </div>
 
-  <p>After the first one you always know what is coming, so you can spend your attention on the new thing instead of on the format.</p>
+  <p>After the first one you always know what is coming, so your attention goes on the new thing instead of on the format.</p>
 
   <div class="beats">
     <div class="beat-card"><b>Predict</b><span>Write down what you think will happen, before anything runs.</span></div>
-    <div class="beat-card"><b>Run</b><span>Run working code somebody else wrote. Watch it.</span></div>
-    <div class="beat-card"><b>Investigate</b><span>Take it apart. Answer questions about why it is written that way.</span></div>
+    <div class="beat-card"><b>Run</b><span>Run working instructions somebody else wrote. Watch them.</span></div>
+    <div class="beat-card"><b>Investigate</b><span>Take them apart. Say why they are written that way.</span></div>
     <div class="beat-card"><b>Modify</b><span>Change one named thing, and predict again.</span></div>
-    <div class="beat-card"><b>Make</b><span>Build something of your own, against a brief, with no answer given.</span></div>
-    <div class="beat-card"><b>Check</b><span>Six questions. One of them decides whether you pass.</span></div>
+    <div class="beat-card"><b>Make</b><span>Build your own, on your own data, with no answer given.</span></div>
+    <div class="beat-card"><b>Check</b><span>Six questions. One of them decides whether you passed.</span></div>
   </div>
 
-  <h3>Every band starts away from the screen</h3>
-  <p>Sorting a pile of paper by asking yes and no questions is a decision tree. Putting five cards face down before you start guessing is a test set. A net that catches boots along with fish is the difference between two scores you will otherwise mix up forever.</p>
-
-  <h3>Every band ends with something you can hold</h3>
-  <p>A tree drawn on paper. A grid of your model's mistakes, printed and stuck on a wall. A short video of somebody else using the thing you built. If a band ended with a number inside a notebook, you would not feel it.</p>
+  <h3>Every step ends with something you can hold</h3>
+  <p>A tree drawn on paper. A grid of your model's mistakes, printed and stuck on a wall. A short video of somebody else using the thing you built. A number on a screen is not something you can show anybody.</p>
 
   <h3>There is no failing</h3>
-  <p>A band is passed or it is not yet, and not yet always comes with the one specific thing that would change it. Four kinds of evidence, and you need all four.</p>
+  <p>A step is passed, or it is not yet. Not yet always comes with the one thing that would change it. To pass you need four things.</p>
+  <ol>
+    <li>The thing you built, and it still works when somebody else runs it.</li>
+    <li>A written log naming one thing that broke, and one guess you got wrong.</li>
+    <li>Five of the six check questions right, including the one that counts.</li>
+    <li>Ninety seconds of you, out loud, pointing at one decision and saying why it is there.</li>
+  </ol>
+  <p>That last one is a job interview. Doing it after every step is how it stops being frightening.</p>
 
-  <dl class="ev">
-    <dt>The thing you built</dt>
-    <dd>It runs from a fresh copy, and your notes say what it does and what is wrong with it.</dd>
-  </dl>
-  <dl class="ev">
-    <dt>The build log</dt>
-    <dd>It names one thing that broke and what fixed it, and one guess you got wrong. A log with no failures in it is a log of a project nobody learned anything from.</dd>
-  </dl>
-  <dl class="ev">
-    <dt>Check yourself</dt>
-    <dd>Five of six right, including the one that counts. That one goes after the exact wrong idea the band exists to correct, and you cannot pass it by pattern matching.</dd>
-  </dl>
-  <dl class="ev">
-    <dt>Explain it out loud</dt>
-    <dd>Ninety seconds. Point at one decision in your own work and say why it is there. This is a job interview, rehearsed twenty-seven times until it stops being frightening.</dd>
-  </dl>
+  <h3>Working on your own</h3>
+  <p>Nothing here needs another person. The trick that works: put your work away for a day, come back to it cold, and write down what a stranger would ask you.</p>
+  <p>It is still better with one friend doing it in the same week. That costs nobody anything.</p>
 </section>
 
-<section class="part">
+<section class="part" id="ladder">
   <div class="part-head">
-    <div class="part-line"><span>The ladder</span><span>Twenty-seven bands</span></div>
+    <div class="part-line"><span>The ladder</span><span>Twenty-seven steps</span></div>
     <h2>What you learn, in order</h2>
   </div>
 
-  <p>Each band adds one thing. The number matters, because it lets you say where you are.</p>
+  <p>Five parts. If you read only the five headings and the paragraph under each, you will know what this course is.</p>
 
-  <a class="rung" href="/setup" style="border-top:2px solid var(--ink)">
-    <span class="n">&middot;</span>
-    <span><h4>Get your laptop ready</h4><p>Install Python, open a notebook, run a cell, break something on purpose. Assumes you have never installed anything.</p></span>
-    <span class="tag live">Ready</span>
-  </a>
+  <div class="part-block">
+    <span class="tag">Part one &middot; Steps 0 to 7</span>
+    <h3>Look at data without being fooled by it</h3>
+    <p class="gist">You take a real messy file, work out what is wrong with it, get it into a shape a computer can use, invent the missing columns, and build something that predicts. Most of the job is in this part, and most courses skip straight past it.</p>
+    <ul class="bandlist">
+      <li><b>0</b><span><em>The table is not the truth.</em> Find what is wrong with real data. Choose your own table.<span class="ready">Ready</span></span></li>
+      <li><b>1</b><span><em>A rule you wrote yourself.</em> Predict by hand, and find out whether guessing would have done better.<span class="ready">Ready</span></span></li>
+      <li><b>2</b><span><em>Rules the computer works out.</em> Your first model, small enough to draw on paper.</span></li>
+      <li><b>3</b><span><em>Cheating, on purpose.</em> You make your mark jump to 0.99 by cheating, then watch it fall to 0.61 when you stop.</span></li>
+      <li><b>4</b><span><em>Getting the file into a usable shape.</em> Fill the gaps, turn words into numbers, and stop the big columns drowning the small ones.</span></li>
+      <li><b>5</b><span><em>Making columns that were not there.</em> One date becomes six columns. Two dates become the gap between them. This is where most of the mark comes from.</span></li>
+      <li><b>6</b><span><em>Which columns are pulling their weight.</em> And finding the one that only looks useful because it already knows the answer.</span></li>
+      <li><b>7</b><span><em>Marking it properly, and who pays.</em> Make your model more willing to say yes, then look at whose lives just got worse.</span></li>
+    </ul>
+  </div>
 
-      <div class="tier-head"><span>Part one</span><h3>Judgement, and getting data into shape</h3></div>
-  <p class="tier-note">The half that separates somebody who can be trusted with a decision from somebody who can run a tutorial. Plus the eight steps between a file and a model, which most courses skip and every job needs.</p>
-  <a class="rung" href="/bands/band-00">
-    <span class="n">0</span>
-    <span><h4>The table is not the truth</h4><p>Find what is wrong with real data, and sign up a dataset of your own to carry through everything else.</p></span>
-    <span class="tag live">Ready</span>
-  </a>
-  <a class="rung" href="/bands/band-01">
-    <span class="n">1</span>
-    <span><h4>A rule you wrote yourself</h4><p>Predict by hand, score it, and put it beside the laziest rule there is.</p></span>
-    <span class="tag live">Ready</span>
-  </a>
-  <div class="rung soon"><span class="n">2</span>
-    <span><h4>A model that writes its own rules</h4><p>A decision tree shallow enough to draw on paper. It ends when you add a column of words and the model refuses it.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">3</span>
-    <span><h4>The split, and the lie</h4><p>Build a leak on purpose. Watch 0.99 fall to 0.61. The most important twenty minutes in the course.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">4</span>
-    <span><h4>The model will not take your table</h4><p>Fill the holes, turn words into numbers, put the columns on the same footing. Fitted on your training rows alone, or you have just leaked.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">5</span>
-    <span><h4>Columns you make yourself</h4><p>A date split into parts. Two dates turned into one gap. Coordinates turned into a distance. This is where the score actually comes from.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">6</span>
-    <span><h4>Which columns matter, and which one cheats</h4><p>Find the column that knows the future, prove it, and delete it.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">7</span>
-    <span><h4>The right score, and who pays for it</h4><p>Move a cut-off. Watch the mistakes move onto a different group of people.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="tier-head"><span>Part two</span><h3>The models themselves</h3></div>
-  <p class="tier-note">Six kinds, one per band. Each has a job it is right for, and a job it quietly fails at.</p>
-  <div class="rung soon"><span class="n">8</span>
-    <span><h4>Predicting a number, not a group</h4><p>Fit a line by hand first. Then let the machine do it, and find out what your error is worth.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">9</span>
-    <span><h4>How sure are you?</h4><p>Models that answer with a chance rather than a yes. And what that 0.7 does not mean.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">10</span>
-    <span><h4>Who does this look like?</h4><p>Nearest neighbours, and the day the size of your columns suddenly starts to matter.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">11</span>
-    <span><h4>Many weak models beat one clever one</h4><p>Eight hundred people guess the weight of an ox. Why the average is nearly right, and why the guesses must differ.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">12</span>
-    <span><h4>Learning from your own mistakes</h4><p>Boosting, in four numbers on a page and no calculus. The thing that wins on tables.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">13</span>
-    <span><h4>When nobody gives you the answers</h4><p>Finding groups in data with no labels, and the trap of finding exactly as many as you asked for.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">14</span>
-    <span><h4>Choosing without fooling yourself</h4><p>Trying forty settings honestly, and writing down what you expected before you ran it.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">15</span>
-    <span><h4>One pipe, no leaks</h4><p>Wrap the whole thing so it cannot leak, save it, and push one new row through it.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="tier-head"><span>Part three</span><h3>Real data, in the shape it actually arrives</h3></div>
-  <p class="tier-note">Nobody hands you a clean file. Most courses skip this part. Most jobs start with it.</p>
-  <div class="rung soon"><span class="n">16</span>
-    <span><h4>Getting the data yourself, with SQL</h4><p>In most jobs the data sits in a database. You go and get it. You find out why a query is not a dataset.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">17</span>
-    <span><h4>Time, and why yesterday's model is wrong today</h4><p>The moment your rows have an order, a random split is a lie. This is the most common real failure there is.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">18</span>
-    <span><h4>Input that is not a table</h4><p>Text you collected yourself, and the word your model leans on that it should not.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">19</span>
-    <span><h4>Explaining it to somebody who will not take your word</h4><p>Change one number in one row and watch the answer flip. Better than any chart, for a person who does not code.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="tier-head"><span>Part four</span><h3>Engineering</h3></div>
-  <p class="tier-note">Out of the notebook, properly. Plenty of people can build a model. This is the part that gets you paid to run one.</p>
-  <div class="rung soon"><span class="n">20</span>
-    <span><h4>Out of the notebook, into code</h4><p>Functions and files. One shared place your features are built, so training and predicting cannot drift apart.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">21</span>
-    <span><h4>Tests, and the pipeline that still works next month</h4><p>Including the tests that check your data and your model, not just your code.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">22</span>
-    <span><h4>Something a program can call</h4><p>An API. And what your model says when it is asked about something it has never seen.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">23</span>
-    <span><h4>Running where your laptop is not</h4><p>A container, pinned so it still behaves in six months. On a machine that is not yours.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">24</span>
-    <span><h4>Watching it in the wild</h4><p>Logging, drift, and when to train it again. Nobody teaches beginners this. Everybody needs it.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="tier-head"><span>Part five</span><h3>Employment</h3></div>
-  <p class="tier-note">A skill to practise, not a thing to hope for.</p>
-  <div class="rung soon"><span class="n">25</span>
-    <span><h4>Your own problem, start to finish</h4><p>Your data, your user, and five criteria you wrote down before you began.</p></span>
-    <span class="tag soon">Not yet</span></div>
-  <div class="rung soon"><span class="n">26</span>
-    <span><h4>The portfolio, the take-home and the interview</h4><p>The most common take-home is here is train, here is test, send us predictions. You will have done it before.</p></span>
-    <span class="tag soon">Not yet</span></div>
+  <div class="part-block">
+    <span class="tag">Part two &middot; Steps 8 to 15</span>
+    <h3>Six kinds of model, and when each one is wrong</h3>
+    <p class="gist">One kind per step. Anybody can run a model. The skill is knowing which one to reach for, and knowing the job each one quietly fails at.</p>
+    <ul class="bandlist">
+      <li><b>8</b><span><em>Predicting a number instead of a yes or no.</em> How much, not whether.</span></li>
+      <li><b>9</b><span><em>Answering with a chance.</em> Not yes, but seven times in ten. And what that does not mean.</span></li>
+      <li><b>10</b><span><em>Guessing from whoever is most similar.</em> No rules at all, just the nearest matches.</span></li>
+      <li><b>11</b><span><em>Many poor guesses beat one good one.</em> Eight hundred people guess the weight of an ox, and the average is almost exactly right.</span></li>
+      <li><b>12</b><span><em>Learning from your own mistakes.</em> Four numbers on a page and no maths. The one that usually wins.</span></li>
+      <li><b>13</b><span><em>When nobody tells you the answers.</em> Sorting things into groups when nothing is labelled, and the trap of always finding as many groups as you asked for.</span></li>
+      <li><b>14</b><span><em>Trying forty things without kidding yourself.</em> Because forty attempts at one test is not one test.</span></li>
+      <li><b>15</b><span><em>Wrapping it so it cannot cheat.</em> Then saving the whole thing, and running one new person through it.</span></li>
+    </ul>
+  </div>
 
-  <div class="box" style="margin-top:30px">
-    <p class="label">One question from each band decides it</p>
-    <p>Here is Band 5's, so you know the kind of thing. <em>You lower the cut-off from 0.5 to 0.2. The customers you catch goes up sharply and your boss is pleased. Name the people who are now worse off, and say how many of them there are.</em></p>
-    <p>You cannot answer that by remembering. Any band that could not carry a question like it was cut before a word was written.</p>
+  <div class="part-block">
+    <span class="tag">Part three &middot; Steps 16 to 19</span>
+    <h3>Data in the state it really turns up in</h3>
+    <p class="gist">Nobody hands you a tidy file. It is locked inside a company system, it has dates in it, it is written in sentences, and somebody in a meeting wants you to explain what the thing decided.</p>
+    <ul class="bandlist">
+      <li><b>16</b><span><em>Fetching the data yourself.</em> Most of the time it lives in a company system and you have to go and ask it for what you want.</span></li>
+      <li><b>17</b><span><em>Yesterday's model is wrong today.</em> Once your rows are in date order, the usual way of testing becomes a lie.</span></li>
+      <li><b>18</b><span><em>Working with writing, not numbers.</em> Real sentences you collected, and the one word your model wrongly leans on.</span></li>
+      <li><b>19</b><span><em>Explaining it to somebody who will not take your word.</em> Change one thing about one person and watch the answer flip.</span></li>
+    </ul>
+  </div>
+
+  <div class="part-block">
+    <span class="tag">Part four &middot; Steps 20 to 24</span>
+    <h3>Off your laptop and into something that runs on its own</h3>
+    <p class="gist">This is the part that turns somebody who can build a model into somebody who gets paid to run one. It is also the part almost no beginner course goes near.</p>
+    <ul class="bandlist">
+      <li><b>20</b><span><em>Out of the notebook, into proper files.</em> Work another person can read and run without you.</span></li>
+      <li><b>21</b><span><em>Checks that catch it when it breaks.</em> Including the ones that watch your data, not just your instructions.</span></li>
+      <li><b>22</b><span><em>Something other software can ask.</em> And what your model says when it is asked about somebody unlike anyone it has seen.</span></li>
+      <li><b>23</b><span><em>Running somewhere that is not your laptop.</em> Packed up so it still behaves the same in six months.</span></li>
+      <li><b>24</b><span><em>Watching it once it is out there.</em> How you find out it has gone wrong, and when to rebuild it.</span></li>
+    </ul>
+  </div>
+
+  <div class="part-block">
+    <span class="tag">Part five &middot; Steps 25 and 26</span>
+    <h3>Getting hired</h3>
+    <p class="gist">Treated as a skill you practise, not a thing you hope for.</p>
+    <ul class="bandlist">
+      <li><b>25</b><span><em>Your own problem, start to finish.</em> Your data, a real person who wants it, and five promises you made before you began.</span></li>
+      <li><b>26</b><span><em>What to show an employer, and the test they set.</em> Most first tests are: here is one file, here is another, send us your answers. You will have done it before.</span></li>
+    </ul>
   </div>
 </section>
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>The promise</span></div>
-    <h2>Every number here was run, not remembered</h2>
+    <div class="part-line"><span>Trust</span></div>
+    <h2>Every number on these pages was run, not remembered</h2>
   </div>
 
-  <p>When a page says you should see 0.8848, a script works that number out from the data and then checks it is still in the page. If the two ever disagree, the build fails and nobody ships anything.</p>
-  <p>You can run those checks yourself. They come with the course.</p>
+  <p>When a page tells you that you should see 39.77, that is not somebody remembering. A small program works it out from the data and then checks that the same number is still written on the page. If the two ever disagree, the page is treated as broken and does not go out.</p>
+  <p>Those checks come with the course. You can run them yourself.</p>
 
   <div class="facts">
-    <div class="fact"><b>56</b><span>numbers checked against the data</span></div>
-    <div class="fact"><b>3.2</b><span>average reading grade, ceiling of 6</span></div>
-    <div class="fact"><b>0</b><span>errors or warnings in the notebooks</span></div>
-    <div class="fact"><b>2 of 27</b><span>bands finished so far</span></div>
+    <div class="fact"><b>62</b><span>numbers checked against the real data</span></div>
+    <div class="fact"><b>0</b><span>error messages in the finished work</span></div>
+    <div class="fact"><b>4</b><span>outside reviews of the two finished steps</span></div>
+    <div class="fact"><b>48</b><span>faults those reviews found</span></div>
   </div>
 
+  <p>Forty of those forty-eight faults are fixed. The other eight are written down in the open, in the notes that ship with the course, because a list of known faults is worth more to you than a claim that there are none.</p>
+
   <ul>
-    <li>Every notebook runs top to bottom in a fresh session. They are made by a script and never edited by hand, so none of them leans on a cell somebody ran out of order.</li>
-    <li>Every checker has been tested by breaking something on purpose and watching it fail. A checker that has never failed is not known to work.</li>
-    <li>Every page is measured for reading level, and any page above grade 6 is treated as a fault to fix.</li>
-    <li>Nothing in the core path needs a fast machine, a graphics card, or a connection after the first download.</li>
+    <li>Every one of those checks has been tested by breaking something on purpose and watching the check fail. A check that has never once failed is not known to work at all.</li>
+    <li>The finished work is rebuilt from scratch every time, so no page can quietly depend on something somebody did by hand months ago.</li>
+    <li>Every page is put through a standard reading test. Anything that comes out harder than a schoolbook for eleven year olds gets rewritten. That is a rule with a number behind it, not a good intention.</li>
+    <li>Nothing on the main path needs a fast machine, a graphics card, or an internet connection after the first download.</li>
   </ul>
 </section>
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>Start</span></div>
-    <h2>Where to begin</h2>
+    <div class="part-line"><span>The people</span></div>
+    <h2>Who is building this, and why it is free</h2>
   </div>
 
+  <div class="box flag">
+    <p class="label">This section is not written yet, and it is the most important one</p>
+    <p>Anybody reading this far deserves to know who is teaching them, what they have actually done, and who is paying for a free course. A stranger with strong opinions about how other courses are wrong should say who they are.</p>
+    <p>That goes here, before this page is shown to anybody: a name, what the person has built and where, and the plain reason this costs nothing.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Begin</span></div>
+    <h2>Where to start</h2>
+  </div>
+
+  <p>Two steps are finished. Together they are about five hours, and they are enough to tell you whether this way of learning suits you.</p>
+
   <ol>
-    <li><a href="/setup">Get your laptop ready</a>. About an hour, once.</li>
-    <li><a href="/bands/band-00">Band 0</a>, where the table turns out to be lying to you.</li>
-    <li><a href="/bands/band-01">Band 1</a>, where you build a thing and find out what it is worth.</li>
+    <li><a href="/bands/band-00">Read step 0 first, before installing anything.</a> It costs you ten minutes and shows you exactly what a step looks like. If it does not grip you, nothing after it will.</li>
+    <li><a href="/setup">Then get your laptop ready.</a> About an hour, once. It assumes you have never installed anything in your life, and it ends with you causing an error on purpose and reading it.</li>
+    <li><a href="/bands/band-01">Then step 1</a>, where you build something and find out what it was worth.</li>
   </ol>
 
-  <p>Everything after Band 1 is being built. Two bands are finished to the standard above, and the rest are not started on purpose. One band tells you whether the shape works. Twenty-seven half-built ones tell you nothing.</p>
+  <div class="cta">
+    <a class="solid" href="/bands/band-00">Read step 0</a>
+    <a href="/setup">Set up my laptop</a>
+  </div>
 
-  <h3>Working alone</h3>
-  <p>Nothing in this course needs another person. Every part that would normally want one has a written way to do it by yourself, and the one that works best is simple: put your work away for a day, come back to it cold, and write down what a stranger would ask you.</p>
-  <p>It is still better with one other person. Two people starting in the same week, swapping work at the end of each band, costs nobody anything and is the difference between a course people finish and a course people start.</p>
-
+  <h3>Or look at the raw material first</h3>
   <ul>
-    <li><a href="/data/bank.csv">The data file</a>, 4,521 rows of real phone calls</li>
-    <li><a href="/data/bank-names.txt">What the people who collected it wrote about it</a></li>
+    <li><a href="/data/bank.csv">The data itself</a>. It is 4,521 real phone calls. Your browser may open it as plain text, which is all it is.</li>
+    <li><a href="/data/bank-names.txt">The notes the people who collected it wrote</a>, including the line about minus one.</li>
   </ul>
 
-  <p class="end">Moro, S., Laureano, R. and Cortez, P. (2011). Using Data Mining for Bank Direct Marketing. Proceedings of the European Simulation and Modelling Conference, 117-121. EUROSIS.</p>
+  <p class="end">Moro, S., Laureano, R. and Cortez, P. (2011). Using Data Mining for Bank Direct Marketing. Proceedings of the European Simulation and Modelling Conference, 117-121. EUROSIS. &middot; Salary figure: Indeed UK, machine learning engineer, 811 salaries reported, updated 10 May 2026.</p>
 </section>
 
 </div>

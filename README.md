@@ -97,6 +97,7 @@ Building all twenty-five first throws that information away.
 
     python3 tools/build_notebooks.py                      # must run clean
     python3 tools/check_numbers.py                        # prose against data
+    python3 tools/check_snippets.py                       # code against its claimed output
     python3 tools/reading_level.py                        # grade 6 ceiling
     python3 tools/verify_spine.py data/bank.csv           # the spine's claims
     python3 tools/check_my_table.py FILE COLUMN --i-may-use-this
@@ -111,7 +112,15 @@ ran out of order. Any error or anything written to stderr fails the build.
 
 **check_numbers.py** computes every number the pages promise, then looks for it
 in the prose. It fails in both directions: when the data stops producing a
-number, and when somebody edits the number out of a page.
+number, and when somebody edits the number out of a page. It covers the two band
+pages and the home page: 62 numbers in total.
+
+**check_snippets.py** executes the code the pages show and compares the output
+to what the page claims appears on screen. It exists because of a real mistake:
+the home page showed `print(df["pdays"] == -1)` and claimed it printed 3705. It
+prints thousands of lines of True and False. The number was right and the code
+beside it was wrong, and check_numbers could not see it, because that checker
+strips code blocks on purpose.
 
 **reading_level.py** measures Flesch-Kincaid grade per page and exits 1 over
 grade 6. It also fails when it matches no files, because a checker that can
@@ -127,6 +136,29 @@ It proves each promised number appears in the prose at least once. It does not
 prove every occurrence is in the right place. Lines that print several numbers
 at once are checked as whole lines for that reason. If you add a claim to a
 page, add it to the checker in the same commit or it is unguarded.
+
+### Known faults, in the open
+
+Two rounds of outside review on the two finished steps found 48 faults. Forty
+are fixed. These are the ones that are not:
+
+1. The home page has no author. No name, no background, no reason the course is
+   free. A cold reader called this the biggest hole on the page and they were
+   right. Only the owner can fill it.
+2. The GitHub URL in `setup.html` is a placeholder, so a learner cannot actually
+   download the course folder.
+3. Step 1 asks the learner to write code alone in Part 7 without ever having
+   asked them to type a line before it.
+4. `.loc` and boolean masking carry Step 0's central lesson and are covered only
+   by a blanket "you are reading, not writing" note.
+5. The double `.sum()` in `df.isna().sum().sum()` is never explained.
+6. Step 0's `df.head(3)` prints without `print`, which contradicts how output
+   was defined on the setup page.
+7. No page explains what a README is until Step 0's Part 8, after the word has
+   already been used.
+8. The AST checker that would mechanically enforce the per-step Python
+   vocabulary does not exist. Both of the worst faults found so far would have
+   been caught by it automatically.
 
 ### Two rules learned by getting them wrong
 
