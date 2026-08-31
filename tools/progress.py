@@ -34,16 +34,17 @@ START, END = "<!--progress-->", "<!--/progress-->"
 BLOCK = """<!--progress-->
 <style>
   .rail{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ground);
-    border-bottom:1px solid var(--rule)}
+    border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top)}
   .rail-bar{height:3px;background:var(--accent);width:0%;transition:width .12s linear}
   .rail-in{max-width:720px;margin:0 auto;padding:7px 26px 8px;display:flex;gap:14px;
     align-items:baseline;justify-content:space-between;font-family:var(--mono);
     font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .rail-in .where{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rail-in b{color:var(--ink);font-weight:600;letter-spacing:.06em}
   .rail-in .done{color:var(--accent);font-weight:600}
   .rail.finished .rail-bar{background:var(--good)}
   .rail.finished .done{color:var(--good)}
-  body{padding-top:34px}
+  body{padding-top:calc(34px + env(safe-area-inset-top, 0px))}
 
   .toc{border:1px solid var(--rule);border-radius:5px;background:var(--surface);
     margin:30px 0 0;overflow:hidden}
@@ -57,8 +58,8 @@ BLOCK = """<!--progress-->
     padding:10px 18px;border-top:1px solid var(--rule-soft);font-size:15.5px}
   .toc li:first-child{border-top:none}
   .toc li.here{background:var(--accent-soft)}
-  .toc input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;
-    align-self:center}
+  .toc input{margin:0;width:22px;height:22px;accent-color:var(--accent);cursor:pointer;
+    align-self:center;flex-shrink:0}
   .toc a{color:var(--ink);text-decoration:none}
   .toc a:hover{color:var(--accent)}
   .toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
@@ -73,7 +74,15 @@ BLOCK = """<!--progress-->
   .nextpart:hover{opacity:.75}
   .nextpart span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);display:block;font-weight:500;margin-bottom:2px}
-  @media (max-width:600px){ .rail-in{padding:7px 18px 8px} .rail-in .wide{display:none} }
+  @media (max-width:600px){
+    .rail-in{padding:7px max(16px, env(safe-area-inset-right) + 8px) 8px max(16px, env(safe-area-inset-left) + 8px)}
+    .rail-in .wide{display:none}
+    .toc li{grid-template-columns:28px 1fr;gap:10px;padding:12px 14px;align-items:center}
+    .toc.plain li{grid-template-columns:1fr}
+    .toc .lab{display:none}
+    .toc-head{padding:12px 14px;flex-wrap:wrap}
+    .nextpart{padding:16px 0 0;min-height:44px}
+  }
 </style>
 <script>
 (function () {
