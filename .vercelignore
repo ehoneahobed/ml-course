@@ -11,3 +11,7 @@ README.md
 requirements.txt
 .gitignore
 *.ipynb
+*.py
+pyproject.toml
+Pipfile
+Pipfile.lock
