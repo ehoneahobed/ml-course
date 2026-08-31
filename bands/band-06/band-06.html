@@ -1,0 +1,1051 @@
+<title>Step 6 · Which Columns Are Pulling Their Weight</title>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+  :root{
+    --ground:#F1F2EC;--surface:#F8F9F4;--ink:#181F1C;--muted:#5C6660;
+    --rule:#D2D6C9;--rule-soft:#E3E6DC;--accent:#1F5B5E;--accent-soft:#DCE7E4;
+    --warn:#A03B1D;--warn-soft:#F5E6DE;--good:#3F6B36;--good-soft:#E2ECDA;
+    --code-bg:#EAECE3;
+    --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+    --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+      --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+      --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+      --code-bg:#1E2522;
+    }
+  }
+  :root[data-theme="dark"]{
+    --ground:#111614;--surface:#191F1C;--ink:#E7EAE2;--muted:#9AA49D;
+    --rule:#2E3833;--rule-soft:#232B27;--accent:#6FB9B4;--accent-soft:#1B2E2E;
+    --warn:#E0865B;--warn-soft:#2E211B;--good:#93C27C;--good-soft:#1E2A1C;
+    --code-bg:#1E2522;
+  }
+  *{box-sizing:border-box}
+  body{background:var(--ground);color:var(--ink);font-family:var(--body);
+    font-size:17.5px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:700px;margin:0 auto;padding:0 26px 120px}
+  .mast{padding:60px 0 30px;border-bottom:2px solid var(--ink)}
+  .kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent)}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(34px,5.5vw,50px);
+    line-height:1.03;letter-spacing:-.02em;margin:14px 0 0;text-wrap:balance}
+  .standfirst{font-size:19px;color:var(--muted);margin:14px 0 0}
+  .meta{font-family:var(--mono);font-size:12px;color:var(--muted);margin:18px 0 0;
+    display:flex;gap:18px;flex-wrap:wrap}
+
+  .part{padding-top:52px}
+  .part-head{border-top:2px solid var(--ink);padding-top:14px;margin-bottom:18px}
+  .part-line{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap;align-items:baseline}
+  .beat{color:var(--accent);font-weight:600}
+  h2{font-family:var(--display);font-weight:600;font-size:clamp(24px,3.3vw,31px);
+    line-height:1.14;letter-spacing:-.015em;margin:8px 0 0;text-wrap:balance}
+  h3{font-family:var(--display);font-weight:600;font-size:18px;margin:28px 0 8px}
+  p{margin:0 0 15px}
+  ul,ol{margin:0 0 15px;padding-left:22px}
+  li{margin-bottom:8px}
+  strong{font-weight:600}
+
+  pre{background:var(--code-bg);border-radius:4px;padding:15px 17px;overflow-x:auto;
+    margin:16px 0;border:1px solid var(--rule-soft)}
+  pre code{font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);background:none;padding:0}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1.5px 5px;border-radius:3px}
+
+  .see,.iff,.note,.bug{border-radius:4px;padding:16px 18px;margin:18px 0;font-size:16.5px}
+  .see{background:var(--good-soft);border-left:3px solid var(--good)}
+  .iff{background:var(--warn-soft);border-left:3px solid var(--warn)}
+  .note{background:var(--surface);border:1px solid var(--rule)}
+  .bug{background:var(--surface);border:1px dashed var(--warn)}
+  .lbl{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;display:block;margin-bottom:7px}
+  .see .lbl{color:var(--good)}
+  .iff .lbl{color:var(--warn)}
+  .note .lbl{color:var(--accent)}
+  .bug .lbl{color:var(--warn)}
+  .see p:last-child,.iff p:last-child,.note p:last-child,.bug p:last-child,
+  .see ul:last-child,.note ol:last-child,.note ul:last-child{margin-bottom:0}
+
+  .words{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
+    padding:18px 0;margin:20px 0}
+  .words dl{display:grid;grid-template-columns:150px 1fr;gap:10px 18px;margin:0;font-size:16.5px}
+  .words dt{font-family:var(--display);font-weight:600;font-size:15.5px;padding-top:2px}
+  .words dd{margin:0}
+
+  .steps{counter-reset:s;padding-left:0;list-style:none}
+  .steps > li{counter-increment:s;position:relative;padding-left:38px;margin-bottom:26px}
+  .steps > li::before{content:counter(s);position:absolute;left:0;top:1px;
+    font-family:var(--mono);font-weight:600;font-size:14px;color:var(--accent);
+    background:var(--accent-soft);width:26px;height:26px;border-radius:50%;
+    display:flex;align-items:center;justify-content:center}
+
+  .qs{padding-left:0;list-style:none;counter-reset:q}
+  .qs li{counter-increment:q;padding:15px 0;border-bottom:1px solid var(--rule-soft)}
+  .qs li::before{content:"Q" counter(q);font-family:var(--mono);font-size:11px;font-weight:600;
+    letter-spacing:.1em;color:var(--muted);display:block;margin-bottom:5px}
+  .qs li.marked{background:var(--warn-soft);border-left:3px solid var(--warn);
+    padding-left:16px;padding-right:16px;border-radius:4px;border-bottom:none;margin:8px 0}
+  .qs li.marked::before{content:"The one that counts";color:var(--warn)}
+
+  details{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:16px 18px;margin:22px 0}
+  summary{font-family:var(--display);font-weight:600;font-size:16px;cursor:pointer;color:var(--accent)}
+  details[open] summary{margin-bottom:12px}
+  details ol{margin-bottom:0}
+  summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+
+  .tier{border-top:1px solid var(--rule);padding:16px 0}
+  .tier h3{margin:0 0 6px;display:flex;gap:12px;align-items:baseline}
+  .tier h3 span{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--accent)}
+
+  .exit{background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+    padding:24px 26px;margin-top:36px}
+  .exit h2{margin-top:0;font-size:25px}
+  .end{margin-top:52px;border-top:2px solid var(--ink);padding-top:20px;
+    font-family:var(--mono);font-size:12px;color:var(--muted)}
+  @media (max-width:600px){
+    body{font-size:16.5px}.wrap{padding:0 18px 80px}
+    .words dl{grid-template-columns:1fr;gap:2px}
+    .words dt{padding-top:10px}
+  }
+</style>
+<style>
+  .onward{margin-top:52px;border-top:2px solid var(--ink);padding-top:22px;
+    display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+  .onward a{text-decoration:none}
+  .onward .prev{font-family:var(--mono);font-size:11px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted)}
+  .onward .prev:hover{color:var(--accent)}
+  .onward .next{font-family:var(--display);font-weight:600;font-size:17px;color:var(--accent);text-align:right}
+  .onward .next span{display:block;font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);font-weight:500;margin-bottom:2px}
+  .onward .next:hover{opacity:.75}
+  .onward .soon{font-size:15px;color:var(--muted);text-align:right;max-width:380px}
+  .onward a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+</style>
+<style>
+  .grid{width:100%;border-collapse:collapse;margin:20px 0;font-size:16px;
+    font-family:var(--body)}
+  .grid th,.grid td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--rule-soft)}
+  .grid thead th{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+  .grid tbody td:first-child{font-weight:600}
+  .grid td+td{font-family:var(--mono);font-size:14.5px}
+  .see pre.mini{margin:10px 0 8px;background:var(--code-bg);border:none}
+  .see pre.mini code{font-size:13.5px;line-height:1.45}
+
+  .grid-fig{width:100%;height:auto;margin:22px 0;overflow:visible}
+  .grid-fig .ax{stroke:var(--rule);stroke-width:1.5}
+  .grid-fig .tick{fill:var(--muted);font-family:var(--mono);font-size:10px}
+  .grid-fig .lab{fill:var(--muted);font-family:var(--mono);font-size:10.5px;
+    letter-spacing:.06em;text-anchor:middle}
+  .grid-fig .cap{fill:var(--ink);font-family:var(--display);font-size:12.5px;font-weight:600}
+  .grid-fig .yes{fill:none;stroke:var(--accent);stroke-width:2}
+  .grid-fig .no{stroke:var(--warn);stroke-width:2;stroke-linecap:round}
+  .grid-fig .cut{stroke:var(--ink);stroke-width:1.6;stroke-dasharray:5 4}
+  .grid-fig .cut.good{stroke:var(--good);stroke-dasharray:none;stroke-width:2.2}
+  @media (max-width:600px){ .grid-fig .cap{font-size:11px} }
+</style>
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
+
+<div class="wrap">
+
+<header class="mast">
+  <div class="kicker">Step 6</div>
+  <h1>Which columns are pulling their weight</h1>
+  <p class="standfirst">Your model will hand you a ranked list of its columns if you ask. You add a column that is nothing but the row number, and the list does not put it anywhere near last. Then you learn the two questions that catch that, and the one thing no ranking can ever tell you.</p>
+  <div class="meta"><span>About 4 hours</span><span>10 parts</span><span>Best over three sittings</span><span>The one about not trusting a ranking</span></div>
+</header>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Read this first</span><span>3 min</span></div>
+    <h2>What this step gives you</h2>
+  </div>
+
+  <p>Step 5 ended with you asking the model a question directly for the first time: <em>did you even use this column?</em> You used <code>feature_importances_</code> and only looked at whether the number was zero.</p>
+  <p>This step is about the size of those numbers, and it is mostly about how badly you can be fooled by them.</p>
+
+  <div class="note">
+    <span class="lbl">The one sentence</span>
+    <p>An importance table tells you what a model leaned on. It does not tell you what matters, it does not tell you what would help, and it cannot tell you that a column is cheating.</p>
+  </div>
+
+  <h3>The thing that happens in Part 3</h3>
+  <p>You add one column to your table. It holds the row number: 0 for the first person, 1 for the second, and so on to 4,520. It is not about anybody. It cannot possibly mean anything.</p>
+  <p>You train a tree six questions deep and ask for the ranking. Your row number lands high in it, above columns you worked hard for in Step 4.</p>
+  <p>Then in Part 4 you ask a different question, of the people the model never saw, and get a completely different answer about the same column. Both are correct. They are answers to different questions, and almost nobody who quotes the first one knows that.</p>
+  <p>The page does not tell you either position in advance. You are asked to write down a guess first, three times, and being wrong is the point.</p>
+
+  <h3>What you actually do, in order</h3>
+  <ol>
+    <li>Rank five clues about a shopper by what you would pay for each, on paper, and find the one you would only know afterwards.</li>
+    <li>Ask a small tree which columns it leaned on, and find that 41 of the 47 got no look at all.</li>
+    <li>Add the row number and see how high it comes.</li>
+    <li>Ask the test rows the same question and get a different answer.</li>
+    <li>Find three columns with an importance of exactly zero that are not useless.</li>
+    <li>Put <code>duration</code> back in and watch both rankings fall for it at once.</li>
+  </ol>
+
+  <div class="note">
+    <span class="lbl">How the time actually goes</span>
+    <p>Parts 0 and 1 are twenty-five minutes on paper. You do not open the notebook until Part 2.</p>
+    <p>Parts 3 and 4 are one idea in two halves and want an hour together. If you have less than an hour left, stop at the end of Part 2 and start fresh with Part 3 another day, rather than stopping between them. The other good places to stop are the end of Part 5, and before Part 7, which is a sitting of its own.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 0</span><span class="beat">Unplug</span><span>20 min</span><span>Away from the screen</span></div>
+    <h2>Which clue would you give up?</h2>
+  </div>
+
+  <p>Paper and pen. Laptop shut. Copy the five clues onto your paper first, so the table below is something you can work on.</p>
+  <p>A coat shop wants to know which visitors will buy a coat, so that it can decide who to send an offer to on Friday morning. Here are five things it could know about a visitor.</p>
+
+  <table class="grid">
+    <thead><tr><th>Clue</th><th>What you would pay</th></tr></thead>
+    <tbody>
+      <tr><td>Whether it rained that week</td><td></td></tr>
+      <tr><td>How much they spent in the shop last winter</td><td></td></tr>
+      <tr><td>How many minutes they spent in the shop on the day</td><td></td></tr>
+      <tr><td>Their coat size</td><td></td></tr>
+      <tr><td>Whether they came in with somebody else</td><td></td></tr>
+    </tbody>
+  </table>
+
+  <h3>First, rank them</h3>
+  <p>You have one hundred pounds to spend on clues. Split it between the five, in whatever way you like, giving most to the one you would least want to lose. Write the five numbers in the second column. They must add up to a hundred.</p>
+  <p>This takes longer than you expect and the arguing with yourself is the exercise. Do it before you read on.</p>
+
+  <div class="note">
+    <span class="lbl">Now the question that matters</span>
+    <p>It is Friday morning. Nobody has come into the shop yet, and you are choosing who to send the offer to.</p>
+    <p>Go down your five clues and ask of each one: <strong>would I have this, for a person I am about to choose, right now?</strong></p>
+    <p>Cross out the ones you would not. Then add up the money you put on the ones you crossed out.</p>
+  </div>
+
+  <p>One of the five cannot survive that question. How many minutes somebody spent in the shop is a fact about a visit that has not happened. On Friday morning it does not exist for anybody you care about.</p>
+  <p>It is also, if you are honest, probably one of the two you paid most for, because it is the best clue on the list. Somebody who spends forty minutes in a coat shop is buying a coat.</p>
+
+  <div class="note">
+    <span class="lbl">Write this down and keep it</span>
+    <p>You have met this before. In Step 3 it was called <code>duration</code>, the length of a phone call that had not happened yet.</p>
+    <p>Write one line: what was different about the way you found it this time, when you were pricing clues rather than reading a score?</p>
+  </div>
+
+  <h3>The other four are not equal either</h3>
+  <p>Look at "whether it rained that week". It is the same for every visitor on the same day, so it can never tell two of Friday's visitors apart. A clue that does not vary between the people you are choosing between is worth nothing for choosing between them, however much it explains about the shop's takings overall.</p>
+  <p>And look at "their coat size" next to "how much they spent last winter". If everybody who spent a lot last winter also happens to be recorded with a coat size, and the people who spent nothing are not, then coat size is quietly saying the same thing as last winter&rsquo;s spending, and taking it away might cost you nothing at all.</p>
+  <p>Keep your list of five with the money written on it. Part 6 comes back to it.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 1</span><span class="beat">Words</span><span>5 min</span></div>
+    <h2>Words to know</h2>
+  </div>
+
+  <div class="words">
+    <dl>
+      <dt>Importance</dt><dd>A number per column, saying how much of the model's work that column did. Every model that offers one means something slightly different by it, and none of them mean "how much this matters in the world".</dd>
+      <dt>Built-in importance</dt><dd>The kind a tree hands you for free in <code>feature_importances_</code>. Worked out from the training rows, while the tree was being built.</dd>
+      <dt>Permutation importance</dt><dd>The other kind, and the one you can trust further. Shuffle one column so it says nothing, score the model again, and see how much worse it got. Worked out on rows the model never saw.</dd>
+      <dt>Redundant</dt><dd>A column that says something another column already said. Two redundant columns will share the credit, or one will take it all and the other will show as zero. Step 3 used the word <em>twin</em> for two copies of the same person; this is two columns saying the same thing, which is not the same problem.</dd>
+      <dt>Ranking</dt><dd>A list in order. Easy to read, easy to put in a slide, and the reason this step exists.</dd>
+    </dl>
+  </div>
+
+  <div class="note">
+    <span class="lbl">The shape of the whole step</span>
+    <p>There are three ways a column can be at the top of an importance table: it is genuinely useful, it is noise the model was able to carve up, or it is cheating.</p>
+    <p>The table looks identical in all three cases.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 2</span><span class="beat">Run</span><span>20 min</span></div>
+    <h2>Ask the model what it leaned on</h2>
+  </div>
+
+  <p>Open <code>band-06.ipynb</code>. Every cell on this page is already in it, in this order. You run them; you do not type them. The typing is in Part 7, on your own table.</p>
+
+  <div class="iff">
+    <span class="lbl">If JupyterLab is not open in your browser</span>
+    <p>Open a terminal, move into the course folder with <code>cd</code>, then type <code>jupyter lab</code>. It does not stay running between days.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If you are coming back on a new evening</span>
+    <p>Run every cell from the top before you start. Nothing is remembered overnight, and the cells in Parts 5 and 6 need names that were made back in this one.</p>
+    <p>If you see <code>NameError: name 'ready' is not defined</code>, that is all this is. Nothing is broken.</p>
+  </div>
+  <p>The first cell is Step 4's table and Step 3's split, in one go. Nothing here is new except the last import, which you will need in Part 4.</p>
+
+<pre><code>import pandas as pd
+from sklearn.tree import DecisionTreeClassifier
+from sklearn.model_selection import train_test_split
+from sklearn.inspection import permutation_importance
+
+df = pd.read_csv("data/bank.csv", sep=";")
+y = (df["y"] == "yes").astype(int)
+
+plain = ["age", "balance", "day", "campaign", "pdays", "previous"]
+many = ["job", "marital", "education", "contact", "month", "poutcome"]
+
+ready = df[plain].copy()
+for name in ["default", "housing", "loan"]:
+    ready[name] = (df[name] == "yes").astype(int)
+
+ready = pd.concat([ready, pd.get_dummies(df[many], dtype=int)], axis=1)
+
+X_train, X_test, y_train, y_test = train_test_split(
+    ready, y, test_size=0.25, random_state=0)
+
+print(ready.shape)</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>(4521, 47)</code></p>
+  </div>
+
+  <p>Now the tree from Step 4, and its ranking.</p>
+
+<pre><code>small = DecisionTreeClassifier(max_depth=3, random_state=0)
+small.fit(X_train, y_train)
+
+weight = pd.Series(small.feature_importances_, index=X_train.columns)
+
+print(round(weight.sum(), 4))
+print((weight &gt; 0).sum())
+print(weight.sort_values(ascending=False).head(6).round(4).to_string())</code></pre>
+
+  <p><code>index=X_train.columns</code> writes the column names down the side of the list, so <code>weight["age"]</code> reads off one column's number by name. <code>.sort_values(ascending=False)</code> puts the biggest first. <code>.head(6)</code> keeps the top six, the way it kept the top rows of a table in Step 0. <code>.to_string()</code> prints the names beside the numbers without the extra line pandas adds about the kind of thing it is.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>1.0
+6
+poutcome_success      0.5974
+month_oct             0.1542
+age                   0.1104
+day                   0.0547
+balance               0.0460
+education_tertiary    0.0373</code></pre>
+  </div>
+
+  <p>Three things in that, and the first two are the ones people miss.</p>
+  <ul>
+    <li><strong>The numbers add up to 1.</strong> That is not a coincidence and it is not a probability. It is a share: the whole of the model's work, divided up. Which means a column's number depends on what else is in the table. Add a column, and every other number moves.</li>
+    <li><strong>Only six of the 47 columns have a number at all.</strong> The tree asked three questions and used six columns doing it, so the other 41 are sitting at exactly zero. They did not lose an argument. They were never in one.</li>
+    <li><code>poutcome_success</code> takes 60 percent of the total, which is the same column your Step 1 rule was made of, arriving again with a number on it.</li>
+  </ul>
+
+  <p>Now the same thing with no limit on the depth.</p>
+
+<pre><code>big = DecisionTreeClassifier(random_state=0)
+big.fit(X_train, y_train)
+
+big_weight = pd.Series(big.feature_importances_, index=X_train.columns)
+
+print((big_weight &gt; 0).sum())
+print(round(big.score(X_test, y_test), 4))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>47</code>, then <code>0.8073</code></p>
+  </div>
+
+  <p>Every single column now has an importance above zero. All 47 of them matter. Or so the table says.</p>
+  <p>And the model they all matter to scores 0.8073 on people it has never seen, which is well below the 0.878 you get by saying no to everybody. Step 3's memorising tree, with a ranking attached.</p>
+
+  <div class="note">
+    <span class="lbl">Hold those two together</span>
+    <p>The number of columns with a non-zero importance went from 6 to 47 because the model got deeper, not because the columns got better.</p>
+    <p>Importance is a fact about your model. It is not a fact about your data, and it is certainly not a fact about the world.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 3</span><span class="beat">Predict</span><span class="beat">Modify</span><span>30 min</span></div>
+    <h2>A column that cannot mean anything</h2>
+  </div>
+
+  <p>Time to find out how much that ranking is worth.</p>
+  <p>You are going to add one column holding nothing but the row number. The first person gets 0, the second gets 1, and so on to 4,520. The rows of this file are a random tenth of a bigger file, so the order means nothing whatever: it is not time, it is not the order the calls were made, it is not anything.</p>
+
+  <div class="note">
+    <span class="lbl">Predict first. Write one number.</span>
+    <p>You will train a tree six questions deep on 48 columns, one of which is that row number, and rank them.</p>
+    <p>Where does the row number come? Write a position from 1 to 48 before you run it. Most people write 48.</p>
+  </div>
+
+<pre><code>noisy = ready.copy()
+noisy["row_number"] = range(len(noisy))
+
+N_train, N_test, y_train, y_test = train_test_split(
+    noisy, y, test_size=0.25, random_state=0)
+
+deep = DecisionTreeClassifier(max_depth=6, random_state=0)
+deep.fit(N_train, y_train)
+
+deep_weight = pd.Series(deep.feature_importances_, index=N_train.columns)
+
+print(deep_weight.sort_values(ascending=False).head(5).round(4).to_string())</code></pre>
+
+  <p><code>range(len(noisy))</code> counts from 0 up to one less than the number of rows, which is exactly the row numbers. Six questions rather than three, because a small tree does not have room to be fooled, and you will see that in a moment.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>poutcome_success    0.3168
+age                 0.1086
+row_number          0.0946
+pdays               0.0933
+month_oct           0.0914</code></pre>
+  </div>
+
+<pre><code>print(round(deep_weight["row_number"], 4))
+print(round(deep.score(N_test, y_test), 4))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.0946</code>, then <code>0.8806</code></p>
+  </div>
+
+  <p>Third out of forty-eight. Ahead of <code>pdays</code>. Ahead of the October column that you found by hand in Step 1 and watched the model rediscover in Step 4.</p>
+  <p>Third is this split, not a law. Over thirty different splits it lands between second and eleventh, and it never once falls out of the top quarter of the table. The position moves; the fact that a column made of nothing sits near the top does not.</p>
+  <p>The column is the row number. There is nothing in it. If you put that ranking in front of a manager, one of its top lines would be a lie, and you would have no idea.</p>
+
+  <h3>Why it happened, and it is not a bug</h3>
+  <p>Built-in importance is worked out while the tree is being built, on the training rows, and it counts how much each question tidied up the heap underneath it.</p>
+  <p>Now think about what the row number offers a tree. It has 3,390 different values in the training half, so there are 3,389 places to cut it. Most other columns offer far fewer: <code>month_oct</code> offers exactly one cut, because it is a one or a zero. The exception proves the rule, and it is worth knowing: <code>balance</code> has 1,927 different values, and it floats up this table too.</p>
+  <p>Give a tree three thousand places to cut and some of them will separate the training rows a little, by luck. The tree takes the best of those, and it looks like work done, and it is counted as work done.</p>
+
+  <div class="note">
+    <span class="lbl">The rule this gives you, and it is worth more than the demonstration</span>
+    <p>Built-in importance favours columns with many different values, whether or not those values mean anything.</p>
+    <p>So a customer number, an account reference, a postcode, a timestamp, a price to two decimal places: all of them will float up your ranking for no better reason than that they are finely divided. If the top of your table is an id column, one whose only job is to name a row rather than say anything about the person in it, that is not a discovery. It is this.</p>
+  </div>
+
+  <p>One more thing before you leave it. Give the same 48 columns to a tree with three questions instead of six.</p>
+
+<pre><code>shallow = DecisionTreeClassifier(max_depth=3, random_state=0)
+shallow.fit(N_train, y_train)
+
+shallow_weight = pd.Series(shallow.feature_importances_, index=N_train.columns)
+
+print(round(shallow_weight["row_number"], 4))
+print((shallow_weight &gt; 0).sum())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.0</code>, then <code>6</code></p>
+  </div>
+
+  <p>Exactly zero, tied at the bottom with 41 other columns. The row number was offered to this tree too, with the same three thousand places to cut, and it never got used.</p>
+  <p>This tree had no room to be fooled. It only had three questions and it spent them on the columns that were worth it.</p>
+  <p>Do not make that a promise, though. Run the same three questions on thirty different splits and the row number picks up a real number on seven of them, once as high as fourth. Three questions is thin protection, not armour. Depth does not only cost you honesty in the score, which is Step 3. It costs you honesty in the ranking too, and shallowness only makes it less likely.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 4</span><span class="beat">Run</span><span>25 min</span></div>
+    <h2>Ask the test rows instead</h2>
+  </div>
+
+  <p>There is a second way to ask which columns matter, and it is slower, better, and almost never the one people use.</p>
+  <p>Take the model you already trained. Take the 1,131 people it has never seen. Now pick one column and shuffle it, so that everybody has somebody else's value for that column and the column still looks perfectly normal. Score the model again.</p>
+  <p>If the score falls, the model was using that column for something real. If the score does not move, it was not.</p>
+
+  <div class="note">
+    <span class="lbl">Predict first, and this one is the point of the step</span>
+    <p>Same model, same 48 columns. Shuffle each column in turn, on the people the model has never seen.</p>
+    <p>Where does <code>row_number</code> come now? Write the position down before you run it.</p>
+  </div>
+
+<pre><code>shuffled = permutation_importance(deep, N_test, y_test,
+                                  n_repeats=10, random_state=0)
+
+honest = pd.Series(shuffled.importances_mean, index=N_test.columns)
+
+print(honest.sort_values(ascending=False).head(5).round(4).to_string())</code></pre>
+
+  <p><code>permutation_importance</code> does the shuffling for you, once per column. You hand it the trained model and the rows to test it on, and it hands back a result you read the numbers off. <code>n_repeats=10</code> shuffles each column ten times and averages, because one shuffle is one go, the way one split was one go in Step 4. <code>importances_mean</code> is the average drop in score for each column.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>poutcome_success      0.0134
+month_oct             0.0068
+day                   0.0035
+housing               0.0020
+education_tertiary    0.0015</code></pre>
+  </div>
+
+<pre><code>print(round(honest["row_number"], 4))
+
+order = honest.sort_values(ascending=False)
+print(list(order.index).index("row_number") + 1)</code></pre>
+
+  <p>The second line finds where in the sorted list that name sits and counts from 1, because you predicted a position and the ranking prints numbers.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>-0.0019</code>, then <code>47</code></p>
+  </div>
+
+  <p>Below zero means the model got <strong>better</strong> when that column was scrambled. Which makes sense: everything the tree learned from the row number was fitted to the training people and was noise for everybody else, so wrecking it helped.</p>
+  <p>Two rankings. Same model, same columns, same afternoon. One puts the row number third and one puts it forty-seventh.</p>
+
+  <div class="note">
+    <span class="lbl">Which is right, and why the answer is not "the second one"</span>
+    <p>Both are correct answers to their own question.</p>
+    <p>The first asks: <strong>how much did this column shape the model I built?</strong> The row number shaped it a lot. That is true, and it is why the model is worse than it looks.</p>
+    <p>The second asks: <strong>how much does this model lose when this column is scrambled, on people I have not met?</strong> Nothing at all. Also true, and it is much closer to the question you were actually asking.</p>
+    <p>Closer, not the same. It is what scrambling costs <em>the model you have</em>. It is not what you would lose by dropping the column and training again, and Part 5 is about the gap between those two.</p>
+    <p>Notice how much smaller the second set of numbers is. The best column in the table costs 0.0134 when it is scrambled, which is just over one point of score. Built-in importance is a share of one and always adds to 1; permutation importance is a real amount of score, and real amounts are usually small. Never compare a number from one table with a number from the other.</p>
+  </div>
+
+  <h3>The cost, and the catch</h3>
+  <p>Permutation importance re-scores the model once per column per repeat. That is 48 columns times 10 repeats, and it took a moment. On a big model with a thousand columns you would feel it.</p>
+  <p>And it has a real weakness, which the next part is about: shuffle one of two columns that say the same thing, and the model just reads the other one, so both look worthless.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 5</span><span class="beat">Investigate</span><span>25 min</span></div>
+    <h2>Zero does not mean useless</h2>
+  </div>
+
+  <p>Step 5 found something you can use here. Four columns in this file say the same thing about the same 816 people: <code>pdays</code>, <code>previous</code>, <code>poutcome_unknown</code>, and the <code>contacted_before</code> flag you built. They are redundant, in the Part 1 sense.</p>
+  <p>Put the flag back and ask the ranking about all four.</p>
+
+<pre><code>dup = ready.copy()
+dup["contacted_before"] = (df["pdays"] != -1).astype(int)
+
+D_train, D_test, y_train, y_test = train_test_split(
+    dup, y, test_size=0.25, random_state=0)
+
+twin = DecisionTreeClassifier(max_depth=6, random_state=0)
+twin.fit(D_train, y_train)
+
+twin_weight = pd.Series(twin.feature_importances_, index=D_train.columns)
+
+print(twin_weight[["pdays", "previous",
+                   "poutcome_unknown", "contacted_before"]].round(4).to_string())</code></pre>
+
+  <p>Handing a list of names inside the square brackets picks out those rows of the ranking, in that order.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>pdays               0.1148
+previous            0.0000
+poutcome_unknown    0.0000
+contacted_before    0.0000</code></pre>
+  </div>
+
+  <p>One column takes everything and three take nothing.</p>
+  <p>There is nothing to choose between them. The tree met <code>pdays</code> first, split on it, and by the time it looked at the other three there was nothing left for them to explain. A ranking cannot show you a tie, so it shows you a landslide.</p>
+
+  <p>Watch what happens when the winner leaves.</p>
+
+<pre><code>gone = dup.drop(columns=["pdays"])
+
+G_train, G_test, y_train, y_test = train_test_split(
+    gone, y, test_size=0.25, random_state=0)
+
+without = DecisionTreeClassifier(max_depth=6, random_state=0)
+without.fit(G_train, y_train)
+
+without_weight = pd.Series(without.feature_importances_, index=G_train.columns)
+
+print(without_weight[["previous", "poutcome_unknown",
+                      "contacted_before"]].round(4).to_string())
+print(round(twin.score(D_test, y_test), 4))
+print(round(without.score(G_test, y_test), 4))</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>previous            0.0183
+poutcome_unknown    0.0000
+contacted_before    0.0000</code></pre>
+    <p>then <code>0.8859</code>, then <code>0.8842</code></p>
+  </div>
+
+  <p><code>previous</code> was worth zero and is now worth something. It did not change. The redundant column that beat it left.</p>
+  <p>And the score barely moved, because the information never went anywhere. You deleted the column that took 11 percent of the credit and lost less than two thousandths of a point.</p>
+
+  <p>That was one split, and you know from Step 4 what one split is worth. Here is the same question asked thirty times.</p>
+
+<pre><code>with_it, without_it = [], []
+
+for seed in range(30):
+    a, b, c, d = train_test_split(dup, y, test_size=0.25, random_state=seed)
+    tree = DecisionTreeClassifier(max_depth=6, random_state=0).fit(a, c)
+    with_it.append(tree.score(b, d))
+
+    a, b, c, d = train_test_split(gone, y, test_size=0.25, random_state=seed)
+    tree = DecisionTreeClassifier(max_depth=6, random_state=0).fit(a, c)
+    without_it.append(tree.score(b, d))
+
+print(round(sum(with_it) / 30, 4))
+print(round(sum(without_it) / 30, 4))</code></pre>
+
+  <p>Both splits use the same <code>seed</code> each time round, so the two models are always being asked about the same people. That is the only fair way to compare them.</p>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.8844</code>, then <code>0.8845</code></p>
+  </div>
+
+  <p>Averaged over thirty different sets of people, the table without <code>pdays</code> is very slightly <em>ahead</em>. Not meaningfully ahead: a ten-thousandth of a point is nothing. But the column that took 11 percent of the ranking is worth, as far as anyone can measure, exactly nothing at all.</p>
+  <p>This is the loop you will need in Part 7, and it is the only tool on this page that answers the question people think a ranking answers.</p>
+
+  <div class="note">
+    <span class="lbl">The two mistakes this stops you making</span>
+    <p><strong>Deleting a zero.</strong> "It scored zero, so I dropped it" is how people delete the backup for a column they are about to lose. If your top column is one day recorded differently, or stops arriving, the zeros are what you have left.</p>
+    <p><strong>Believing a landslide.</strong> A column at the top with three twins underneath it is not four times as important as anything. It won a race by arriving first.</p>
+    <p>The fix is the loop you just ran: take the column out, run thirty splits, and see what actually happens to the score. It is slower than reading a ranking, and it is the only one of the three that answers the question you meant.</p>
+    <p>One warning about it, so you do not swing too far the other way. A column can be redundant, cost nothing to delete, and still be related to the answer. The score not moving tells you the <em>model</em> does not need it. It does not tell you the column has nothing to do with anything.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 6</span><span class="beat">Predict</span><span class="beat">Run</span><span>20 min</span></div>
+    <h2>The column both rankings love</h2>
+  </div>
+
+  <p>One last one, and it is the reason this step cannot be the last word.</p>
+  <p>Put <code>duration</code> back in. You met it in Step 3: the length of the phone call, which does not exist until the call has happened.</p>
+
+  <div class="note">
+    <span class="lbl">Predict first. Two positions.</span>
+    <p>Where does <code>duration</code> come in the built-in ranking, and where in the permutation ranking?</p>
+    <p>You know it is leakage. The question is whether either ranking knows.</p>
+  </div>
+
+<pre><code>leaky = ready.copy()
+leaky["duration"] = df["duration"]
+
+L_train, L_test, y_train, y_test = train_test_split(
+    leaky, y, test_size=0.25, random_state=0)
+
+cheat = DecisionTreeClassifier(max_depth=6, random_state=0)
+cheat.fit(L_train, y_train)
+
+print(round(cheat.score(L_test, y_test), 4))
+
+built_in = pd.Series(cheat.feature_importances_, index=L_train.columns)
+print(built_in.sort_values(ascending=False).head(3).round(4).to_string())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+    <p><code>0.9036</code>, then</p>
+<pre class="mini"><code>duration            0.4587
+poutcome_success    0.1816
+age                 0.0740</code></pre>
+  </div>
+
+<pre><code>shuffled_leaky = permutation_importance(cheat, L_test, y_test,
+                                        n_repeats=10, random_state=0)
+
+honest_leaky = pd.Series(shuffled_leaky.importances_mean, index=L_test.columns)
+print(honest_leaky.sort_values(ascending=False).head(3).round(4).to_string())</code></pre>
+
+  <div class="see">
+    <span class="lbl">You should see</span>
+<pre class="mini"><code>duration            0.0580
+poutcome_success    0.0213
+contact_cellular    0.0118</code></pre>
+  </div>
+
+  <p>Top of both. By a distance, in both. Nearly half of the built-in table, and getting on for three times the next column in the permutation table.</p>
+  <p>The score is 0.9036, as high as anything this course has produced. Step 3 got a number just like it, in the same way. Every check you have agrees this is the best column you own.</p>
+
+  <div class="note">
+    <span class="lbl">This is the sentence to take out of the step</span>
+    <p>Permutation importance did not catch it, and it never will, because <code>duration</code> genuinely does predict the answer on rows the model has never seen. Every one of those rows is a call that already happened.</p>
+    <p>A ranking measures how well a column predicts. Leakage is a column that predicts well and will not be there. No amount of measuring the first thing will ever tell you about the second.</p>
+    <p>The only thing that catches it is the Part 0 question, asked by a person: <strong>would I have this, for somebody I am about to choose, at the moment I have to choose?</strong></p>
+    <p>Which gives you what a ranking is actually for. <strong>The ranking is not the check. The ranking is the shortlist.</strong> Every column near the top of it gets that question asked out loud, and the higher it is, the harder you ask.</p>
+  </div>
+
+  <p>So you can answer the question after all, when somebody asks which columns matter most in your model. Not with the built-in table, and not with a shrug. You say which of the two rankings you are quoting, what its numbers mean, and which of the columns near the top you checked by hand and how. That answer is three sentences long and you now have all three.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 7</span><span class="beat">Make</span><span>60 min</span><span>No answer given</span></div>
+    <h2>Your own table</h2>
+  </div>
+
+  <p>No code here and no answer at the end. Your own table, the one you signed up in Step 0 and have carried through five steps. Give it a sitting of its own; it is the longest part in the step.</p>
+
+  <div class="note">
+    <span class="lbl">Use new names</span>
+    <p><code>mine</code>, not <code>df</code>. <code>my_weight</code>, not <code>weight</code>. If you reuse the names above, the cells you already ran will still work and print a ranking of the wrong table.</p>
+  </div>
+
+  <h3>The brief</h3>
+  <p>Produce one importance table for your own model that you would be willing to show somebody, and delete one column with the reason written next to it.</p>
+
+  <h3>It is done when</h3>
+  <ul>
+    <li>You have both rankings for your own model, built-in and permutation, side by side in your README, top ten of each.</li>
+    <li>Before you look at either ranking, you have written the list of every column in your table with more than about twenty different values, and said which of them you would expect to float up for the wrong reason. That list goes in the README too, or you will not bother writing it.</li>
+    <li>You have asked the Part 0 question of your top five columns, in writing, one line each. Not the top one. The top five.</li>
+    <li><strong>You have deleted one column</strong> and written the reason beside it. It can be a leak, a column made redundant by another, or a column that costs nothing to lose. It cannot be "it scored zero". If nothing in your table deserves to go, write that instead and say what you checked; honestly reached, that is the same answer and it counts.</li>
+    <li>You have run the Part 5 loop on your own table, thirty splits with that column and thirty without, and written both averages down. Copy the loop from Part 5 and change the two table names.</li>
+    <li>If a column is in the top five of one of your rankings and not the other, that column gets a paragraph of its own.</li>
+  </ul>
+
+  <div class="iff">
+    <span class="lbl">If your table has an id column in it</span>
+    <p>Go and look at where it comes in the built-in ranking before you drop it. This is the single most common version of Part 3 in real work, and seeing it happen on your own data is worth more than reading about it here.</p>
+    <p>Then drop it. An id is a name, not a fact about anybody.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If permutation importance takes too long to run</span>
+    <p>Drop <code>n_repeats</code> to 3 and say in your README that you did. Fewer repeats means a noisier answer, and the honest thing is to say which you took rather than to quote it as if it were the ten.</p>
+  </div>
+
+  <h3>Working alone</h3>
+  <p>You are the person who knows your subject. Put the README away, and tomorrow read your top five out loud, in order, before you look at the numbers again. You are listening for your own surprise: "that one is at the top?" is the beginning of finding either a leak or something real that nobody had noticed.</p>
+
+  <h3>If you have somebody to ask</h3>
+  <p>Read the same five to them, in order, without saying what the numbers are. Their surprise is worth more than yours, because they do not know what the model did and you do.</p>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 8</span><span class="beat">Ship</span><span>15 min</span></div>
+    <h2>Write it up</h2>
+  </div>
+
+  <p>Add to the README you started in Step 0.</p>
+  <ul>
+    <li>Where the row number came in both rankings, and one line on why the two differ.</li>
+    <li>Your own two rankings, top ten of each.</li>
+    <li>Your five Part 0 questions and their answers.</li>
+    <li>The column you deleted and the reason, and what thirty splits said about deleting it.</li>
+    <li>One line on what an importance table can never tell you.</li>
+    <li><strong>The three sentences you would say</strong> if somebody asked which columns matter most in your model: which ranking you are quoting, what its numbers mean, and the column near the top you checked by hand and what you found. Write them as you would say them out loud.</li>
+  </ul>
+
+  <div class="note">
+    <span class="lbl">Then say it to somebody</span>
+    <p>Find a person who does not code. Tell them you added a column of row numbers to a model and it came third out of forty-eight.</p>
+    <p>If they laugh, they have understood it. That reaction is the correct one, and most people who read importance tables for a living have never had it.</p>
+    <p>If they do not laugh, tell them the column was 0, 1, 2, 3 counting down the page and nothing else, and try again.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Part 9</span><span class="beat">Check</span><span>15 min</span></div>
+    <h2>Check yourself</h2>
+  </div>
+
+  <p>Six questions. Answer them in writing before you open the answers.</p>
+  <p>One counts more than the other five. You can get five right and still not pass this step.</p>
+
+  <ol class="qs">
+    <li>Built-in importance put the row number third. Permutation importance put it forty-seventh. Which one was wrong, and what was the other one measuring?</li>
+    <li>Your six columns at depth 3 became 47 columns at no depth limit. What changed, and what did not?</li>
+    <li>Three columns scored exactly zero and none of them was useless. Explain the zero.</li>
+    <li class="marked">
+      <p>A colleague is predicting which customers will cancel their subscription. She shows you the built-in importance table from a tree eight questions deep. Three lines matter.</p>
+      <ol>
+        <li>Top of the table, taking a third of the total: <code>customer_id</code>.</li>
+        <li>Second: <code>days_since_last_login</code>, which her system records as of the day she pulled the data.</li>
+        <li>Bottom, at exactly 0.0000: <code>plan_type</code>. She says this proves the plan somebody is on has nothing to do with whether they cancel.</li>
+      </ol>
+      <p><strong>Take the three in turn. Say what is happening in each case and what you would do about it.</strong> One of them is not a discovery at all, one might be a leak and you cannot tell from the table, and one conclusion does not follow.</p>
+    </li>
+    <li>Permutation importance gave the best column 0.0134 and built-in importance gave it 0.5974. Why can you not compare those two numbers?</li>
+    <li>Both rankings put <code>duration</code> first. Both were right. Why is that a problem, and what catches it?</li>
+  </ol>
+
+  <details>
+    <summary>Open the answers, once all six are written down</summary>
+    <ol>
+      <li>Neither was wrong. The first measured how much the column shaped the tree that was built, on the training rows, and it shaped it a lot. The second measured how much the column earns on people the model has never seen, and it earns nothing. You wanted the second, and the first is the one every model hands you for free.</li>
+      <li>The model changed. The columns did not. A deeper tree asks more questions, so more columns get used for something, so more of them have a number above zero. Importance is a fact about the model you built, and the deeper that model, the more of the ranking is fitted to your particular rows.</li>
+      <li>The tree met an equivalent column first and took the credit for both. By the time it looked at the other three there was nothing left to explain. Zero means "this told me nothing I did not already know", and when you delete the column that beat them, one of the zeros stops being a zero.</li>
+      <li>
+        <p><strong><code>customer_id</code> is not a discovery, it is Part 3.</strong> An id has as many different values as there are rows, so it offers the tree thousands of places to cut, and some of them separate the training rows by luck. Built-in importance counts that as work done. Drop the column, and if she wants proof first, run permutation importance and read the size of the number rather than its place in the list: it will be a few ten-thousandths either side of zero, which is nothing, even on a run where that still leaves it partway up a table of near-zeros.</p>
+        <p><strong><code>days_since_last_login</code> might be a leak and the table cannot tell her.</strong> If it is counted as of the day she pulled the data, then for somebody who cancelled three months ago it has been counting since they left, which is a fact about the cancellation. It would predict beautifully on held-back rows and be useless on a customer who is still here. The table will not catch it; the question will: at the moment she has to decide, for a customer still subscribed, what value would that column hold?</p>
+        <p><strong>The zero proves nothing about plan type.</strong> It proves the tree did not use that column, and one obvious reason is that something else in her table already says it: the price paid, the seat count, the date they joined. Take the plan out and run thirty splits. If the score does not move, what you have learned is that the model does not need the column, which is not what she said. To answer what she actually said, stop modelling and count: cancellation rate by plan, one line per plan, the way you did months in Step 1.</p>
+        <p>Mark yourself right only if you got all three, and only if the middle one is a <em>maybe</em> in your answer rather than a verdict. Certainty about the second one is the failure this question is looking for.</p>
+      </li>
+      <li>Because they are different kinds of number. Built-in importance is a share of the model's work and the whole table adds up to 1, so 0.5974 means "sixty percent of what this tree did". Permutation importance is an amount of score, so 0.0134 means "this model gets about one and a third points worse when that column is scrambled". One is a proportion of something, the other is a quantity of something else. And note what neither of them is: what you would lose by dropping the column and training again. Part 5 deleted a column worth 11 percent of the built-in table and the thirty-split average did not move.</li>
+      <li>Because a ranking measures how well a column predicts, and leakage is a column that predicts well and will not be there when you need it. <code>duration</code> is genuinely predictive on every row in the file, including the held-back ones, because every one of those calls already happened. Nothing you can compute will tell a leak apart from a genuinely brilliant column, because the two look identical in every table. What computation can do is hand you the shortlist: <code>duration</code> on its own predicts far better than any other column here, and a column that far ahead of the field is always worth an interrogation. The interrogation is a person's job, and the question is whether you would have that column for a person you are about to choose, at the moment you choose.</li>
+    </ol>
+  </details>
+
+  <div class="note">
+    <span class="lbl">If you got the marked one wrong</span>
+    <p>Go back to Part 6 and read the box about what a ranking measures, then re-read your own Part 0 list with the money on it.</p>
+    <p>Those three lines are the three importance-table conversations you will actually have, and the middle one is where this gets uncomfortable.</p>
+    <p>Then write it out again tomorrow, from memory, and go on. That counts.</p>
+  </div>
+</section>
+
+<section class="part">
+  <div class="part-head">
+    <div class="part-line"><span>Stretch</span><span>Optional</span><span>Harder</span></div>
+    <h2>If you want more</h2>
+  </div>
+
+  <div class="tier">
+    <h3><span>Bronze</span></h3>
+    <p>Run Part 3's noisy table at depth 1, 2, 3, 6 and with no limit, and write down where <code>row_number</code> comes each time and what its importance is.</p>
+    <p>It starts at nothing at depths 1 and 2 and ends at the top of the table. Write one line on what that curve means for the advice "use a deeper model, it will find more".</p>
+  </div>
+
+  <div class="tier">
+    <h3><span>Silver</span></h3>
+    <p>Do Part 4's permutation importance five times, with <code>random_state</code> set to 0, 1, 2, 3 and 4, and look at the top five each time.</p>
+    <p>The order will not be identical. Write down which columns hold their place and which move, then answer this: what would you have to do before quoting a ranking as if the order were a fact?</p>
+  </div>
+
+  <div class="tier">
+    <h3><span>Gold</span></h3>
+    <p>Take the six columns from Part 2's small tree and train a model on those six alone. Score it over thirty splits and compare it with the 47-column model at the same depth. Then do the same with the six columns from the <em>bottom</em> of the permutation ranking.</p>
+    <p>The top six will beat the full table and the bottom six will not, which is the opposite of a cautionary tale. So write the honest version instead: say what that result does and does not license you to conclude, and then answer this one question. What would have happened to it if <code>row_number</code> had been one of the six at the top?</p>
+  </div>
+</section>
+
+<div class="exit">
+  <h2>Before you move on</h2>
+  <p>All six, or it is a not yet.</p>
+  <dl>
+    <dt>The thing you built.</dt>
+    <dd>Both rankings for your own model, top ten of each, side by side in your README.</dd>
+    <dt>The question, asked five times.</dt>
+    <dd>Your top five columns, each with one written line saying whether you would have it at the moment you need the answer.</dd>
+    <dt>The deletion.</dt>
+    <dd>One column gone, the reason beside it, and what thirty splits said about losing it. The reason cannot be that it scored zero.</dd>
+    <dt>The answer you could give out loud.</dt>
+    <dd>Three sentences in your README for "which columns matter most in your model": the ranking you would quote, what its numbers mean, and the column you checked by hand.</dd>
+    <dt>Check yourself.</dt>
+    <dd>Five of six right, including the marked one about the three lines of the table.</dd>
+    <dt>The build log.</dt>
+    <dd>One thing that surprised you, and one prediction you wrote down that turned out wrong. Parts 3, 4 and 6 all asked you to predict a position.</dd>
+    <dt>It still runs.</dt>
+    <dd>Kernel, then Restart Kernel and Run All Cells. Nothing should turn red.</dd>
+  </dl>
+  <p>Keep your two rankings. Step 7 asks the question underneath all of them: what is a score actually measuring, who pays when it is wrong, and why accuracy has been the wrong number since Step 1.</p>
+</div>
+
+<div class="onward"><a class="prev" href="../band-05/band-05.html">Step 5</a><span class="soon">Step 7 is being built. It is the one where accuracy finally runs out, and you learn what to say when somebody asks how good your model is.</span></div>
+
+</div>
+
+<!--progress-->
+<style>
+  .rail{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ground);
+    border-bottom:1px solid var(--rule)}
+  .rail-bar{height:3px;background:var(--accent);width:0%;transition:width .12s linear}
+  .rail-in{max-width:720px;margin:0 auto;padding:7px 26px 8px;display:flex;gap:14px;
+    align-items:baseline;justify-content:space-between;font-family:var(--mono);
+    font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .rail-in b{color:var(--ink);font-weight:600;letter-spacing:.06em}
+  .rail-in .done{color:var(--accent);font-weight:600}
+  .rail.finished .rail-bar{background:var(--good)}
+  .rail.finished .done{color:var(--good)}
+  body{padding-top:34px}
+
+  .toc{border:1px solid var(--rule);border-radius:5px;background:var(--surface);
+    margin:30px 0 0;overflow:hidden}
+  .toc-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;
+    padding:13px 18px;border-bottom:1px solid var(--rule);background:var(--code-bg);
+    font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted)}
+  .toc-head b{color:var(--accent);font-weight:600}
+  .toc ol{list-style:none;margin:0;padding:0}
+  .toc li{display:grid;grid-template-columns:26px 1fr auto;gap:12px;align-items:baseline;
+    padding:10px 18px;border-top:1px solid var(--rule-soft);font-size:15.5px}
+  .toc li:first-child{border-top:none}
+  .toc li.here{background:var(--accent-soft)}
+  .toc input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;
+    align-self:center}
+  .toc a{color:var(--ink);text-decoration:none}
+  .toc a:hover{color:var(--accent)}
+  .toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+  .toc li.ticked a{color:var(--muted);text-decoration:line-through}
+  .toc .lab{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .toc.plain li{grid-template-columns:1fr auto}
+
+  .nextpart{display:block;margin:30px 0 0;padding:13px 0 0;border-top:1px solid var(--rule-soft);
+    font-family:var(--display);font-weight:600;font-size:15px;color:var(--accent);
+    text-decoration:none}
+  .nextpart:hover{opacity:.75}
+  .nextpart span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted);display:block;font-weight:500;margin-bottom:2px}
+  @media (max-width:600px){ .rail-in{padding:7px 18px 8px} .rail-in .wide{display:none} }
+</style>
+<script>
+(function () {
+  var TICKS = true;
+
+  // Browsers block storage for pages opened straight off the disk, and in some
+  // private windows. Ticks that silently forget are worse than no ticks, so the
+  // boxes are only offered where they will actually be remembered.
+  var CAN_STORE = (function () {
+    // A page opened straight off the disk gets its own throwaway origin in some
+    // browsers: setItem succeeds and the value is gone by the next load. The
+    // probe below cannot tell the difference, so rule that case out by name.
+    if (location.protocol === "file:") return false;
+    try {
+      localStorage.setItem("ladder:probe", "1");
+      localStorage.removeItem("ladder:probe");
+      return true;
+    } catch (e) { return false; }
+  })();
+
+  function store(key, value) {
+    if (!CAN_STORE) return;
+    try { if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value); }
+    catch (e) { /* nothing to do; the page still works */ }
+  }
+  function read(key) {
+    if (!CAN_STORE) return null;
+    try { return localStorage.getItem(key); } catch (e) { return null; }
+  }
+
+  var parts = [].slice.call(document.querySelectorAll("section.part"))
+    .filter(function (s) { return s.querySelector(".part-head h2"); });
+  var exit = document.querySelector(".exit");
+  if (exit) parts.push(exit);
+  if (parts.length < 3) return;
+
+  var key = "ladder:" + location.pathname + ":";
+  var wrap = document.querySelector(".wrap");
+  var mast = document.querySelector(".mast");
+  if (!wrap || !mast) return;
+
+  // the bar across the top
+  var rail = document.createElement("div");
+  rail.className = "rail";
+  rail.innerHTML = '<div class="rail-bar"></div><div class="rail-in">' +
+    '<span class="where">&nbsp;</span><span class="done wide"></span></div>';
+  document.body.insertBefore(rail, document.body.firstChild);
+  var bar = rail.querySelector(".rail-bar");
+  var where = rail.querySelector(".where");
+  var doneOut = rail.querySelector(".done");
+
+  // the contents panel
+  var toc = document.createElement("div");
+  toc.className = "toc" + (TICKS ? "" : " plain");
+  var list = document.createElement("ol");
+  var total = parts.length;
+
+  // "Part 4 of 10" must count the numbered parts, not every section on the page.
+  var numbered = parts.filter(function (part) {
+    var line = part.querySelector(".part-line span");
+    return line && /^Part \d+$/.test(line.textContent.trim());
+  }).length;
+
+  parts.forEach(function (part, i) {
+    if (!part.id) part.id = "part-" + i;
+    var head = part.querySelector(".part-head h2") || part.querySelector("h2");
+    var line = part.querySelector(".part-line span");
+    var label = line ? line.textContent.trim() : (part === exit ? "Finish" : "");
+    if (/^Part \d+$/.test(label)) {
+      label = label + " of " + numbered;
+      line.textContent = label;
+    }
+
+    var li = document.createElement("li");
+    var box = "";
+    if (TICKS && CAN_STORE) {
+      box = '<input type="checkbox" aria-label="Mark this part done" data-i="' + i + '">';
+    }
+    li.innerHTML = box + '<a href="#' + part.id + '">' +
+      (head ? head.textContent.trim() : "Section") + '</a>' +
+      '<span class="lab">' + label + '</span>';
+    list.appendChild(li);
+  });
+
+  if (TICKS && !CAN_STORE) toc.className += " plain";
+  toc.innerHTML = '<div class="toc-head"><span>' +
+    (TICKS ? "What is in this step" : "What is on this page") +
+    '</span><b class="count"></b></div>';
+  toc.appendChild(list);
+  mast.insertAdjacentElement("afterend", toc);
+
+  var rows = [].slice.call(list.children);
+  var count = toc.querySelector(".count");
+
+  function paint() {
+    var done = 0;
+    rows.forEach(function (row, i) {
+      var on = TICKS && read(key + i) === "1";
+      row.classList.toggle("ticked", !!on);
+      var box = row.querySelector("input");
+      if (box) box.checked = !!on;
+      if (on) done++;
+    });
+    if (TICKS && CAN_STORE) {
+      count.textContent = done + " of " + total + " ticked";
+      doneOut.textContent = done + " of " + total + " ticked";
+      rail.classList.toggle("finished", done === total);
+      if (done === total) doneOut.textContent = "All parts ticked";
+    } else if (TICKS) {
+      count.textContent = total + " parts";
+      doneOut.textContent = "Open on the web to tick parts off";
+    } else {
+      count.textContent = total + " sections";
+    }
+  }
+
+  list.addEventListener("change", function (e) {
+    var box = e.target.closest("input[type=checkbox]");
+    if (!box) return;
+    store(key + box.dataset.i, box.checked ? "1" : null);
+    paint();
+  });
+
+  // a pointer at the foot of each part
+  parts.forEach(function (part, i) {
+    if (i + 1 >= parts.length) return;
+    var next = parts[i + 1];
+    var head = next.querySelector(".part-head h2") || next.querySelector("h2");
+    if (!head) return;
+    var a = document.createElement("a");
+    a.className = "nextpart";
+    a.href = "#" + next.id;
+    a.innerHTML = "<span>Next</span>" + head.textContent.trim();
+    part.appendChild(a);
+  });
+
+  function onScroll() {
+    var top = window.scrollY || document.documentElement.scrollTop;
+    var height = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.width = (height > 0 ? Math.min(100, (top / height) * 100) : 0) + "%";
+    var current = 0;
+    parts.forEach(function (part, i) {
+      if (part.getBoundingClientRect().top <= 80) current = i;
+    });
+    rows.forEach(function (row, i) { row.classList.toggle("here", i === current); });
+    var lab = rows[current].querySelector(".lab").textContent;
+    var name = rows[current].querySelector("a").textContent;
+    where.innerHTML = "<b>" + (lab ? lab + " &middot; " : "") + name + "</b>";
+  }
+
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  paint();
+  onScroll();
+})();
+</script>
+<!--/progress-->

@@ -36,6 +36,12 @@ WORDS = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four",
          "14": "fourteen", "15": "fifteen", "16": "sixteen",
          "17": "seventeen", "18": "eighteen", "19": "nineteen", "20": "twenty"}
 
+# Positions in a ranking are written as ordinals in the prose, so a claim about
+# a position has to be spelled the way the page spells it.
+ORDINALS = {2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth",
+            7: "seventh", 8: "eighth", 9: "ninth", 10: "tenth",
+            11: "eleventh", 12: "twelfth"}
+
 df = pd.read_csv(DATA, sep=";")
 truth = df["y"] == "yes"
 lazy = pd.Series(False, index=df.index)
@@ -529,6 +535,135 @@ def band_05():
     }
 
 
+def band_06():
+    """Step 6 is a step about numbers that lie, so every number in it is
+    computed here. The two rankings are the whole point: the built-in one is
+    read off the fitted tree, the permutation one is measured on the test rows,
+    and the row number's place in each is the claim the step lives or dies on."""
+    from sklearn.inspection import permutation_importance
+    from sklearn.model_selection import train_test_split
+    from sklearn.tree import DecisionTreeClassifier
+
+    yy = truth.astype(int)
+    plain = ["age", "balance", "day", "campaign", "pdays", "previous"]
+    many = ["job", "marital", "education", "contact", "month", "poutcome"]
+    ready = df[plain].copy()
+    for name in ["default", "housing", "loan"]:
+        ready[name] = (df[name] == "yes").astype(int)
+    ready = pd.concat([ready, pd.get_dummies(df[many], dtype=int)], axis=1)
+
+    X_train, X_test, y_train, y_test = train_test_split(
+        ready, yy, test_size=0.25, random_state=0)
+
+    small = DecisionTreeClassifier(max_depth=3, random_state=0).fit(X_train, y_train)
+    weight = pd.Series(small.feature_importances_, index=ready.columns)
+    used = int((weight > 0).sum())
+
+    big = DecisionTreeClassifier(random_state=0).fit(X_train, y_train)
+    big_used = int((pd.Series(big.feature_importances_, index=ready.columns) > 0).sum())
+
+    noisy = ready.copy()
+    noisy["row_number"] = range(len(noisy))
+    N_train, N_test, y_train, y_test = train_test_split(
+        noisy, yy, test_size=0.25, random_state=0)
+
+    deep = DecisionTreeClassifier(max_depth=6, random_state=0).fit(N_train, y_train)
+    deep_weight = pd.Series(deep.feature_importances_, index=noisy.columns)
+
+    shallow = DecisionTreeClassifier(max_depth=3, random_state=0).fit(N_train, y_train)
+    shallow_weight = pd.Series(shallow.feature_importances_, index=noisy.columns)
+    # row_number is one of the zeros, so the page counts the others.
+    other_zeros = int((shallow_weight == 0).sum()) - 1
+
+    shuffled = permutation_importance(deep, N_test, y_test,
+                                      n_repeats=10, random_state=0)
+    honest = pd.Series(shuffled.importances_mean, index=noisy.columns)
+
+    dup = ready.copy()
+    dup["contacted_before"] = called_before.astype(int)
+    D_train, D_test, dy_train, dy_test = train_test_split(
+        dup, yy, test_size=0.25, random_state=0)
+    twin = DecisionTreeClassifier(max_depth=6, random_state=0).fit(D_train, dy_train)
+    twin_weight = pd.Series(twin.feature_importances_, index=dup.columns)
+
+    without = DecisionTreeClassifier(max_depth=6, random_state=0).fit(
+        D_train.drop(columns=["pdays"]), dy_train)
+    without_pdays = without.score(D_test.drop(columns=["pdays"]), dy_test)
+
+    # Part 5 now runs the thirty-split loop on the page, because Part 7 asks the
+    # learner to run it on their own table and it lived only in Step 5 before.
+    gone = dup.drop(columns=["pdays"])
+    with_it, without_it = [], []
+    for seed in range(30):
+        a, b, c, d = train_test_split(dup, yy, test_size=0.25, random_state=seed)
+        with_it.append(DecisionTreeClassifier(max_depth=6, random_state=0)
+                       .fit(a, c).score(b, d))
+        a, b, c, d = train_test_split(gone, yy, test_size=0.25, random_state=seed)
+        without_it.append(DecisionTreeClassifier(max_depth=6, random_state=0)
+                          .fit(a, c).score(b, d))
+
+    # The row number's rank over thirty splits. The page used to state "third"
+    # as if it were a law; it is the median of nothing and moves between these.
+    ranks = []
+    shallow_hits = []
+    for seed in range(30):
+        a, b, c, d = train_test_split(noisy, yy, test_size=0.25, random_state=seed)
+        six = DecisionTreeClassifier(max_depth=6, random_state=0).fit(a, c)
+        order = pd.Series(six.feature_importances_, index=a.columns).sort_values(ascending=False)
+        ranks.append(list(order.index).index("row_number") + 1)
+        three = DecisionTreeClassifier(max_depth=3, random_state=0).fit(a, c)
+        w3 = pd.Series(three.feature_importances_, index=a.columns)
+        if w3["row_number"] > 0:
+            shallow_hits.append(list(w3.sort_values(ascending=False)
+                                     .index).index("row_number") + 1)
+
+    leaky = ready.copy()
+    leaky["duration"] = df["duration"]
+    L_train, L_test, ly_train, ly_test = train_test_split(
+        leaky, yy, test_size=0.25, random_state=0)
+    cheat = DecisionTreeClassifier(max_depth=6, random_state=0).fit(L_train, ly_train)
+
+    return {
+        "the last row number": f"{len(df) - 1:,}",
+        "columns once the row number is in": str(noisy.shape[1]),
+        "columns the small tree used":
+            f"{WORDS[str(used)]} of the {ready.shape[1]}",
+        "every column, once depth is unlimited": f"from {used} to {big_used}",
+        "what the unlimited tree scores": f"{big.score(X_test, y_test):.4f}",
+        "the say-no bar it falls under": f"{(y_test == 0).mean():.3f}",
+        "the biggest share in the small tree":
+            f"{weight.max() * 100:.0f} percent",
+        "distinct row numbers in the training half": f"{N_train.shape[0]:,}",
+        "places to cut them": f"{N_train.shape[0] - 1:,}",
+        "people the model never saw": f"{N_test.shape[0]:,}",
+        "the row number's built-in importance":
+            f"{deep_weight['row_number']:.4f}",
+        "and the score that came with it":
+            f"{deep.score(N_test, y_test):.4f}",
+        "the row number at three questions, and the other zeros":
+            str(other_zeros),
+        "the best column's permutation importance":
+            f"{honest.max():.4f}",
+        "the two scores, with pdays and without":
+            f"{twin.score(D_test, dy_test):.4f}, then {without_pdays:.4f}",
+        "the share pdays takes from its three twins":
+            f"{twin_weight['pdays'] * 100:.0f} percent",
+        "people the four twin columns describe": str(int(called_before.sum())),
+        "what duration buys, and it is leakage":
+            f"{cheat.score(L_test, ly_test):.4f}",
+        "thirty splits, with pdays and without":
+            f"{sum(with_it) / 30:.4f}, then {sum(without_it) / 30:.4f}",
+        "where the row number lands over thirty splits":
+            f"between {ORDINALS[min(ranks)]} and {ORDINALS[max(ranks)]}",
+        "splits where three questions are fooled too":
+            f"{WORDS[str(len(shallow_hits))]} of them",
+        "and the best it does there":
+            f"as high as {ORDINALS[min(shallow_hits)]}",
+        "distinct balances beside the row number's":
+            f"{N_train['balance'].nunique():,}",
+    }
+
+
 def home():
     """The home page makes numeric promises too. Guard them the same way."""
     return {
@@ -542,19 +677,35 @@ def home():
         # and that score is the whole reason to click on it. It said 0.99 and
         # 0.61 for weeks. Neither had ever been produced by any code.
         "step 3's collapse, as the ladder promises it": band_03()["big tree, both scores"].split(", then ")[1],
-        "steps built so far": "6 of 27",
+        "steps built so far": "7 of 27",
         # The trust panel prints how many numbers this checker guards. That
         # figure said 89 for two steps after it stopped being true, on the one
         # page whose whole claim is that its numbers are not remembered.
         "numbers this checker guards": str(
-            sum(len(f()) for f in (band_00, band_01, band_02, band_03, band_04, band_05))),
+            sum(len(f()) for f in (band_00, band_01, band_02, band_03, band_04,
+                                   band_05, band_06))),
     }
 
 
 BANDS = {"band-00": band_00, "band-01": band_01, "band-02": band_02,
          "band-03": band_03, "band-04": band_04,
-         "band-05": band_05}
+         "band-05": band_05, "band-06": band_06}
 PAGES = {"index.html": home}
+
+
+def appears(value, hay):
+    """Is the claim in the page as a whole number, rather than as part of one?
+
+    Plain substring matching passed a claim of 0.885 because the page happened
+    to say 0.8859 four hundred lines away. The claim was wrong, the page was
+    right, and the checker said fine. So a claim that starts or ends in a digit
+    has to start and end where the number in the page does."""
+    pattern = re.escape(value)
+    if value[:1].isdigit():
+        pattern = r"(?<![\d.])" + pattern
+    if value[-1:].isdigit():
+        pattern = pattern + r"(?![\d])"
+    return re.search(pattern, hay) is not None
 
 
 def check(name, claims, page=None):
@@ -586,7 +737,7 @@ def check(name, claims, page=None):
         # claim is guarded just as well either way.
         if value in WORDS:
             spellings.add(WORDS[value])
-        found = any(v in prose or v in text for v in spellings)
+        found = any(appears(v, prose) or appears(v, text) for v in spellings)
         print(f"  [{'ok  ' if found else 'FAIL'}] {label:<28} {value:>22}"
               f"{'' if found else '   not found in the prose'}")
         failed += not found

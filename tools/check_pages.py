@@ -49,6 +49,7 @@ PAGES = sys.argv[1:] or [
     "bands/band-03/band-03.html",
     "bands/band-04/band-04.html",
     "bands/band-05/band-05.html",
+    "bands/band-06/band-06.html",
 ]
 
 # A runnable block is exactly <pre><code>. The expected-output block inside a
@@ -84,12 +85,19 @@ def claimed(box):
     quote a number that the cell did not print. Step 2 says the cut "now reads
     1053750.00 instead of 10537.50", and only one of those two is on screen.
     Treating that as a promise would make the checker cry wolf, and a checker
-    that cries wolf gets switched off."""
+    that cries wolf gets switched off.
+
+    The two kinds are collected in document order, not minis first. A box that
+    says "0.9036, then" above a quoted table is claiming the score prints
+    before the table, and it does. Gathering all minis first would have made
+    that true box look like a lie, which is the same cry-wolf failure."""
     out = []
-    for mini in MINI.finditer(box):
-        out += numbers(html.unescape(mini.group("mini")))
-    for para in PARA.finditer(box):
-        body = para.group("p")
+    for m in sorted(list(MINI.finditer(box)) + list(PARA.finditer(box)),
+                    key=lambda m: m.start()):
+        if m.re is MINI:
+            out += numbers(html.unescape(m.group("mini")))
+            continue
+        body = m.group("p")
         bits = CODE_IN.findall(body)
         if not bits:
             continue

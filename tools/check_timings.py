@@ -25,7 +25,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 PAGES = ["setup.html", "bands/band-00/band-00.html", "bands/band-01/band-01.html",
          "bands/band-02/band-02.html", "bands/band-03/band-03.html", "bands/band-04/band-04.html",
-         "bands/band-05/band-05.html"]
+         "bands/band-05/band-05.html", "bands/band-06/band-06.html"]
 
 SLACK = 10   # minutes
 
@@ -74,7 +74,44 @@ def check(rel):
     return True
 
 
+WORDS = ("zero one two three four five six seven eight nine ten eleven twelve "
+         "thirteen fourteen fifteen sixteen seventeen eighteen nineteen twenty"
+         ).split()
+TENS = {20: "twenty", 30: "thirty", 40: "forty", 50: "fifty"}
+
+
+def spell(n):
+    if n <= 20:
+        return WORDS[n]
+    tens, ones = divmod(n, 10)
+    return TENS[tens * 10] + ("" if not ones else "-" + WORDS[ones])
+
+
+def home_total():
+    """The home page tells a beginner how many hours the finished steps are.
+
+    That figure said eighteen when six steps existed and twenty-one when the
+    steps added up to twenty-three. It is written by hand in three places and
+    edited in none of them, which is exactly the shape of a number that goes
+    quietly wrong. So it is computed here, from the same part timings the
+    headers are checked against, and the page has to say it."""
+    minutes = sum(int(n) for rel in PAGES if rel != "setup.html"
+                  for n in re.findall(r"<span>(\d+)\s*min</span>",
+                                      (ROOT / rel).read_text(encoding="utf-8")))
+    want = f"about {spell(round(minutes / 60))} hours"
+    page = (ROOT / "index.html").read_text(encoding="utf-8")
+    hits = page.count(want)
+    if hits:
+        print(f"  [ok  ] index.html{'':<24} says \"{want}\", in {hits} place(s)")
+        return True
+    print(f"  [FAIL] index.html does not say \"{want}\", which is what the "
+          f"finished steps add up to ({minutes} min)")
+    return False
+
+
 print("Does the top of each page describe the page underneath it?\n")
 ok = [check(p) for p in PAGES]
-print(f"\n{sum(ok)} of {len(ok)} headers tell the truth.")
+print()
+ok.append(home_total())
+print(f"\n{sum(ok)} of {len(ok)} claims about how long this takes are true.")
 sys.exit(0 if all(ok) else 1)

@@ -25,7 +25,7 @@ purpose and watching it fail.
 | 3 | Cheating, on purpose | built |
 | 4 | Getting the file into a usable shape | built |
 | 5 | Making columns that were not there | built |
-| 6 | Which columns are pulling their weight | question written |
+| 6 | Which columns are pulling their weight | built |
 | 7 | Marking it properly, and who pays | question written |
 | **Part two** | *The models themselves* | |
 | 8 | Predicting a number instead of a yes or no | question written |
@@ -186,8 +186,8 @@ Fourteen rounds of outside review, each hunting one defect class only, have
 found roughly 260 faults across the finished pages. These are the ones still
 open:
 
-0. **No step has been in front of a real beginner yet.** Six are built, about
-   twenty-one hours of material. This is the largest open risk in the project
+0. **No step has been in front of a real beginner yet.** Seven are built, about
+   twenty-six hours of material. This is the largest open risk in the project
    and no checker can close it.
 
 1. The GitHub URL in `setup.html` is a placeholder, so a learner cannot actually

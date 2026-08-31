@@ -969,9 +969,111 @@ time and then together.
     return cells_from_page("bands/band-05/band-05.html", notes) + tail
 
 
+def band_06():
+    notes = {
+        'import pandas as pd': """
+# Step 6 · Which columns are pulling their weight
+
+Run every cell from the top, in order. They are already written; you run them,
+you do not type them. The typing is in Part 7, on your own table.
+
+**Before the first cell.** Part 0 asked you to split a hundred pounds between
+five clues about a coat shopper, and then to cross out the ones you would not
+have on Friday morning. Copy your five numbers here, with the crossed-out one
+marked, because Part 6 comes back to them.
+
+> My five clues and what I paid:
+
+## The table, and one new import
+
+Step 4's table and Step 3's split in one cell. The last import is for Part 4.
+""",
+        'small = DecisionTreeClassifier(max_depth=3': """
+## Ask the model what it leaned on
+
+The tree from Step 4, and the ranking it hands you for free.
+""",
+        'big = DecisionTreeClassifier(random_state=0)': """
+Now the same thing with no limit on the depth. Watch the count of columns with
+a number above zero, and watch the score.
+""",
+        'noisy = ready.copy()': """
+## A column that cannot mean anything
+
+**Predict first.** 48 columns, one of them nothing but the row number, and a
+tree six questions deep. Where does the row number come? Write a position from
+1 to 48 here before you run the cell.
+
+> My prediction:
+""",
+        'shallow = DecisionTreeClassifier(max_depth=3': """
+The same 48 columns, given to a tree with three questions instead of six.
+""",
+        'shuffled = permutation_importance(deep': """
+## Ask the test rows instead
+
+**Predict first.** Same model, same 48 columns, but each column shuffled in
+turn on the people the model has never seen. Where does `row_number` come now?
+
+> My second prediction:
+""",
+        'dup = ready.copy()': """
+## Zero does not mean useless
+
+The four columns that say the same thing about the same 816 people.
+""",
+        'gone = dup.drop': """
+Now take the winner out and ask the other three again.
+""",
+        'with_it, without_it = [], []': """
+The one thing that answers the question people think a ranking answers: take
+the column out and run thirty splits. This is the loop you copy into your own
+work at the bottom of this notebook.
+""",
+        'leaky = ready.copy()': """
+## The column both rankings love
+
+**Predict first. Two positions.** Where does `duration` come in the built-in
+ranking, and where in the permutation ranking? You know it is leakage; the
+question is whether either ranking does.
+
+> My two positions:
+""",
+    }
+    tail = [
+        md("""
+## Your own table
+
+New names. `mine`, not `df`. `my_weight`, not `weight`.
+
+Both rankings for your own model, the Part 0 question asked of your top five in
+writing, and one column deleted with the reason beside it. The reason cannot be
+that it scored zero.
+"""),
+        code("# mine = pd.read_csv(...)\n"),
+        code("# my columns with many different values, listed before I look at any ranking\n"),
+        code("# my built-in importance, top ten\n"),
+        code("# my permutation importance, top ten\n"),
+        md("""
+> The Part 0 question, asked of my top five columns, one line each:
+>
+> 1.
+> 2.
+> 3.
+> 4.
+> 5.
+"""),
+        code("# the column I am deleting, and thirty splits with and without it\n"),
+        md("""
+> What I deleted, why, and what thirty splits said about losing it:
+"""),
+    ]
+    return cells_from_page("bands/band-06/band-06.html", notes) + tail
+
+
 BANDS = {"band-00": band_00, "band-01": band_01, "band-02": band_02,
          "band-03": band_03, "band-04": band_04,
-         "band-05": band_05}
+         "band-05": band_05, "band-06": band_06}
 
 
 def build(name, make_cells):
