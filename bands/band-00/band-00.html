@@ -1,8 +1,3 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Step 0 · The Table Is Not the Truth</title>
 <link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
 <style>
@@ -30,10 +25,8 @@
     --code-bg:#1E2522;
   }
   *{box-sizing:border-box}
-  html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
   body{background:var(--ground);color:var(--ink);font-family:var(--body);
-    font-size:17.5px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased;
-    overflow-x:hidden;overflow-wrap:break-word}
+    font-size:17.5px;line-height:1.65;margin:0;-webkit-font-smoothing:antialiased}
   .wrap{max-width:700px;margin:0 auto;padding:0 26px 120px}
   .mast{padding:60px 0 30px;border-bottom:2px solid var(--ink)}
   .kicker{font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.16em;
@@ -58,10 +51,9 @@
   strong{font-weight:600}
 
   pre{background:var(--code-bg);border-radius:4px;padding:15px 17px;overflow-x:auto;
-    margin:16px 0;border:1px solid var(--rule-soft);max-width:100%;-webkit-overflow-scrolling:touch}
+    margin:16px 0;border:1px solid var(--rule-soft)}
   pre code{font-family:var(--mono);font-size:14px;line-height:1.6;color:var(--ink);background:none;padding:0}
-  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1.5px 5px;border-radius:3px;
-    overflow-wrap:anywhere}
+  code{font-family:var(--mono);font-size:.85em;background:var(--accent-soft);padding:1.5px 5px;border-radius:3px}
 
   .see,.iff,.note,.bug{border-radius:4px;padding:16px 18px;margin:18px 0;font-size:16.5px}
   .see{background:var(--good-soft);border-left:3px solid var(--good)}
@@ -116,25 +108,9 @@
   .end{margin-top:52px;border-top:2px solid var(--ink);padding-top:20px;
     font-family:var(--mono);font-size:12px;color:var(--muted)}
   @media (max-width:600px){
-    body{font-size:17px;line-height:1.7}
-    .wrap{padding:0 max(16px, env(safe-area-inset-left) + 8px) calc(80px + env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-right) + 8px)}
-    .mast{padding:40px 0 24px}
-    h1{font-size:clamp(28px,8vw,40px);line-height:1.12}
-    h2{font-size:clamp(22px,6.2vw,28px)}
-    .standfirst,.hero-sub{font-size:17.5px;line-height:1.55}
+    body{font-size:16.5px}.wrap{padding:0 18px 80px}
     .words dl{grid-template-columns:1fr;gap:2px}
     .words dt{padding-top:10px}
-    .exit{padding:18px 16px}
-    .exit h2{font-size:22px}
-    pre{padding:12px 13px}
-    pre code{font-size:13px}
-    .see,.iff,.note,.bug{padding:14px 14px;font-size:16px}
-    details{padding:14px 14px}
-    .meta{gap:8px 14px}
-    .grid{display:block;overflow-x:auto;-webkit-overflow-scrolling:touch}
-    .grid th,.grid td{padding:8px 8px}
-    .onward{flex-direction:column;align-items:flex-start;gap:16px}
-    .onward .next,.onward .soon{text-align:left;max-width:none}
   }
 </style>
 <style>
@@ -150,15 +126,9 @@
   .onward .next:hover{opacity:.75}
   .onward .soon{font-size:15px;color:var(--muted);text-align:right;max-width:380px}
   .onward a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
-  @media (max-width:600px){
-    .onward{flex-direction:column;align-items:flex-start;gap:16px}
-    .onward .next,.onward .soon{text-align:left;max-width:none}
-  }
 </style>
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap"></noscript>
 
-</head>
-<body>
 <div class="wrap">
 
 <header class="mast">
@@ -184,7 +154,7 @@
 
   <h3>What you actually do, in order</h3>
   <ol>
-    <li>Sort a pile of paper, away from the screen, and meet the trick this step is about.</li>
+    <li>Fill in a twelve-line form you cannot honestly answer, on paper, and make the fault this step is about with your own hand.</li>
     <li>Open a real table of 4,521 bank customers and count what is in it.</li>
     <li>Take an average, believe it, then find out it was nonsense.</li>
     <li>Ask the standard tool for finding missing values what is missing, on a table you already know has a hole in it, and read its answer carefully.</li>
@@ -206,61 +176,60 @@
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>Part 0</span><span class="beat">Unplug</span><span>15 min</span><span>Away from the screen</span></div>
-    <h2>Sort a pile of paper</h2>
+    <div class="part-line"><span>Part 0</span><span class="beat">Unplug</span><span>15 min</span><span>Pen and paper</span></div>
+    <h2>Fill in a form you cannot answer</h2>
   </div>
 
-  <p><strong>Read this whole part first.</strong> Then go and do it away from the laptop. Give it the fifteen minutes at the top of this part; it goes faster in the reading than in the doing.</p>
+  <p><strong>Read this whole part first.</strong> Then do it with a pen. The laptop stays open only so you can read the questions; everything you write goes on paper.</p>
 
-  <p>Here is why you are doing it. Later today a number on your screen is going to fool you. This is so that when it does, you have already seen the trick with your own hands, in paper you can touch. Ideas about data are slippery. Paper is not.</p>
+  <p>Here is why. Later today a number on your screen is going to fool you. This is so that when it does, you have already made one of those numbers yourself, with your own hand, and know exactly how it happened. Ideas about data are slippery. Your own handwriting is not.</p>
 
-  <h3>Find the paper</h3>
-  <p>You need ten to twenty pieces of paper of the same kind. Any one of these will do:</p>
-  <ul>
-    <li>Shop receipts out of a drawer or a wallet</li>
-    <li>Old bills, invoices or bank letters</li>
-    <li>Business cards</li>
-    <li>Filled in forms of any sort</li>
-    <li>If you have none of those, use the tins and packets in your kitchen, or ten pages of any printed list</li>
-  </ul>
+  <p>You need one sheet of paper, a pen, and your phone face down where you cannot read it. Write the numbers 1 to 12 down the left of the sheet.</p>
 
-  <h3>Then do this</h3>
+  <h3>Round one: the honest form</h3>
+  <p>You are registering for something. A new job's paperwork, an account, a club. Twelve questions, and this round has one rule: <strong>answer only what you actually know, from memory.</strong> Nothing looked up, nothing worked out, no phone. If you do not know, leave the line blank and move on.</p>
+  <p>Give yourself about twenty seconds a line. Do not go back.</p>
+
   <ol class="steps">
-    <li>
-      <p><strong>Pick one thing that all of them should have.</strong> On a receipt, the total. On a business card, the phone number. On a tin, the weight. Write down which one you picked.</p>
-    </li>
-    <li>
-      <p><strong>Make two piles.</strong> Go through them one at a time. Pile one is where that thing is written in. Pile two is where the space is empty.</p>
-    </li>
-    <li>
-      <p><strong>Now pick pile one back up.</strong> Go through it again, slowly, looking for something different this time.</p>
-      <p>You want the ones where somebody did write something in the space, but what they wrote does not mean anything. Somebody had to put something, so they put anything.</p>
-      <p>This is what that looks like: a phone number of 000 000 0000. A total of 0.00 on a receipt for something that was not free. A date of birth of 01/01/1900. The word none. A dash. The letters n slash a. A weight of 0g.</p>
-      <p>Pull those out into a third pile.</p>
-    </li>
-    <li>
-      <p><strong>Count all three piles</strong> and write the three numbers down where you will still have them in an hour.</p>
-    </li>
+    <li><p>Your full name, spelled as it is on your passport or driving licence.</p></li>
+    <li><p>Your date of birth.</p></li>
+    <li><p>The full address where you live, including the postcode.</p></li>
+    <li><p>The day, month and year you moved in there.</p></li>
+    <li><p>Your height in centimetres, to the nearest centimetre.</p></li>
+    <li><p>Your shoe size.</p></li>
+    <li><p>The full name of somebody to contact in an emergency.</p></li>
+    <li><p>That person's phone number. From memory. The phone stays face down.</p></li>
+    <li><p>A second emergency contact, and their number.</p></li>
+    <li><p>The month and year you started your current job, course or main occupation.</p></li>
+    <li><p>The full registered name of that employer or school. Not what everybody calls it. The name on the paperwork.</p></li>
+    <li><p>Its main switchboard number.</p></li>
   </ol>
+
+  <p><strong>Count your blanks.</strong> Write the number at the bottom of the sheet.</p>
+
+  <h3>Round two: the real form</h3>
+  <p>Now the rule every real form actually has. <strong>It will not be accepted with a blank on it.</strong> There is no box marked "I do not know" and there is nobody to ask.</p>
+  <p>Go back to every line you left empty and put something on it. Not a joke and not a refusal. Something that would get the form accepted: a plausible number, a round figure, a date that looks like a date, a name you can half remember. Whatever you would really write at half past four on a Friday to get the thing handed in.</p>
+  <p>Do it now, before you read on. It takes two minutes and the whole step turns on it.</p>
 
   <div class="see">
     <span class="lbl">You should see</span>
-    <p>Three piles and three numbers, and the three numbers add up to how much paper you started with.</p>
-    <p>Pile three is usually small. Two or three out of twenty is normal. It is the one that matters.</p>
+    <p>A completed form. Twelve lines, twelve answers, no blanks.</p>
+    <p>And nothing anywhere on that sheet showing which of the twelve you made up.</p>
   </div>
 
   <div class="iff">
-    <span class="lbl">If pile three is empty</span>
-    <p>Two possible reasons. Either you skimmed rather than read every one, or your papers all came from one careful person or one careful machine.</p>
-    <p>Go back through pile one once more, and this time read the actual value in the space rather than checking that a value is there. If it is still empty, get a different kind of paper. Bank letters and forms filled in by hand are the richest.</p>
+    <span class="lbl">If you honestly filled in all twelve in round one</span>
+    <p>You are unusual, and there is a version of this that will still bite. Fill the same twelve in for the person you live with, or the colleague you sit nearest, without asking them anything.</p>
+    <p>You will not get past line four.</p>
   </div>
 
   <div class="note">
-    <span class="lbl">What the three piles are</span>
-    <p><strong>Pile two is easy.</strong> The space is blank. A computer finds blanks all day long, and it will tell you about every one.</p>
-    <p><strong>Pile three is the whole problem.</strong> Those spaces are filled in. To a computer they look exactly like real answers. It will count them, add them up, and take averages of them, and it will never once mention it.</p>
-    <p>Nobody in pile three was lying. Somebody just needed to put something in the box. That is how almost all bad data gets made.</p>
-    <p>Keep your three numbers. In Part 3 you are going to meet pile three again, and it will have 3,705 things in it.</p>
+    <span class="lbl">What you just made</span>
+    <p><strong>The blanks in round one are the easy problem.</strong> A space with nothing in it. A computer finds those all day long and it will tell you about every single one.</p>
+    <p><strong>What you wrote in round two is the whole problem.</strong> Those lines are filled in. To anything reading that form afterwards they look exactly like the ones you knew. It will count them, add them up and take averages of them, and it will never once mention it.</p>
+    <p>And notice what you were not doing. You were not lying. The form demanded a value and you supplied one, because that is what the form was for. <strong>That is how almost all bad data gets made.</strong> Not by liars. By ordinary people with a box that will not let them past.</p>
+    <p>Keep the sheet and keep your two numbers: how many you knew, and how many you invented. In Part 3 you are going to meet somebody else's round two, and there will be 3,705 of them.</p>
   </div>
 </section>
 
@@ -435,7 +404,7 @@ for line in notes.split("\n"):
   <div class="see">
     <span class="lbl">You should see</span>
     <p>A line saying that <code>-1</code> means the client was not previously contacted.</p>
-    <p>So minus one is not a number of days. It is a stand-in, exactly like pile three in Part 0. Somebody had to put something in the box, and they put minus one.</p>
+    <p>So minus one is not a number of days. It is a stand-in, exactly like the lines you invented in round two of Part 0. Somebody had to put something in the box, and they put minus one.</p>
     <p>Read the whole line, not the last half of it. It says <em>from a previous campaign</em>. So these 3,705 people are not people the bank had never rung. They are people the bank had not rung in an <strong>earlier</strong> campaign, and two thirds of them were rung more than once during this one. The difference will matter in Step 1.</p>
   </div>
 
@@ -772,7 +741,7 @@ print(sorted(df["month"].unique()))</code></pre>
     <li><strong>Your own table passes.</strong> <code>check_my_table.py</code> prints PASSED. This is the gate into Step 1 and there is no way around it.</li>
     <li><strong>Explain it out loud.</strong> Ninety seconds on one of your three faults and why it matters: recorded if you can, written in one go without editing if the house is asleep. Do not do it twice over. Read or watch it back tomorrow. Every step ends this way, and after a few of them it stops being frightening.</li>
   </ol>
-  <p>Then look at your three piles of paper from Part 0. Pile three had a name all along. It is <code>pdays</code>.</p>
+  <p>Then look at the form you filled in at the start of Part 0. What you wrote in round two had a name all along. It is <code>pdays</code>.</p>
 </div>
 
 <div class="onward"><a class="prev" href="../../setup.html">Setup</a><a class="next" href="../band-01/band-01.html"><span>Next</span>Step 1 &middot; A rule you wrote yourself</a></div>
@@ -782,17 +751,16 @@ print(sorted(df["month"].unique()))</code></pre>
 <!--progress-->
 <style>
   .rail{position:fixed;top:0;left:0;right:0;z-index:50;background:var(--ground);
-    border-bottom:1px solid var(--rule);padding-top:env(safe-area-inset-top)}
+    border-bottom:1px solid var(--rule)}
   .rail-bar{height:3px;background:var(--accent);width:0%;transition:width .12s linear}
   .rail-in{max-width:720px;margin:0 auto;padding:7px 26px 8px;display:flex;gap:14px;
     align-items:baseline;justify-content:space-between;font-family:var(--mono);
     font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-  .rail-in .where{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .rail-in b{color:var(--ink);font-weight:600;letter-spacing:.06em}
   .rail-in .done{color:var(--accent);font-weight:600}
   .rail.finished .rail-bar{background:var(--good)}
   .rail.finished .done{color:var(--good)}
-  body{padding-top:calc(34px + env(safe-area-inset-top, 0px))}
+  body{padding-top:34px}
 
   .toc{border:1px solid var(--rule);border-radius:5px;background:var(--surface);
     margin:30px 0 0;overflow:hidden}
@@ -806,8 +774,8 @@ print(sorted(df["month"].unique()))</code></pre>
     padding:10px 18px;border-top:1px solid var(--rule-soft);font-size:15.5px}
   .toc li:first-child{border-top:none}
   .toc li.here{background:var(--accent-soft)}
-  .toc input{margin:0;width:22px;height:22px;accent-color:var(--accent);cursor:pointer;
-    align-self:center;flex-shrink:0}
+  .toc input{margin:0;width:15px;height:15px;accent-color:var(--accent);cursor:pointer;
+    align-self:center}
   .toc a{color:var(--ink);text-decoration:none}
   .toc a:hover{color:var(--accent)}
   .toc a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
@@ -822,15 +790,7 @@ print(sorted(df["month"].unique()))</code></pre>
   .nextpart:hover{opacity:.75}
   .nextpart span{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;
     text-transform:uppercase;color:var(--muted);display:block;font-weight:500;margin-bottom:2px}
-  @media (max-width:600px){
-    .rail-in{padding:7px max(16px, env(safe-area-inset-right) + 8px) 8px max(16px, env(safe-area-inset-left) + 8px)}
-    .rail-in .wide{display:none}
-    .toc li{grid-template-columns:28px 1fr;gap:10px;padding:12px 14px;align-items:center}
-    .toc.plain li{grid-template-columns:1fr}
-    .toc .lab{display:none}
-    .toc-head{padding:12px 14px;flex-wrap:wrap}
-    .nextpart{padding:16px 0 0;min-height:44px}
-  }
+  @media (max-width:600px){ .rail-in{padding:7px 18px 8px} .rail-in .wide{display:none} }
 </style>
 <script>
 (function () {
@@ -988,5 +948,3 @@ print(sorted(df["month"].unique()))</code></pre>
 })();
 </script>
 <!--/progress-->
-</body>
-</html>
