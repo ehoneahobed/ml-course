@@ -681,6 +681,13 @@ def home():
         # The trust panel prints how many numbers this checker guards. That
         # figure said 89 for two steps after it stopped being true, on the one
         # page whose whole claim is that its numbers are not remembered.
+        # The trust panel also promises how many automatic checks a page has to
+        # pass. That was a hand-written 7 next to a README that said 14, on the
+        # one page whose whole claim is that its numbers are not remembered.
+        "checks a page must pass": str(len({
+            m for m in re.findall(r"python3 (tools/\w+\.py)",
+                                  (ROOT / ".github" / "workflows" / "checks.yml")
+                                  .read_text(encoding="utf-8"))})),
         "numbers this checker guards": str(
             sum(len(f()) for f in (band_00, band_01, band_02, band_03, band_04,
                                    band_05, band_06))),

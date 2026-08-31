@@ -182,9 +182,10 @@ page, add it to the checker in the same commit or it is unguarded.
 
 ### Known faults, in the open
 
-Fourteen rounds of outside review, each hunting one defect class only, have
-found roughly 260 faults across the finished pages. These are the ones still
-open:
+Every finished page has been through at least three rounds of outside review,
+each hunting one defect class only, and together they have found several hundred
+faults. There is no exact tally, so this file does not pretend to one. These are
+the faults still open:
 
 0. **No step has been in front of a real beginner yet.** Seven are built, about
    twenty-six hours of material. This is the largest open risk in the project
