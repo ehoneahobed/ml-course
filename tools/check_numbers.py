@@ -95,7 +95,7 @@ def band_00():
 
 def band_01():
     # Bronze used to say only one single-column rule in the file clears both
-    # bars. duration clears them at 211 different cuts, one of which catches
+    # bars. duration clears them at 210 different cuts, one of which catches
     # 180 people. The claim is true only of the columns you may honestly use.
     import numpy as np
     base = float((~truth).mean())
@@ -839,10 +839,28 @@ def home():
     }
 
 
+def readme():
+    """The README describes the checking, and its own description went stale.
+
+    It said 166 numbers and six step pages for two steps after both had moved,
+    on the file whose job is to tell a reader what is guarded. So the numbers in
+    it are guarded too, by the thing they describe."""
+    steps = [band_00, band_01, band_02, band_03, band_04, band_05, band_06]
+    return {
+        "step pages the checker covers": f"all {WORDS[str(len(steps))]}",
+        "numbers it guards across the steps":
+            f"{sum(len(f()) for f in steps)} numbers across the steps",
+        "and on the home page": f"{WORDS[str(len(home()))]} more on the home page",
+        "steps that exist": f"{WORDS[str(len(steps))].capitalize()} exist",
+        "steps built, in the open list of faults":
+            f"{WORDS[str(len(steps))].capitalize()} are built",
+    }
+
+
 BANDS = {"band-00": band_00, "band-01": band_01, "band-02": band_02,
          "band-03": band_03, "band-04": band_04,
          "band-05": band_05, "band-06": band_06}
-PAGES = {"index.html": home}
+PAGES = {"index.html": home, "README.md": readme}
 
 
 def appears(value, hay):

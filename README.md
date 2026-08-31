@@ -66,12 +66,12 @@ become Swap pages and a Gold stretch instead.
 ## Build it in versions, not in one line
 
 Twenty-seven steps at this standard is roughly a quarter of a million words plus
-notebooks, checkers and a review pass each. Five exist. The most likely way this
+notebooks, checkers and a review pass each. Seven exist. The most likely way this
 project fails is not that it is designed wrong. It is that it never ships.
 
 So each version should be useful on its own:
 
-1. **Version one: steps 0 to 7 and a cut-down capstone.** Three steps of work from
+1. **Version one: steps 0 to 7 and a cut-down capstone.** One step of work from
    here. Already a complete, honest course, and after steps 4 and 5 a learner can
    take a real messy file all the way to a scored model.
 2. **Version two: part two.** Now they can build things and choose between them.
@@ -89,6 +89,8 @@ Building all twenty-seven first throws that information away.
     band-02.ipynb
     band-03.ipynb
     band-04.ipynb
+    band-05.ipynb
+    band-06.ipynb
     bands/band-00/band-00.html   the band's pages
     data/bank.csv                the spine: UCI Bank Marketing, 4,521 rows
     data/bank-names.txt          what the people who made it wrote about it
@@ -122,10 +124,10 @@ ran out of order. Any error or anything written to stderr fails the build.
 
 **check_numbers.py** computes every number the pages promise, then looks for it
 in the prose. It fails in both directions: when the data stops producing a
-number, and when somebody edits the number out of a page. It covers all six
-step pages and the home page: 166 numbers across the steps, and nine more on the
-home page, one of which is the count itself, so the trust panel cannot go stale
-again.
+number, and when somebody edits the number out of a page. It covers all seven
+step pages and the home page: 199 numbers across the steps, and ten more on the
+home page, two of which are counts of the checking itself, so the trust panel
+cannot go stale again.
 
 **check_snippets.py** executes the code the pages show and compares the output
 to what the page claims appears on screen. It exists because of a real mistake:
@@ -287,6 +289,21 @@ Static. No build step.
 `.vercelignore` keeps the notebooks, tools and docs off the public site, so the
 deployed pages are the reading material only. Learners get the notebooks from
 the GitHub download, which is what `setup.html` Part 6 tells them to do.
+
+**The deployed site is the only published copy.** Every page also lived for a
+while as a Claude artifact, which was useful for reading a draft before there
+was anywhere to put one. That is retired. Those copies had to be republished by
+hand, so they were a third version of every page that could quietly fall behind,
+and the `<!doctype>` wrapper the pages now carry for phones is exactly what an
+artifact must not have.
+
+Nothing a learner does touches any of that. The notebooks and the data come from
+the GitHub download, and the pages open from disk with every internal link
+resolving, the progress rail rendering and the tick boxes deliberately disabled
+(`progress.py` refuses `file:` origins, because a tick that silently forgets is
+worse than no tick). The only thing that needs the network is the web font,
+which falls back. So the whole course runs offline after the download, and the
+site is a convenience rather than a dependency.
 
 ### The trap in cleanUrls, and the checker for it
 
