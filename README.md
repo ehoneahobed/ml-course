@@ -123,7 +123,7 @@ ran out of order. Any error or anything written to stderr fails the build.
 **check_numbers.py** computes every number the pages promise, then looks for it
 in the prose. It fails in both directions: when the data stops producing a
 number, and when somebody edits the number out of a page. It covers all six
-step pages and the home page: 158 numbers across the steps, and nine more on the
+step pages and the home page: 166 numbers across the steps, and nine more on the
 home page, one of which is the count itself, so the trust panel cannot go stale
 again.
 
@@ -182,12 +182,13 @@ page, add it to the checker in the same commit or it is unguarded.
 
 ### Known faults, in the open
 
-Seven rounds of outside review, each hunting one defect class only, have found
-roughly 130 faults across the finished pages. These are the ones still open:
+Fourteen rounds of outside review, each hunting one defect class only, have
+found roughly 260 faults across the finished pages. These are the ones still
+open:
 
-0. **No step has been in front of a real beginner yet.** Five are built, about
-   eighteen hours of material. This is the largest open risk in the project and
-   no checker can close it.
+0. **No step has been in front of a real beginner yet.** Six are built, about
+   twenty-one hours of material. This is the largest open risk in the project
+   and no checker can close it.
 
 1. The GitHub URL in `setup.html` is a placeholder, so a learner cannot actually
    download the course folder.
@@ -216,6 +217,23 @@ roughly 130 faults across the finished pages. These are the ones still open:
     measured steps scaled up by twenty-seven. It was seventy until Step 4, on no
     evidence at all. If the later steps are meant to be smaller than these, the
     number moves again and this line is the place to argue about it.
+
+### The failure mode this project keeps producing
+
+**Overstatement in service of a clean lesson.** Every factual review so far has
+found the same shape: a true, narrow claim widened into a false, memorable one.
+Steps 3, 4 and 5 each had their headline overturned by measurement. Steps 0, 1
+and 2 were reviewed the same way afterwards and gave up another forty, including
+the claim that a tree "picks the same rule you did with no instructions at all",
+when one of the seven columns it was given *was* that rule, built by the learner
+in the part before.
+
+Two rules follow from it, and they are the standard now:
+
+1. Before writing that a number went up, resample it over thirty splits.
+2. Never write what a model cannot do without running it. "Trees cannot express
+   a relationship between two columns" was false; a depth 2 tree expresses
+   "these two agree" exactly. The true claim is about one split, and about cost.
 
 ### Rules learned by getting them wrong
 

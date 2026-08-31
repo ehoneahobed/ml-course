@@ -222,7 +222,7 @@
     <span class="lbl">Now write one line, and keep the page</span>
     <p>Which score was higher, and by how many?</p>
     <p>If the lazy score won, you have just found the thing this step is about, on paper, before touching a computer.</p>
-    <p>If your clue won, note the gap. With only ten people a gap of one or two is luck, not skill. Part 3 shows you the same contest with 4,521 people, where luck runs out.</p>
+    <p>If your clue won, note the gap. With only ten people a gap of one or two is luck, not skill. Part 5 shows you the same contest with 4,521 people, where luck runs out.</p>
     <p>Either way, keep the page. The last line of this step asks you to put it next to what your laptop produced.</p>
   </div>
 </section>
@@ -274,7 +274,7 @@ df = pd.read_csv("data/bank.csv", sep=";")
 print(df.shape)</code></pre>
       <p>Four small things are happening. Read them once now. You will see all four in every step from here on.</p>
       <ul>
-        <li><code>import pandas as pd</code> brings in pandas, the library that handles tables, and gives it the short name <code>pd</code> so you do not have to type the whole word. Every notebook in this course starts with this line.</li>
+        <li><code>import pandas as pd</code> brings in pandas, the library that handles tables, and gives it the short name <code>pd</code> so you do not have to type the whole word. Every notebook in this course brings in pandas in its first cell, so you will type or run this line more than any other.</li>
         <li><code>pd.read_csv</code> means ask pandas to read a file of this kind. CSV is the plainest way to save a table.</li>
         <li><code>sep=";"</code> tells it that this file separates its columns with a semicolon. Most files use a comma, so most of the time you leave this off. Leave it off here and all 17 columns get squashed into one.</li>
         <li><code>df</code> is the name we are giving the table. It is short for data frame, which is what pandas calls a table. Everybody in this field calls it <code>df</code>, so you may as well start now.</li>
@@ -312,7 +312,7 @@ print(df.shape)</code></pre>
     <li>
       <p><strong>Look at three rows.</strong></p>
 <pre><code>df.head(3)</code></pre>
-      <p>Read them. Do not skim. Each row is one phone call to one client.</p>
+      <p>Read them. Do not skim. Each row is one client in one campaign, and the notes say the call columns describe the <em>last</em> call made to them. Some of these people were rung once. One was rung fifty times. Part 6 charges a euro a row, which is a euro per client rather than a euro per call, and that is a simplification you should know you are making.</p>
       <div class="see">
         <span class="lbl">You should see</span>
         <p>Three rows and 17 columns. Row <code>0</code> begins <code>30  unemployed  married  primary</code>. Row <code>2</code> begins <code>35  management  single  tertiary</code>.</p>
@@ -359,7 +359,7 @@ print(df.shape)</code></pre>
   <p>Two new pieces in the next cell, both worth a sentence.</p>
   <ul>
     <li><code>df["y"] == "yes"</code> does not give you one answer. It goes down all 4,521 rows and asks the question of each one, and hands back a column of True and False, the same height as the table. We are calling that column <code>truth</code>.</li>
-    <li><code>pd.Series(False, index=df.index)</code> makes a column of the word False, one for every row. That column <em>is</em> the lazy rule. A False on every row means I say no to this one, every time. <code>index=df.index</code> just means line it up with the table, row for row.</li>
+    <li><code>pd.Series(False, index=df.index)</code> makes a column holding False, one for every row. Not the word: the yes-or-no value, which is the kind of thing <code>&amp;</code> and <code>~</code> work on further down. That column <em>is</em> the lazy rule. A False on every row means I say no to this one, every time. <code>index=df.index</code> just means line it up with the table, row for row.</li>
   </ul>
 
 <pre><code>truth = df["y"] == "yes"
@@ -383,7 +383,7 @@ print(lazy_catches)</code></pre>
   <div class="note">
     <span class="lbl">This number has a name</span>
     <p>0.8848 is your <strong>baseline</strong>. Write it at the top of a fresh page and keep it there for the rest of the step.</p>
-    <p>From now on, any rule that scores less than 0.8848 is worse than not thinking.</p>
+    <p>From now on, any rule that scores less than 0.8848 is worse than not thinking, <em>on this measure</em>. Keep the condition. Part 6 hands you a rule that scores below it and is worth more money.</p>
   </div>
 </section>
 
@@ -394,7 +394,7 @@ print(lazy_catches)</code></pre>
   </div>
 
   <p>You will write your own rule in Part 7. First you read one that works.</p>
-  <p>One column is called <code>poutcome</code>. The notes you read in Part 2 say it holds the outcome of the last campaign, which means what happened last time the bank called this person.</p>
+  <p>One column is called <code>poutcome</code>. The notes describe it as the outcome of the <em>previous marketing campaign</em>, which means what happened the last time the bank ran a campaign at this person. That line sits past the 1,500 characters you printed in Part 2, so do not take my word for it: change the <code>1500</code> in that cell to <code>4000</code>, run it again, and find the line yourself.</p>
 
 <pre><code>print(df["poutcome"].value_counts())</code></pre>
 
@@ -410,7 +410,7 @@ print(lazy_catches)</code></pre>
   <div class="see">
     <span class="lbl">You should see</span>
     <p><code>unknown</code> is <code>0.0</code>. The other three are near 3.</p>
-    <p>So <code>unknown</code> is not a lost record. Those 3,705 people had never been called before. There was no last time.</p>
+    <p>So <code>unknown</code> is not a lost record. There was no earlier campaign for those 3,705 people, so there is no earlier outcome to record. Read that carefully: it does not mean the bank had never rung them. Two thirds of them were rung more than once during <em>this</em> campaign. It means there was no last time <strong>before this campaign began</strong>.</p>
   </div>
 
   <p>Only 129 people said yes last time. Here is the rule someone wrote:</p>
@@ -425,7 +425,7 @@ print(rule.dtype, len(rule))</code></pre>
     <p><code>129</code>, then <code>bool 4521</code></p>
     <p><code>rule</code> is a list of True and False, one for every row. True means the rule says yes.</p>
     <p>The second line should read <code>bool 4521</code>. <code>bool</code> means the column holds only True and False. 4521 means there is one for every row.</p>
-    <p>If you see a different word, or a length of 129, you have typed an extra <code>df[</code> and <code>]</code> around it, which gives you a smaller table instead of a column of True and False. Retype the line as exactly <code>rule = df["poutcome"] == "success"</code>.</p>
+    <p>If you get <code>AttributeError: 'DataFrame' object has no attribute 'dtype'</code>, you have typed an extra <code>df[</code> and <code>]</code> around it, which gives you a smaller table instead of a column of True and False. Retype the line as exactly <code>rule = df["poutcome"] == "success"</code>.</p>
   </div>
 
   <h3>Explain this line</h3>
@@ -517,7 +517,7 @@ print(catches, bad_calls, missed)</code></pre>
   </ul>
 
   <p>The rule beat the baseline by 0.0081. That is less than one point in a hundred. A month of work for that would be a bad month.</p>
-  <p>But look at the second number. The lazy rule finds nobody. The real rule finds 83 people. The bank can ring 83 clients it would never have rung.</p>
+  <p>But look at the second number. The lazy rule finds nobody. The real rule finds 83. It rings 129 people to get them, and that trade is what Part 6 is about.</p>
 
   <div class="note">
     <span class="lbl">The rule of this step</span>
@@ -546,7 +546,8 @@ for m in year:
     <span class="lbl">You should see</span>
     <p>Twelve lines, one per month, each with three things on it: the month, how many calls, how many said yes.</p>
     <p><code>oct</code> is 37 yes out of 80 calls. <code>dec</code> is 9 out of 20. <code>mar</code> is 21 out of 49. <code>sep</code> is 17 out of 52.</p>
-    <p>Those four run from about a third to nearly a half. In the file as a whole it is about 11 in 100. Every other month is nowhere near.</p>
+    <p>Those four run from about a third to nearly a half. In the file as a whole it is closer to 12 in 100.</p>
+    <p>Two other months deserve a look before you get carried away. April is 56 of 293 and February 38 of 222, both about half as good again as the file average. And December's tempting 9 of 20 rests on twenty calls, which is exactly the size of group your Part 0 exercise warned you about. Four months is a defensible choice, and it is a choice rather than a fact.</p>
   </div>
 
   <p>So make the rule wider. Say yes if they said yes before, <strong>or</strong> if the call was in one of those four months.</p>
@@ -594,7 +595,7 @@ print(narrow, wide)</code></pre>
     <p>At those two prices the wide rule wins by 2,735 euros, even though its score is worse.</p>
   </div>
 
-  <p>Now change the two prices. Make a call cost 10 and a client worth 12. Run it again and see which rule wins.</p>
+  <p>Now change the two prices. Make a call cost 10 and a client worth 12. Run it again, and this time work out a third number the code does not print: what the lazy rule is worth at these prices.</p>
 
   <div class="note">
     <span class="lbl">What just happened</span>
@@ -608,8 +609,9 @@ print(narrow, wide)</code></pre>
 <pre class="wrong"><code>rule2 = df["poutcome"] == "success" | df["month"].isin(months)</code></pre>
 
   <p>It crashed. There is a cell in the notebook that runs it so you can read the real message for yourself.</p>
-  <p>That cell catches the error and prints it as ordinary black text, so the rest of the notebook still works. This is the one place in the course where an error does not turn the screen red. The words after <code>TypeError:</code> are exactly what you would have seen.</p>
-  <p>Python does the <code>|</code> before the <code>==</code>. So it tried to compare the word success with a list of True and False. Brackets fix it. Both sides need their own.</p>
+  <p>That cell catches the error and prints it as ordinary black text, so the rest of the notebook still works. This happens three times in the course, here and in Steps 2 and 4, and each time the page warns you first. The words after <code>TypeError:</code> are exactly what you would have seen.</p>
+  <p>Python does the <code>|</code> before the <code>==</code>. So the first thing it tried was <code>"success" | df["month"].isin(months)</code>, the word success ored with a column of True and False, and it gave up there. It never reached the comparison at all. That is why the message mentions <code>ror_</code>, which is Python's internal name for an or that arrived the wrong way round.</p>
+  <p>Brackets fix it, and it is the <strong>left</strong> side that needs them. Wrapping only the right side changes nothing, because <code>.isin(...)</code> already binds tighter than <code>|</code>.</p>
   <p>Then I ran the fixed version and got 0.8821. I thought I had broken something else, because the score had gone down. I spent ten minutes hunting a bug that was not there. The score really does go down. That is how this part of the step came to be written.</p>
 </section>
 
@@ -738,7 +740,8 @@ print(narrow, wide)</code></pre>
   <div class="tier">
     <h3><span>Bronze</span></h3>
     <p>Find a second rule on the bank file that scores above 0.8848 <strong>and</strong> catches at least 30 of the 521. Write both numbers down.</p>
-    <p>You need the second number because the first one is easy to cheat. Try <code>df["age"] &gt; 83</code>. It scores 0.8850, so it beats the baseline. It catches 2 people. It is a useless rule with a winning score.</p>
+    <p>You need the second number because the first one is easy to cheat. Try <code>df["age"] &gt; 83</code>. It scores 0.8850, so it beats the baseline. It beats it by getting one more row right than saying no to everybody, out of the three people in the whole file who are over 83. It catches 2 of them. A useless rule with a winning score.</p>
+    <p>Fair warning, because I went looking: there is no easy answer here. Cut any single column at any value and only one rule in the whole file clears both bars, and it is the one you were just handed. To find a second you have to join two conditions together, which Part 6 shows you how to do. Read Part 6 first, then come back.</p>
   </div>
   <div class="tier">
     <h3><span>Silver</span></h3>
@@ -750,6 +753,7 @@ print(narrow, wide)</code></pre>
     <h3><span>Gold</span></h3>
     <p>Go back to the two prices in Part 6. Find the price of a call, in whole euros, at which the narrow rule starts to beat the wide one. Keep a client worth 50.</p>
     <p>Write the sum out in full, and say what that price means in plain words.</p>
+    <p>Then find the hole in it. Part 6 charges one euro per row, and a row is a client, not a call. The <code>campaign</code> column says the narrow rule's 129 clients took 224 calls and the wide rule's 294 took 524. Redo the sum charging per call and see whether your answer survives. Say which of the two answers you would defend to the person paying.</p>
   </div>
 
   <div class="note">

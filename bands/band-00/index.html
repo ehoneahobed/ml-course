@@ -155,7 +155,7 @@
   <h3>What you actually do, in order</h3>
   <ol>
     <li>Sort a pile of paper, away from the screen, and meet the trick this step is about.</li>
-    <li>Open a real table of 4,521 phone calls and count what is in it.</li>
+    <li>Open a real table of 4,521 bank customers and count what is in it.</li>
     <li>Take an average, believe it, then find out it was nonsense.</li>
     <li>Watch the standard tool for finding missing values report zero, on a table where one column is 82% missing.</li>
     <li>Learn to tell a fault from a fact. This is harder than it sounds and it is mostly judgement.</li>
@@ -165,7 +165,7 @@
 
   <h3>What you need before you start</h3>
   <p>Python and JupyterLab, on your own laptop. If you have never installed either, or do not know what they are, stop and do the <a href="../../setup.html">setup page</a> first. It assumes you have never installed anything in your life, and it takes about an hour.</p>
-  <p>You do not need to know how to code. You will not write a line of your own until Step 1.</p>
+  <p>You do not need to know how to code. Every line up to Part 7 is written for you and you only run it. In Part 7 you write four short lines of your own, about a table you choose.</p>
 </section>
 
 <section class="part">
@@ -174,7 +174,7 @@
     <h2>Sort a pile of paper</h2>
   </div>
 
-  <p><strong>Read this whole part first.</strong> Then go and do it away from the laptop. It takes about ten minutes.</p>
+  <p><strong>Read this whole part first.</strong> Then go and do it away from the laptop. Give it the fifteen minutes at the top of this part; it goes faster in the reading than in the doing.</p>
 
   <p>Here is why you are doing it. Later today a number on your screen is going to fool you. This is so that when it does, you have already seen the trick with your own hands, in paper you can touch. Ideas about data are slippery. Paper is not.</p>
 
@@ -259,7 +259,7 @@
   </div>
 
   <p>Open <code>band-00.ipynb</code>. It sits in the course folder, in the file list down the left of JupyterLab.</p>
-  <p>If none of that means anything yet, stop and do the <a href="../../setup.html">setup page</a> first. It takes about an hour and it assumes you have never installed anything in your life.</p>
+  <p>If none of that means anything yet, stop and do the <a href="../../setup.html">setup page</a> first. It takes about an hour and twenty minutes and it assumes you have never installed anything in your life.</p>
   <p>Then run the cells from the top. Do not skip any.</p>
   <div class="iff">
     <span class="lbl">If JupyterLab is not open in your browser</span>
@@ -277,7 +277,7 @@ df = pd.read_csv("data/bank.csv", sep=";")
 print(df.shape)</code></pre>
       <p>Five small things are happening. Read them once now. You will see them in every step from here on.</p>
       <ul>
-        <li><code>import pandas as pd</code> brings in pandas, the library that handles tables, and gives it the short name <code>pd</code> so you do not have to type the whole word. Every notebook in this course starts with this line.</li>
+        <li><code>import pandas as pd</code> brings in pandas, the library that handles tables, and gives it the short name <code>pd</code> so you do not have to type the whole word. Every notebook in this course brings in pandas in its first cell, so you will type or run this line more than any other.</li>
         <li><code>pd.read_csv</code> means ask pandas to read a file of this kind. CSV is the plainest way to save a table.</li>
         <li><code>sep=";"</code> tells it that this file separates its columns with a semicolon. Most files use a comma, so most of the time you leave this off. Leave it off here and all 17 columns get squashed into one.</li>
         <li><code>df</code> is the name we are giving the table. It is short for data frame, which is what pandas calls a table. Everybody in this field calls it <code>df</code>, so you may as well start now.</li>
@@ -340,7 +340,7 @@ print(df["age"].min(), df["age"].max())</code></pre>
     <h2>The average that lies</h2>
   </div>
 
-  <p>There is a column called <code>pdays</code>. It holds how many days ago this person was last called.</p>
+  <p>There is a column called <code>pdays</code>. Going by the name, it holds how many days ago this person was last called. Hold that loosely: Part 3 is about to show you that a column name is a claim, not a fact.</p>
 
   <div class="note">
     <span class="lbl">Predict first. Write it down.</span>
@@ -385,8 +385,9 @@ for line in notes.split("\n"):
 
   <div class="see">
     <span class="lbl">You should see</span>
-    <p>A line saying that <code>-1</code> means the client was not contacted before.</p>
+    <p>A line saying that <code>-1</code> means the client was not previously contacted.</p>
     <p>So minus one is not a number of days. It is a stand-in, exactly like pile three in Part 0. Somebody had to put something in the box, and they put minus one.</p>
+    <p>Read the whole line, not the last half of it. It says <em>from a previous campaign</em>. So these 3,705 people are not people the bank had never rung. They are people the bank had not rung in an <strong>earlier</strong> campaign, and two thirds of them were rung more than once during this one. The difference will matter in Step 1.</p>
   </div>
 
   <p>Now take the average again, this time of the people it actually applies to.</p>
@@ -457,13 +458,22 @@ print(has_unknown.sum())</code></pre>
   <div class="see">
     <span class="lbl">You should see</span>
     <p><code>3757</code></p>
-    <p>So 3,757 of your 4,521 rows have at least one thing nobody knew. That is five rows in every six.</p>
+    <p>So 3,757 of your 4,521 rows hold the word unknown somewhere. That is five rows in every six.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">Now be harder on that number than I was</span>
+    <p>3,705 of those 3,757 are the <code>poutcome</code> column, and you already know what that one means: there was no earlier campaign, so there is no outcome to record. Nobody failed to write it down. It could not exist.</p>
+    <p>Take <code>poutcome</code> out and run the same line on the other three columns. You get <strong>1,457</strong> rows, which is the honest count of rows where something really was not recorded.</p>
+    <p>Both numbers are true and they mean different things. The word unknown was doing two jobs in one table, and telling them apart is the work.</p>
   </div>
 
   <div class="note">
     <span class="lbl">The rule of this step</span>
     <p><code>isna()</code> finds empty boxes. It does not find lies.</p>
+    <p>It is a little cleverer than that, and it is worth knowing where the cleverness stops. When pandas reads a file it quietly turns a short list of spellings into empty boxes for you, including <code>NA</code>, <code>N/A</code>, <code>NULL</code>, <code>None</code> and <code>nan</code>. Those it does find. The word <code>unknown</code>, a dash, a zero and a minus one are not on the list, and nothing will ever put them on it, because only you know what they mean here.</p>
     <p>Before you trust any column, look at what is actually in it. <code>value_counts()</code> for words. <code>min()</code> and <code>max()</code> for numbers. Every time.</p>
+    <p>One catch with <code>value_counts()</code>, since you are about to lean on it: by default it leaves the empty boxes out of its list entirely. Ask for <code>value_counts(dropna=False)</code> when you want to see them counted alongside everything else.</p>
   </div>
 </section>
 
@@ -528,10 +538,11 @@ print(sorted(df["month"].unique()))</code></pre>
   <div class="see">
     <span class="lbl">You should see</span>
     <p><code>[]</code></p>
-    <p>An empty list. There is no year column. There is no date column either.</p>
+    <p>An empty list. No column has the word year in its name.</p>
+    <p>That is not quite a proof, and you should notice the difference. A column called <code>yr</code> or <code>when</code> would have slipped past it. What settles it is the list of seventeen names you printed in Part 2: go back and read them. No year, no date, nothing that stands for one.</p>
   </div>
 
-  <p>The campaign ran over more than one year. Two rows saying 5 May could be twelve months apart, and nothing in the table can tell you which came first.</p>
+  <p>The notes say the full file runs from May 2008 to November 2010. So two rows saying 5 May could be a year apart, or two years apart, and nothing in the table can tell you which came first.</p>
   <p>So you cannot put these calls in order. You cannot ask whether the bank got better over time. You cannot split the old calls from the new ones.</p>
 
   <div class="note">
@@ -554,17 +565,22 @@ print(sorted(df["month"].unique()))</code></pre>
   <p>It must be about a real thing near you. Your work, your town, your hobby, your family's business. Not a famous practice file.</p>
   <p>Good places to look: a spreadsheet somebody at your work already keeps, an open data site run by your city or government, a sports league's published results, the export button on an app you use every day.</p>
 
-  <h3>It must pass all six of these</h3>
+  <h3>Two things you settle before you run anything</h3>
   <ol>
-    <li>Between 200 and 50,000 rows. Fewer than 200 and you cannot learn anything. More than 50,000 and the later steps get slow on a plain laptop.</li>
-    <li>At least four columns, not counting the one you want to guess.</li>
-    <li>One column you would like to guess, with at least two different answers in it, and at least 30 rows holding the less common answer.</li>
-    <li>You are allowed to have it. If it is about named people, somebody has to have said yes in writing.</li>
-    <li>You can open it and scroll the whole thing. If you cannot, cut it down until you can.</li>
-    <li>It is a CSV file, which means the file name ends in <code>.csv</code>. If yours is a spreadsheet ending in <code>.xlsx</code>, open it, choose File then Save As, and pick CSV from the list of formats. In Google Sheets it is File, then Download, then CSV. A CSV is the same table with the colours and the formulas stripped out, which is all you need.</li>
+    <li>It is a CSV file, which means the file name ends in <code>.csv</code>. If yours is a spreadsheet ending in <code>.xlsx</code>, open it, choose File then Save As, and pick CSV from the list of formats. In Google Sheets it is File, then Download, then CSV. A CSV holds the same table with the colours and the formulas replaced by the values they worked out, which is all you need.</li>
+    <li>You can open it and scroll the whole thing. If you cannot, cut it down until you can. A table you have never looked at is not a table you can find three faults in.</li>
   </ol>
 
-  <p>Run the checker on it. It makes six checks. Five of them it can test on its own. The sixth is the permission one, and only you can answer that, so you say it out loud by adding <code>--i-may-use-this</code> at the end.</p>
+  <h3>Then the checker tests six more</h3>
+  <p>These are the six it runs, in the order it prints them, and the page and the script agree because I went and read the script.</p>
+  <ol>
+    <li>Between 200 and 50,000 rows. Fewer than 200 and you cannot learn anything. More than 50,000 and the later steps get slow on a plain laptop.</li>
+    <li>The column you named is really in the file. Spelling counts, and this is the one people fail first.</li>
+    <li>At least four other columns to guess from.</li>
+    <li>The column you want to guess holds at least two different answers, and no more than twenty. Twenty different answers is the point where you are predicting a number rather than choosing between answers, and the early steps need choosing.</li>
+    <li>At least 30 rows hold the less common answer. Fewer and your scores jump around and mean nothing.</li>
+    <li>You are allowed to have it. If it is about named people, somebody has to have said yes in writing. No script can test that, so you say it out loud by adding <code>--i-may-use-this</code> at the end.</li>
+  </ol>
 
   <div class="note">
     <span class="lbl">This one does not go in a notebook</span>
@@ -576,7 +592,7 @@ print(sorted(df["month"].unique()))</code></pre>
 
   <div class="see">
     <span class="lbl">You should see</span>
-    <p>Six lines, each starting <code>[ok]</code>, and then <code>PASSED. All 6 checks.</code></p>
+    <p>Six results, each one a line beginning <code>[ok]</code> with a line of detail under it, and then <code>PASSED. All 6 checks.</code></p>
     <p>If any line says <code>[no]</code>, it tells you what is wrong and why it matters. Fix it or find a different table. Do not carry a failing table into Step 1.</p>
     <p>Under the checks it prints a list headed <strong>Things to look at</strong>. That is not pass or fail. It is a head start on your three faults, and it is only a head start. It will miss some.</p>
   </div>

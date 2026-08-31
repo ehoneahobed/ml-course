@@ -78,6 +78,11 @@ def band_00():
         "people rung over ten times": str(int((df["campaign"] > 10).sum())),
         "day range": f"{df['day'].min()} {df['day'].max()}",
         "months present": str(df["month"].nunique()),
+        # Added after a review found the page calling 3,757 rows "things nobody
+        # knew". Most of those are poutcome, which is not-applicable rather than
+        # unrecorded. The honest count is the other three columns.
+        "rows where something really was not recorded":
+            f"{int((df[['job', 'education', 'contact']] == 'unknown').any(axis=1).sum()):,}",
     }
 
 
@@ -115,6 +120,15 @@ def band_01():
         "age trap accuracy": f"{((df['age'] > 83) == truth).mean():.4f}",
         "age trap catches": str(int(((df["age"] > 83) & truth).sum())),
         "duration rule catches": str(int(((df["duration"] > 500) & truth).sum())),
+        # Added after a review: the page used to say every other month was
+        # nowhere near, and April and February are half as good again as the
+        # file average.
+        "april": f"{int(((df['month'] == 'apr') & truth).sum())} of {int((df['month'] == 'apr').sum())}",
+        "february": f"{int(((df['month'] == 'feb') & truth).sum())} of {int((df['month'] == 'feb').sum())}",
+        "people rung to get the catches": str(int(rule.sum())),
+        "calls the two rules really cost":
+            f"{int(df.loc[rule, 'campaign'].sum())} calls and the wide rule's "
+            f"{int(rule2.sum())} took {int(df.loc[rule2, 'campaign'].sum())}",
     }
 
 
@@ -171,6 +185,14 @@ def band_02():
         "unlimited catches": str(int(((g3 == 1) & (yy == 1)).sum())),
         "baseline it must beat": f"{(lazy == truth).mean():.4f}",
         "the hand rule it matched": f"{(rule == truth).mean():.4f}",
+        # Added after a review found "about six people per ending" reassuring
+        # in an answer whose job is to worry the learner. The middle ending
+        # holds two, and 283 of the 709 hold one.
+        "endings holding a single person": str(
+            sum(1 for n, f in zip(big.tree_.n_node_samples, big.tree_.feature) if f < 0 and n == 1)),
+        "the two boxes on the big side": f"{int((~(d2['said_yes_before'] > 0.5) & ~(d2['age'] > 60.5)).sum()):,} and "
+                                         f"{int((~(d2['said_yes_before'] > 0.5) & (d2['age'] > 60.5)).sum())}",
+        "what it scores without your column": f"{(lazy == truth).mean():.4f}",
     }
 
 

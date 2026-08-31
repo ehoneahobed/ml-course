@@ -375,7 +375,8 @@ try:
 except TypeError as error:
     print("TypeError:", error)
 
-# Python does the | before the ==. Each side needs its own brackets.
+# Python does the | before the ==, so it never reaches the comparison.
+# The left side needs its own brackets.
 """),
 
         md("""

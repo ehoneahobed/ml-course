@@ -174,7 +174,7 @@
       <dt>Terminal</dt><dd>A window where you type commands instead of clicking. You will use it a handful of times on this page and then rarely again.</dd>
       <dt>Notebook</dt><dd>A page you can write in and run code in at the same time. Yours will be called <code>band-00.ipynb</code>.</dd>
       <dt>Cell</dt><dd>One box inside a notebook. You put code in it and run it. A notebook is a stack of cells.</dd>
-      <dt>Output</dt><dd>What appears underneath a cell after you run it. If nothing appears, nothing happened.</dd>
+      <dt>Output</dt><dd>What appears underneath a cell after you run it. Plenty of cells do their work and show nothing, so no output is not the same as nothing happening.</dd>
       <dt>Kernel</dt><dd>The part of JupyterLab that actually runs your code, and remembers everything you have run so far. Restarting it makes it forget, so after a restart you run your cells again from the top.</dd>
     </dl>
   </div>
@@ -278,7 +278,7 @@
 
   <div class="see">
     <span class="lbl">You should see</span>
-    <p>A line starting <code>Python 3.</code> and then some more numbers. Anything from <code>3.10</code> upwards is fine.</p>
+    <p>A line starting <code>Python 3.</code> and then some more numbers. Anything from <code>3.11</code> upwards is fine.</p>
     <p>That is Python telling you it is installed and awake. You have just run your first command.</p>
   </div>
 
@@ -297,13 +297,14 @@
   </div>
 
   <div class="iff">
-    <span class="lbl">If a Mac says Python 2.7 or command not found</span>
-    <p>You typed <code>python</code> without the 3. On a Mac it is always <code>python3</code>. Try again with the 3 on the end.</p>
+    <span class="lbl">If a Mac says command not found, or Python 2 something</span>
+    <p>Most likely you typed <code>python</code> without the 3. On a Mac it is always <code>python3</code>. Try again with the 3 on the end.</p>
+    <p>If <code>python3</code> itself brings up a box offering to install developer tools, let it. That is your Mac fetching the pieces it needs, and it only happens once.</p>
   </div>
 
   <div class="iff">
-    <span class="lbl">If it prints Python 3.9 or lower</span>
-    <p>Your laptop found an older Python that was already there. The course needs 3.10 or above. Install from python.org as in Part 3, then close this terminal and open a new one.</p>
+    <span class="lbl">If it prints Python 3.10 or lower</span>
+    <p>Your laptop found an older Python that was already there. The course needs 3.11 or above, because the newest pandas will not install below it. Install from python.org as in Part 3, then close this terminal and open a new one.</p>
   </div>
 </section>
 
@@ -314,7 +315,7 @@
   </div>
 
   <p>Python on its own cannot open a table. You need three libraries. Pandas handles tables. JupyterLab gives you the notebooks you work in. Scikit-learn holds the models, which you meet in Step 2.</p>
-  <p>You install libraries with a tool called pip. It came with Python. Type this one line and press Enter.</p>
+  <p>You install libraries with a tool called pip. It comes with the Python you installed from python.org in Part 3. Type this one line and press Enter.</p>
 
 <pre><code>python3 -m pip install pandas jupyterlab scikit-learn</code></pre>
 
@@ -325,6 +326,11 @@
     <span class="lbl">You should see</span>
     <p>Near the end, a line starting <code>Successfully installed</code> followed by a long list of names, with <code>pandas</code>, <code>jupyterlab</code> and <code>scikit-learn</code> among them.</p>
     <p>Then the prompt comes back and waits for you again.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If Linux says No module named pip</span>
+    <p>Some Linux versions ship Python without it. Install it with your package manager, the same way you installed Python: on Ubuntu or Debian that is <code>sudo apt install python3-pip</code>, and on Fedora <code>sudo dnf install python3-pip</code>. Then run the line above again.</p>
   </div>
 
   <div class="iff">
@@ -339,8 +345,10 @@
 
   <div class="iff">
     <span class="lbl">If it says externally-managed-environment</span>
-    <p>Some Linux and Mac systems protect their own Python. Run this instead, which puts the libraries in your own space rather than the system's.</p>
-    <p><code>python3 -m pip install --user pandas jupyterlab scikit-learn</code></p>
+    <p>Some Linux and Mac systems protect their own Python from being changed. Read to the end of that message: it names the way out, and the way out is a longer command.</p>
+    <p><code>python3 -m pip install --break-system-packages pandas jupyterlab scikit-learn</code></p>
+    <p>The name sounds alarming and is not. It means "yes, I know, do it anyway". These three libraries do not break anything.</p>
+    <p>Adding <code>--user</code> instead does <strong>not</strong> get past this. It is the first thing everybody tries and it fails with the same message.</p>
   </div>
 
   <div class="iff">
@@ -479,6 +487,7 @@
       <div class="see">
         <span class="lbl">You should see</span>
         <p>Red text. The last line says <code>NameError: name 'prnt' is not defined</code>.</p>
+        <p>If you ever run the same thing in a terminal rather than a notebook, Python adds a helpful guess on the end: <code>Did you mean: 'print'?</code>. Same error, one extra sentence.</p>
       </div>
     </li>
     <li>
@@ -514,13 +523,13 @@
   <h2>Before you move on</h2>
   <p>All five, or you will lose an evening in Step 0.</p>
   <ol>
-    <li><code>python3 --version</code> prints 3.10 or higher.</li>
+    <li><code>python3 --version</code> prints 3.11 or higher.</li>
     <li><code>jupyter lab</code> opens in your browser.</li>
     <li>The first cell of <code>band-00.ipynb</code> runs and prints two lines.</li>
     <li>You have made an error on purpose, read the last line, and fixed it.</li>
     <li>In a notebook cell, <code>import pandas, sklearn</code> runs and prints nothing at all. Nothing is the right answer here: it means both libraries are there. A red <code>ModuleNotFoundError</code> means Part 5 did not finish.</li>
   </ol>
-  <p>Point four is not padding. Step 0 has a broken cell hidden in it that you are meant to find, and a course that never showed you an error would be setting you up to fail at it.</p>
+  <p>Point four is not padding. Step 0 hides a cell that misbehaves without complaining at all, and you are meant to find it. Knowing what a real error looks like is how you notice that this one is missing.</p>
 </div>
 
 <div class="onward"><a class="prev" href="index.html">The Ladder</a><a class="next" href="bands/band-00/band-00.html"><span>Next</span>Step 0 &middot; The table is not the truth</a></div>
