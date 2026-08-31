@@ -188,33 +188,43 @@ faults. There is no exact tally, so this file does not pretend to one. These are
 the faults still open:
 
 0. **No step has been in front of a real beginner yet.** Seven are built, about
-   twenty-six hours of material. This is the largest open risk in the project
+   twenty-seven hours of material. This is the largest open risk in the project
    and no checker can close it.
 
 1. The GitHub URL in `setup.html` is a placeholder, so a learner cannot actually
    download the course folder.
-3. Step 1 asks the learner to write code alone in Part 7 without ever having
+2. **Words drift between steps and nothing checks it.** A cross-page review
+   found sixteen terms carrying two meanings or two names: `box` (a table cell,
+   a tree leaf, a confusion-matrix cell, a one-hot column, a page callout),
+   `pile` (Step 0's paper sort, Step 3's split halves), the tree's ending
+   (heap, leaf, box, ending, all on one page), and the training and test halves
+   (five spellings). The worst of these are fixed; the rest are open, and a
+   checker that catches new drift does not exist yet.
+3. **The exit checklist changes shape halfway.** Steps 0 to 2 use a numbered
+   list, Steps 3 to 6 a definition list, and the ninety-second recording that
+   the home page promises "every time" is dropped after Step 4.
+4. Step 1 asks the learner to write code alone in Part 7 without ever having
    asked them to type a line before it.
-4. `.loc` and boolean masking carry Step 0's central lesson and are covered only
+5. `.loc` and boolean masking carry Step 0's central lesson and are covered only
    by a blanket "you are reading, not writing" note.
-5. The double `.sum()` in `df.isna().sum().sum()` is never explained.
-6. Step 0's `df.head(3)` prints without `print`, which contradicts how output
+6. The double `.sum()` in `df.isna().sum().sum()` is never explained.
+7. Step 0's `df.head(3)` prints without `print`, which contradicts how output
    was defined on the setup page.
-7. No page explains what a README is until Step 0's Part 8, after the word has
+8. No page explains what a README is until Step 0's Part 8, after the word has
    already been used.
-8. The AST checker that would mechanically enforce the per-step Python
+9. The AST checker that would mechanically enforce the per-step Python
    vocabulary does not exist. Every one of the worst faults found so far would
    have been caught by it automatically, including Step 2 shipping `try`/`except`
    and `export_text` unexplained until a reviewer caught them.
-9. Steps 0 and 1 were written when the course had nine bands and called them
+10. Steps 0 and 1 were written when the course had nine bands and called them
    bands. The prose now says Step everywhere, but the file names are still
    `band-00`, `band-01`, `band-02`. Step 2 carries a note explaining that;
    renaming the files would break every link.
 
-10. The shared stylesheet is copied into all seven pages by hand. A change to a
+11. The shared stylesheet is copied into all seven pages by hand. A change to a
     shared rule has to be made seven times, and nothing checks that they match.
 
-11. The home page says the course is about ninety-five hours. That is five
+12. The home page says the course is about ninety-five hours. That is seven
     measured steps scaled up by twenty-seven. It was seventy until Step 4, on no
     evidence at all. If the later steps are meant to be smaller than these, the
     number moves again and this line is the place to argue about it.
@@ -228,6 +238,19 @@ and 2 were reviewed the same way afterwards and gave up another forty, including
 the claim that a tree "picks the same rule you did with no instructions at all",
 when one of the seven columns it was given *was* that rule, built by the learner
 in the part before.
+
+Step 6's review found nine more in one page, and a resample audit of Steps 1 to
+5 then found eleven that had survived every earlier review, because those
+reviews checked whether a number was reproducible and not whether it was
+typical. Step 3 held four of them, on the page that exists to teach that a test
+pile can lie to you: its duplicates comparison was a fifteen-of-thirty coin
+flip, its "three more customers" was the smallest gap of thirty splits, and
+`duration`'s 64 catches were the best split of the thirty. All of them
+reproduced perfectly at `random_state=0`, which is exactly why they lasted.
+
+The rule that catches this class is one line, and it is now the standard every
+page is held to: **a number read off one split is a fact about that split, and
+must be written as one.**
 
 Two rules follow from it, and they are the standard now:
 

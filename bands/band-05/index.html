@@ -157,8 +157,8 @@
 <header class="mast">
   <div class="kicker">Step 5</div>
   <h1>Making columns that were not there</h1>
-  <p class="standfirst">Twelve shops on a grid, and no straight line separates them. That is a picture of something a model cannot say for itself, and of the one column that fixes it. Then four sensible columns for the bank file, measured properly, and not one of them pays.</p>
-  <div class="meta"><span>About 3 hours 30 minutes</span><span>10 parts</span><span>Best over two sittings</span><span>The one about knowing when to stop</span></div>
+  <p class="standfirst">Twelve shops on a grid, and no line straight up or straight across separates them. That is a picture of something a tree cannot say cheaply, and of the one column that fixes it. Then four sensible columns for the bank file, measured properly, and not one of them pays.</p>
+  <div class="meta"><span>About 3 hours 50 minutes</span><span>10 parts</span><span>Best over two sittings</span><span>The one about knowing when to stop</span></div>
 </header>
 
 <section class="part">
@@ -168,7 +168,7 @@
   </div>
 
   <p>Halfway through Step 4 a tree found October on its own, out of twelve month columns nobody explained to it. Then the rest of that step was about how little you could safely conclude from it.</p>
-  <p>This step starts from the other side of that. There are things it could never find, however deep you let it go and however many columns you hand it, and they are not exotic. The commonest one is the gap between two numbers.</p>
+  <p>This step starts from the other side of that. There are things it can only reach by building a staircase, however deep you let it go and however many columns you hand it, and they are not exotic. The commonest one is the gap between two numbers.</p>
 
   <div class="note">
     <span class="lbl">The one sentence</span>
@@ -194,7 +194,8 @@
   <div class="note">
     <span class="lbl">How the time actually goes</span>
     <p>Parts 0 and 1 are half an hour on paper, and you do not open the notebook until Part 2. Part 0 takes longer than it looks, because plotting twelve points by hand is slower than reading about it.</p>
-    <p>If you have an hour and a half, Parts 0 to 4 are a whole story and a good place to stop. If you have three quarters of an hour, do Parts 0 and 1 tonight and open the notebook next time. If you have twenty minutes, this is not the night for Step 5.</p>
+    <p>If you have an hour and a half, Parts 0 to 4 are a whole story and a good place to stop. If you have twenty minutes, this is not the night for Step 5.</p>
+    <p>If three quarters of an hour is what you always have, here is the whole step mapped to it: Parts 0 and 1 the first night, Parts 2 and 3 the second, Part 4 the third, Parts 5 and 6 the fourth, Part 7 on its own the fifth. Parts 5 and 6 are one idea in two halves and must not be split. Part 5 ends by naming the column that did the damage; Part 6 is the reason.</p>
   </div>
 </section>
 
@@ -347,6 +348,19 @@
   </div>
 
   <p>Open <code>band-05.ipynb</code>. Every cell on this page is already in it, in this order. You run them; you do not type them. The typing is in Part 7, on your own table.</p>
+
+  <div class="iff">
+    <span class="lbl">If you are coming back on a new evening</span>
+    <p>Run every cell from the top before you start. Nothing is remembered overnight, and the cells later in this step need names that were made earlier in it.</p>
+    <p>If you see <code>NameError: name 'extras' is not defined</code>, that is all this is. Nothing is broken.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If your numbers are different from mine</span>
+    <p>Check that every <code>random_state=0</code> on the page is in your cell too. Without it the rows are shuffled differently every run, so your numbers change every time you press Shift and Enter and no two people in the world can compare notes.</p>
+    <p>If the numbers still differ, run every cell from the top in a fresh kernel: Kernel, then Restart Kernel and Run All Cells.</p>
+  </div>
+
   <p>If it is a while since you started JupyterLab: open a terminal, move into the course folder with <code>cd</code>, then type <code>jupyter lab</code>. Parts 6 and 7 of <a href="../../setup.html">the setup page</a> walk through it slowly.</p>
 
   <div class="note">
@@ -501,7 +515,7 @@ print(round(one_question.score(X2_test, y_test), 4))</code></pre>
   </div>
 
   <p>Two years. A shop that has been open more than two years makes big sales, and one that has not does not.</p>
-  <p>The tree threw away both of the columns it was given and used only the one you built. It was never going to find that rule on its own, and it found it immediately once somebody wrote it down.</p>
+  <p>The tree threw away both of the columns it was given and used only the one you built. It was never going to find that rule <em>in one question</em>, and it found it immediately once somebody wrote it down.</p>
 
   <div class="note">
     <span class="lbl">This is the sentence to take out of the step</span>
@@ -774,7 +788,7 @@ print(round(sum(scores) / 30, 4))</code></pre>
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>Part 7</span><span class="beat">Make</span><span>40 min</span><span>No answer given</span></div>
+    <div class="part-line"><span>Part 7</span><span class="beat">Make</span><span>60 min</span><span>A sitting of its own</span></div>
     <h2>Your own table</h2>
   </div>
 
@@ -793,13 +807,13 @@ print(round(sum(scores) / 30, 4))</code></pre>
     <li>You have written down, before touching any code, three columns you think your table is missing, and one sentence each on why somebody who knows the subject would expect them to matter.</li>
     <li>For each of the three, you have said whether your model could already express it. If it could, you have said so and not built it.</li>
     <li>You have built the ones that survived that test, and measured them with the thirty-split loop from Part 5, one at a time and then all together.</li>
-    <li>Your README holds the averages and the win counts, including for the ones that lost.</li>
+    <li>Your README holds one average and one win count for each column on its own, plus one pair for all of them together. Three new columns means four averages and four win counts, and the ones that lost are the point.</li>
     <li><strong>You have written down one column your table would need and cannot have</strong>, and what somebody would have to start recording for you to get it. This one matters more than the rest of the part.</li>
   </ul>
 
   <div class="iff">
     <span class="lbl">If your table has two dates in it</span>
-    <p>Start there. The gap between two dates is the most reliable feature in this whole business, and it is the one your model is least able to find. Days between, months between, and whether one came before the other.</p>
+    <p>Start there. The gap between two dates is the feature your model is least able to find for itself, so it is the first one worth testing. Days between, months between, and whether one came before the other. Whether it pays is a separate question, and Part 6 is what that looks like when the answer is no.</p>
     <p>Step 17 is where dates get their own step, and everything you write down now feeds it.</p>
   </div>
 
@@ -810,8 +824,11 @@ print(round(sum(scores) / 30, 4))</code></pre>
   </div>
 
   <h3>Working alone</h3>
-  <p>Take your three ideas to somebody who works in the area your data comes from, before you build them. Ask what they would look at, then ask what they wish somebody had written down.</p>
-  <p>The second question is the one that pays. Write down their answer word for word, because it is the fifth item on your list above and you will not think of it yourself.</p>
+  <p>If the table is about work you do, <strong>you are the person this step keeps telling you to go and find</strong>. Sit down with your three ideas before you build them and answer two questions in writing: what would I look at, and what do I wish somebody had recorded?</p>
+  <p>The second question is the one that pays, and it is the fifth item on the list above. Domain knowledge is not a thing other people have. It is what you know about this data that the table does not say.</p>
+
+  <h3>If you know somebody else who works with this data</h3>
+  <p>Ask them both questions before you build anything, and write their answer down word for word rather than in your own words. The wording is where the column hides.</p>
 </section>
 
 <section class="part">

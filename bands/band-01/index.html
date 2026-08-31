@@ -164,9 +164,15 @@
     <li>Build the laziest rule there is and score it. This number is the one everything else has to beat.</li>
     <li>Read a rule somebody else wrote, and work out what it believes about people.</li>
     <li>Score it two ways, because one way is not enough.</li>
-    <li>Change one thing in it, and watch the score go down while the rule gets better. This is the part people remember.</li>
+    <li>Change one thing in it, and measure what that did two different ways. This is the part people remember.</li>
     <li>Write your own rule on your own table, with no help and no answer given.</li>
   </ol>
+
+  <div class="note">
+    <span class="lbl">How the time actually goes</span>
+    <p>Part 6 is one idea and wants half an hour in one go, because the first half of it looks like you broke the rule and the second half is why you did not. If you have less than half an hour left, stop at the end of Part 5.</p>
+    <p>In three-quarter-hour evenings: Parts 0 to 2, then Parts 3 and 4, then Part 5, then Part 6, then Part 7 on its own.</p>
+  </div>
 
   <h3>What you need before you start</h3>
   <p>Step 0 finished, including the table of your own that you signed up in Part 7 of it. If you skipped that, go back. This step asks you to use it.</p>
@@ -258,6 +264,19 @@
   </div>
 
   <p>Open <code>band-01.ipynb</code>, in the course folder. Run the cells from the top. Do not skip any.</p>
+
+  <div class="iff">
+    <span class="lbl">If you are coming back on a new evening</span>
+    <p>Run every cell from the top before you start. Nothing is remembered overnight, and the cells later in this step need names that were made earlier in it.</p>
+    <p>If you see <code>NameError: name 'truth' is not defined</code>, that is all this is. Nothing is broken.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If your numbers are different from mine</span>
+    <p>Check that every <code>random_state=0</code> on the page is in your cell too. Without it the rows are shuffled differently every run, so your numbers change every time you press Shift and Enter and no two people in the world can compare notes.</p>
+    <p>If the numbers still differ, run every cell from the top in a fresh kernel: Kernel, then Restart Kernel and Run All Cells.</p>
+  </div>
+
   <div class="iff">
     <span class="lbl">If JupyterLab is not open in your browser</span>
     <p>It does not stay running. You start it fresh every time you sit down to work, and after a break it will be gone.</p>
@@ -383,7 +402,7 @@ print(lazy_catches)</code></pre>
   <div class="note">
     <span class="lbl">This number has a name</span>
     <p>0.8848 is your <strong>baseline</strong>. Write it at the top of a fresh page and keep it there for the rest of the step.</p>
-    <p>From now on, any rule that scores less than 0.8848 is worse than not thinking, <em>on this measure</em>. Keep the condition. Part 6 hands you a rule that scores below it and is worth more money.</p>
+    <p>From now on, any rule that scores less than 0.8848 is worse than not thinking, <em>on this measure</em>. Keep the condition. Part 6 hands you a rule that scores below it and, at the prices you pick there, is worth more money.</p>
   </div>
 </section>
 
@@ -490,7 +509,7 @@ print(round(rule_right / len(df), 4))</code></pre>
     </li>
 
     <li>
-      <p><strong>Count the catches and the bad calls.</strong></p>
+      <p><strong>Count the catches and the wasted calls.</strong></p>
 <pre><code>catches = (rule &amp; truth).sum()
 bad_calls = (rule &amp; ~truth).sum()
 missed = (~rule &amp; truth).sum()
@@ -506,7 +525,7 @@ print(catches, bad_calls, missed)</code></pre>
     </li>
   </ol>
 
-  <p>In Part 4 you worked out the rule must miss at least 392. It missed 438. The gap is the 46 bad calls, because every bad call is one of the 129 that was not a real yes.</p>
+  <p>In Part 4 you worked out the rule must miss at least 392. It missed 438. The gap is the 46 wasted calls, because every wasted call is one of the 129 that was not a real yes.</p>
 
   <h3>Put the two rules side by side</h3>
   <p>Copy this into your notebook by hand. Do not paste it.</p>
@@ -629,17 +648,18 @@ print(narrow, wide)</code></pre>
 
   <div class="note">
     <span class="lbl">Use new names</span>
-    <p>Call your table <code>mine</code>, not <code>df</code>. Call your rule <code>my_rule</code>, not <code>rule</code>.</p>
+    <p>Call your table <code>mine</code>, not <code>df</code>. Call your rule <code>my_rule</code>, not <code>rule</code>. You will need four more, and they are the same four Part 5 built: <code>my_truth</code>, <code>my_catches</code>, <code>my_wasted</code> and <code>my_missed</code>.</p>
+    <p>The last one is the only one Part 5 did not spell out on its own line. It is <code>my_missed = (~my_rule &amp; my_truth).sum()</code>, the people who said yes that your rule said no to. The <code>~</code> means not.</p>
     <p>If you reuse the old names, the cells above will still run and will print numbers that look fine and are wrong. That is the worst kind of wrong.</p>
   </div>
 
   <h3>It is done when</h3>
   <ul>
     <li>Your rule is written in plain words first, in your notebook, before any code.</li>
-    <li>You know your baseline. You can say it out loud without running a cell.</li>
-    <li>You have three numbers for your rule: the score, the catches, and the bad calls.</li>
+    <li>Your baseline is written at the top of a fresh page, by hand, and that page is somewhere you will see it in Step 2. You should be able to say it before you look.</li>
+    <li>You have three numbers for your rule: the score, the catches, and the wasted calls.</li>
     <li>All four numbers sit in one small table in your README, with the baseline in it.</li>
-    <li>You have written one line saying who a bad call hurts, and how.</li>
+    <li>You have written one line saying who a wasted call hurts, and how.</li>
   </ul>
 
   <div class="note">
@@ -647,7 +667,7 @@ print(narrow, wide)</code></pre>
     <p>Run these three lines. They work on any table.</p>
     <ul>
       <li><code>print(my_catches + my_missed, my_truth.sum())</code> must print the same number twice. If not, your catches are counting rows your rule said yes to, not rows it got right.</li>
-      <li><code>print(my_catches + my_bad, my_rule.sum())</code> must print the same number twice.</li>
+      <li><code>print(my_catches + my_wasted, my_rule.sum())</code> must print the same number twice.</li>
       <li>Your baseline must be the share of the <strong>bigger</strong> group. If your target is yes in 20 rows out of 100, your baseline is 0.80 and not 0.20.</li>
     </ul>
     <p>If any of these fails, your table is wrong however good the score looks.</p>
@@ -719,14 +739,14 @@ print(narrow, wide)</code></pre>
       <li>0.90. The bigger group is the 810 no rows, and 810 out of 900 is 0.90.</li>
       <li>46. That is 129 minus 83.</li>
       <li><strong>Your friend scores 0.8848, or 88.5.</strong> Your extra 0.8 bought you 83 catches out of 521, and 46 wasted calls. Mark yourself right only if your answer has both parts: a number for your friend, <em>and</em> what the gap bought in catches. If you wrote that your rule is better and did not name the catches, mark it wrong. If you wrote only the friend's score, that is half.</li>
-      <li>It says yes to 294 rows instead of 129. It catches 58 more real clients and makes 107 more bad calls, so it gets 49 more rows wrong overall. Catches went up, right answers went down.</li>
+      <li>It says yes to 294 rows instead of 129. It catches 58 more real clients and makes 107 more wasted calls, so it gets 49 more rows wrong overall. Catches went up, right answers went down.</li>
       <li>Any of these counts: what is the baseline? How many real ones did it catch? What is in the other 3?</li>
     </ol>
   </details>
 
   <div class="iff">
     <span class="lbl">If you got the marked one wrong</span>
-    <p>Do not move on. Go back to Part 3 and Part 5, and do them again with a fresh page.</p>
+    <p>Go back to Part 3 and Part 5, and do them again with a fresh page. Then read the answer, write it out again tomorrow from memory, and go on. That counts.</p>
     <p>Every step after this one leans on it. There is no failing here, only not yet, and this is a not yet.</p>
   </div>
 </section>
@@ -741,7 +761,8 @@ print(narrow, wide)</code></pre>
     <h3><span>Bronze</span></h3>
     <p>Find a second rule on the bank file that scores above 0.8848 <strong>and</strong> catches at least 30 of the 521. Write both numbers down.</p>
     <p>You need the second number because the first one is easy to cheat. Try <code>df["age"] &gt; 83</code>. It scores 0.8850, so it beats the baseline. It beats it by getting one more row right than saying no to everybody, out of the three people in the whole file who are over 83. It catches 2 of them. A useless rule with a winning score.</p>
-    <p>Fair warning, because I went looking: there is no easy answer here. Cut any single column at any value and only one rule in the whole file clears both bars, and it is the one you were just handed. To find a second you have to join two conditions together, which Part 6 shows you how to do. Read Part 6 first, then come back.</p>
+    <p>Fair warning, because I went looking: there is no easy answer here among the columns you can honestly use. Cut any of them at any value and only one rule in the whole file clears both bars, and it is the one you were just handed. To find a second you have to join two conditions together, which Part 6 shows you how to do. Read Part 6 first, then come back.</p>
+    <p>There is one column that clears both bars on its own, at 210 different cutting points, and one of those catches 180 people. It is <code>duration</code>, and the Silver task below is about why you cannot have it. If you find it before you get there, you have found the right thing for the wrong reason.</p>
   </div>
   <div class="tier">
     <h3><span>Silver</span></h3>
@@ -769,7 +790,7 @@ print(narrow, wide)</code></pre>
     <li><strong>The thing you built.</strong> Your notebook runs from top to bottom with nothing remembered from before. In the top menu choose Kernel, then Restart Kernel and Run All Cells. Nothing should turn red. Your README has all five parts, and part five is not empty.</li>
     <li><strong>The build log.</strong> It names one thing that broke and what fixed it. It names one guess you got wrong.</li>
     <li><strong>Check yourself.</strong> Five of six right against the answers above, and the marked one is one of them.</li>
-    <li><strong>Explain it out loud.</strong> Record 90 seconds. Point at your baseline and say why it is there and what would go wrong without it. Do not record it twice. Watch it back tomorrow.</li>
+    <li><strong>Explain it out loud.</strong> Ninety seconds on your baseline: why it is there and what would go wrong without it. Recorded if you can, written in one go without editing if the house is asleep. Do not do it twice over.</li>
   </ol>
   <p>Then take your paper from Part 0 and put it beside your table of numbers. Write one line: do they say the same thing? If your clue beat the lazy way on ten people, write down why ten people was never enough to know that.</p>
 </div>

@@ -256,6 +256,7 @@
       <dt>Built-in importance</dt><dd>The kind a tree hands you for free in <code>feature_importances_</code>. Worked out from the training rows, while the tree was being built.</dd>
       <dt>Permutation importance</dt><dd>The other kind, and the one you can trust further. Shuffle one column so it says nothing, score the model again, and see how much worse it got. Worked out on rows the model never saw.</dd>
       <dt>Redundant</dt><dd>A column that says something another column already said. Two redundant columns will share the credit, or one will take it all and the other will show as zero. Step 3 used the word <em>twin</em> for two copies of the same person; this is two columns saying the same thing, which is not the same problem.</dd>
+      <dt>Weight</dt><dd>Used loosely in this step&rsquo;s title and its variable names for how much a column did. Step 9 uses the same word for a number a different kind of model multiplies a column by. They are not the same thing.</dd>
       <dt>Ranking</dt><dd>A list in order. Easy to read, easy to put in a slide, and the reason this step exists.</dd>
     </dl>
   </div>
@@ -285,6 +286,13 @@
     <p>Run every cell from the top before you start. Nothing is remembered overnight, and the cells in Parts 5 and 6 need names that were made back in this one.</p>
     <p>If you see <code>NameError: name 'ready' is not defined</code>, that is all this is. Nothing is broken.</p>
   </div>
+
+  <div class="iff">
+    <span class="lbl">If your numbers are different from mine</span>
+    <p>Check that every <code>random_state=0</code> on the page is in your cell too. Without it the rows are shuffled differently every run, so your numbers change every time you press Shift and Enter and no two people in the world can compare notes.</p>
+    <p>If the numbers still differ, run every cell from the top in a fresh kernel: Kernel, then Restart Kernel and Run All Cells.</p>
+  </div>
+
   <p>The first cell is Step 4's table and Step 3's split, in one go. Nothing here is new except the last import, which you will need in Part 4.</p>
 
 <pre><code>import pandas as pd
@@ -531,12 +539,12 @@ dup["contacted_before"] = (df["pdays"] != -1).astype(int)
 D_train, D_test, y_train, y_test = train_test_split(
     dup, y, test_size=0.25, random_state=0)
 
-twin = DecisionTreeClassifier(max_depth=6, random_state=0)
-twin.fit(D_train, y_train)
+dup_tree = DecisionTreeClassifier(max_depth=6, random_state=0)
+dup_tree.fit(D_train, y_train)
 
-twin_weight = pd.Series(twin.feature_importances_, index=D_train.columns)
+dup_weight = pd.Series(dup_tree.feature_importances_, index=D_train.columns)
 
-print(twin_weight[["pdays", "previous",
+print(dup_weight[["pdays", "previous",
                    "poutcome_unknown", "contacted_before"]].round(4).to_string())</code></pre>
 
   <p>Handing a list of names inside the square brackets picks out those rows of the ranking, in that order.</p>
@@ -566,7 +574,7 @@ without_weight = pd.Series(without.feature_importances_, index=G_train.columns)
 
 print(without_weight[["previous", "poutcome_unknown",
                       "contacted_before"]].round(4).to_string())
-print(round(twin.score(D_test, y_test), 4))
+print(round(dup_tree.score(D_test, y_test), 4))
 print(round(without.score(G_test, y_test), 4))</code></pre>
 
   <div class="see">
@@ -609,7 +617,7 @@ print(round(sum(without_it) / 30, 4))</code></pre>
   <div class="note">
     <span class="lbl">The two mistakes this stops you making</span>
     <p><strong>Deleting a zero.</strong> "It scored zero, so I dropped it" is how people delete the backup for a column they are about to lose. If your top column is one day recorded differently, or stops arriving, the zeros are what you have left.</p>
-    <p><strong>Believing a landslide.</strong> A column at the top with three twins underneath it is not four times as important as anything. It won a race by arriving first.</p>
+    <p><strong>Believing a landslide.</strong> A column at the top with three redundant columns underneath it is not four times as important as anything. It won a race by arriving first.</p>
     <p>The fix is the loop you just ran: take the column out, run thirty splits, and see what actually happens to the score. It is slower than reading a ranking, and it is the only one of the three that answers the question you meant.</p>
     <p>One warning about it, so you do not swing too far the other way. A column can be redundant, cost nothing to delete, and still be related to the answer. The score not moving tells you the <em>model</em> does not need it. It does not tell you the column has nothing to do with anything.</p>
   </div>

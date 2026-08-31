@@ -34,7 +34,8 @@ WORDS = {"0": "zero", "1": "one", "2": "two", "3": "three", "4": "four",
          "5": "five", "6": "six", "7": "seven", "8": "eight", "9": "nine",
          "10": "ten", "11": "eleven", "12": "twelve", "13": "thirteen",
          "14": "fourteen", "15": "fifteen", "16": "sixteen",
-         "17": "seventeen", "18": "eighteen", "19": "nineteen", "20": "twenty"}
+         "17": "seventeen", "18": "eighteen", "19": "nineteen", "20": "twenty",
+         "30": "thirty"}
 
 # Positions in a ranking are written as ordinals in the prose, so a claim about
 # a position has to be spelled the way the page spells it.
@@ -93,7 +94,28 @@ def band_00():
 
 
 def band_01():
+    # Bronze used to say only one single-column rule in the file clears both
+    # bars. duration clears them at 211 different cuts, one of which catches
+    # 180 people. The claim is true only of the columns you may honestly use.
+    import numpy as np
+    base = float((~truth).mean())
+    winners = []
+    for c in ["age", "balance", "day", "duration", "campaign", "pdays", "previous"]:
+        v = np.unique(df[c])
+        for t in (v[:-1] + v[1:]) / 2:
+            for r in (df[c] > t, df[c] <= t):
+                if (r == truth).mean() > base and (r & truth).sum() >= 30:
+                    winners.append((c, int((r & truth).sum())))
+    for c in ["job", "marital", "education", "default", "housing", "loan",
+              "contact", "month", "poutcome"]:
+        for v in df[c].unique():
+            for r in (df[c] == v, df[c] != v):
+                if (r == truth).mean() > base and (r & truth).sum() >= 30:
+                    winners.append((c, int((r & truth).sum())))
+    duration_cuts = [n for c, n in winners if c == "duration"]
     return {
+        "cuts of duration that clear both bars": str(len(duration_cuts)),
+        "and the most people one of them catches": str(max(duration_cuts)),
         "row count": f"{len(df):,}",
         "column count": str(df.shape[1]),
         "rows saying no": f"{int((~truth).sum()):,}",
@@ -138,6 +160,18 @@ def band_01():
     }
 
 
+def _six_deep():
+    """A depth-3 tree on Step 2's six raw columns, with said_yes_before left
+    out. Step 2's Silver task stops at depth 2, where the tree really does say
+    no to everybody; one more question and it starts finding people."""
+    from sklearn.tree import DecisionTreeClassifier
+    six = ["age", "balance", "day", "campaign", "pdays", "previous"]
+    yy = truth.astype(int)
+    t = DecisionTreeClassifier(max_depth=3, random_state=0).fit(df[six], yy)
+    g = t.predict(df[six])
+    return int(((g == 1) & (yy == 1)).sum()), float((g == yy).mean())
+
+
 def band_02():
     """Step 2 trains on every row on purpose. There is no split until Step 3,
     and the suspiciously good scores that produces are the point of the step."""
@@ -162,6 +196,10 @@ def band_02():
     thresh = float(t2.tree_.threshold[list(t2.tree_.feature).index(cols.index("balance"))])
 
     return {
+        # The page used to say the tree "finds nothing at all" without your
+        # column. That is true of two questions and false of three.
+        "what three questions find without the built column":
+            f"{_six_deep()[0]} of them, at {_six_deep()[1]:.4f}",
         "row count": f"{len(df):,}",
         "column count": str(df.shape[1]),
         "rule column ones": str(int(d2["said_yes_before"].sum())),
@@ -202,10 +240,66 @@ def band_02():
     }
 
 
+def _thirty_splits():
+    """Step 3's four seed-0 claims, resampled.
+
+    A review found the page reading four separate results off random_state=0
+    and stating them as facts: the duplicates comparison (a coin flip), the
+    three extra customers (the smallest gap of thirty), the strongest column
+    (fourth at best by importance) and duration's 64 catches (the best split
+    of thirty). Every one of those sentences now carries its distribution, so
+    the distribution is computed here."""
+    import statistics as st
+    from sklearn.model_selection import train_test_split
+    from sklearn.tree import DecisionTreeClassifier
+
+    d = df.copy()
+    d["said_yes_before"] = (d["poutcome"] == "success").astype(int)
+    cols = ["age", "balance", "day", "campaign", "pdays", "previous", "said_yes_before"]
+    yy = truth.astype(int)
+    twice = pd.concat([d, d], ignore_index=True)
+    y2 = (twice["y"] == "yes").astype(int)
+
+    small_up = big_up = 0
+    big_gain, gaps, wastes, dur_scores, dur_catches, roots = [], [], [], [], [], set()
+    for seed in range(30):
+        a, b, c, e = train_test_split(d[cols], yy, test_size=0.25, random_state=seed)
+        A, B, C, E = train_test_split(twice[cols], y2, test_size=0.25, random_state=seed)
+        sm = DecisionTreeClassifier(max_depth=2, random_state=0).fit(a, c)
+        bg = DecisionTreeClassifier(random_state=0).fit(a, c)
+        small_up += (DecisionTreeClassifier(max_depth=2, random_state=0)
+                     .fit(A, C).score(B, E) > sm.score(b, e))
+        gained = (DecisionTreeClassifier(random_state=0)
+                  .fit(A, C).score(B, E) - bg.score(b, e))
+        big_up += gained > 0
+        big_gain.append(gained)
+        roots.add(cols[sm.tree_.feature[0]])
+        gs, gb = sm.predict(b), bg.predict(b)
+        gaps.append(int(((gb == 1) & (e == 1)).sum()) - int(((gs == 1) & (e == 1)).sum()))
+        wastes.append(int(((gb == 1) & (e == 0)).sum()) - int(((gs == 1) & (e == 0)).sum()))
+        A2, B2, C2, E2 = train_test_split(d[cols + ["duration"]], yy,
+                                          test_size=0.25, random_state=seed)
+        dt = DecisionTreeClassifier(max_depth=3, random_state=0).fit(A2, C2)
+        dur_scores.append(dt.score(B2, E2))
+        dur_catches.append(int(((dt.predict(B2) == 1) & (E2 == 1)).sum()))
+    return {
+        "small_up": small_up, "big_up": big_up,
+        "big_points": round(st.mean(big_gain) * 100),
+        "gap": round(st.mean(gaps)), "waste": round(st.mean(wastes), -1),
+        "roots": roots,
+        "dur_score": st.mean(dur_scores), "dur_catch": round(st.mean(dur_catches)),
+    }
+
+
+_30 = None
+
+
 def band_03():
     """Step 3 is measured on a split, so every number here depends on the
     split as well as the data. random_state=0 is part of the promise: without
     it these numbers move on every run and no learner can check their work."""
+    global _30
+    _30 = _thirty_splits()
     from sklearn.model_selection import train_test_split
     from sklearn.tree import DecisionTreeClassifier
 
@@ -252,6 +346,19 @@ def band_03():
     four = d.loc[[975, 2195, 979, 4261]]
 
     return {
+        # Every one of these replaced a seed-0 number the page was stating as
+        # a general fact. See _thirty_splits.
+        "the duplicates coin flip":
+            f"{WORDS[str(_30['small_up'])]} of them and down on the other "
+            f"{WORDS[str(30 - _30['small_up'])]}",
+        "what the big tree gains from copies, every time":
+            f"all {WORDS[str(_30['big_up'])]}, by about "
+            f"{WORDS[str(_30['big_points'])]} points",
+        "the usual gap between the two trees":
+            f"about {WORDS[str(_30['gap'])]} customers",
+        "the calls that gap really costs": f"about a hundred wasted calls",
+        "duration's real average, not its best split":
+            f"averages {_30['dur_score']:.4f} and {_30['dur_catch']} catches",
         "rows and yes-people": f"({len(d)}, {len(cols)}) {int(yy.sum())}",
         "the two halves": f"({len(Xtr)}, {len(cols)}) ({len(Xte)}, {len(cols)})",
         "yes-people either side": f"{int(ytr.sum())} {int(yte.sum())}",
@@ -281,6 +388,39 @@ def band_03():
             f"Aged {int(r.age)}, with {int(r.balance)} in the bank." for r in four.itertuples()),
         "the four answers": ", ".join(four["y"]),
     }
+
+
+def _wide_vs_narrow():
+    """Step 4's Part 5 null result, resampled and read properly.
+
+    The page used to explain the null result by saying none of the 40 new
+    columns beat the original two. Print the tree and month_oct is the second
+    question: a new column did win a place and bought nothing, because both
+    leaves under it still say no. And the null result itself is a seed-0 fact,
+    so the count of splits where the two tables agree is computed here."""
+    from sklearn.model_selection import train_test_split
+    from sklearn.tree import DecisionTreeClassifier
+
+    yy = truth.astype(int)
+    plain = ["age", "balance", "day", "campaign", "pdays", "previous"]
+    many = ["job", "marital", "education", "contact", "month", "poutcome"]
+    wide = df[plain].copy()
+    for name in ["default", "housing", "loan"]:
+        wide[name] = (df[name] == "yes").astype(int)
+    wide = pd.concat([wide, pd.get_dummies(df[many], dtype=int)], axis=1)
+    narrow = df[plain].copy()
+    narrow["said_yes_before"] = (df["poutcome"] == "success").astype(int)
+
+    same, second = 0, None
+    for seed in range(30):
+        a, b, c, e = train_test_split(wide, yy, test_size=0.25, random_state=seed)
+        A, B, C, E = train_test_split(narrow, yy, test_size=0.25, random_state=seed)
+        w = DecisionTreeClassifier(max_depth=2, random_state=0).fit(a, c)
+        n = DecisionTreeClassifier(max_depth=2, random_state=0).fit(A, C)
+        same += bool((w.predict(b) == n.predict(B)).all())
+        if seed == 0:
+            second = wide.columns[w.tree_.feature[1]]
+    return same, second
 
 
 def band_04():
@@ -352,6 +492,11 @@ def band_04():
     leaky_scaler = MinMaxScaler().fit(ready[["balance"]])
 
     return {
+        # Part 5's explanation was wrong on its own split, and its null result
+        # is a seed-0 fact. See _wide_vs_narrow.
+        "the new column that did win a place": f"is <code>{_wide_vs_narrow()[1]}</code>",
+        "splits where the two tables agree":
+            f"identical predictions on {WORDS[str(_wide_vs_narrow()[0])]} of them",
         # The nine counts and the printed tree are quoted inside <pre> blocks,
         # which this checker strips on purpose. check_pages.py runs those cells
         # and compares their real output, so they are guarded there, not here.

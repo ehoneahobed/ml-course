@@ -151,19 +151,25 @@
   <p>In Step 1 you read a rule, scored it yourself, and got 0.8929, with 83 people caught and 46 calls wasted. Step 1 said at the time that it was a rule you could have thought of.</p>
   <p>In this step you give a computer seven columns and no rule to follow, and let it work one out.</p>
   <p>It picks yours. The same rule, the same 83 people, the same 46 wasted calls. Not close to it. Identical.</p>
-  <p>Then Part 3 asks you to notice the catch in that, because one of the seven columns is your Step 1 rule with the words taken out, and you are the one who put it there. What the computer did was confirm your rule was the best of the seven. What it could not do is find it, and the Silver task at the bottom shows you exactly how badly it fails without you.</p>
+  <p>Then Part 3 asks you to notice the catch in that, because one of the seven columns is your Step 1 rule with the words taken out, and you are the one who put it there. What the computer did was confirm your rule was the best of the seven. What it could not do is find it in two questions, and the Silver task at the bottom has you watch that happen.</p>
   <p>That is the best possible introduction to a model, and it is why Step 1 came first. A model is not a wiser thing than you. It is a very fast, very patient thing that tries every split of every column and keeps the best one.</p>
 
   <h3>What you actually do, in order</h3>
   <ol>
     <li>Sort twenty objects by asking yes and no questions, on a table, with your hands.</li>
     <li>Turn your Step 1 rule into a column of ones and zeros.</li>
-    <li>Let the computer choose its own rule, and watch it choose yours.</li>
+    <li>Let the computer choose its own rule, with no help, and see what it picks.</li>
     <li>Let it go one level deeper, and find something you missed.</li>
-    <li>Let it go all the way down, and get a score that should worry you.</li>
+    <li>Let it go all the way down, and read the score it gives you very carefully.</li>
     <li>Change the units of a column, retrain, and find out something surprising about what a tree really is.</li>
     <li>Try to hand it a column of words, and get told no. That refusal is the whole of Step 4.</li>
   </ol>
+
+  <div class="note">
+    <span class="lbl">How the time actually goes</span>
+    <p>Part 4 is one idea and wants half an hour together: the middle of it shows you a group of people the tree says no to for a reason you cannot see yet, and the end of it is the reason. If you have less than half an hour left, stop at the end of Part 3.</p>
+    <p>In three-quarter-hour evenings: Parts 0 to 2, then Part 3, then Part 4, then Parts 5 and 6, then Part 7 on its own.</p>
+  </div>
 
   <h3>Before you start</h3>
   <p>Step 1 finished, including your own table. You will use the same file and the same laptop set-up.</p>
@@ -245,6 +251,19 @@
   </div>
 
   <p>Open <code>band-02.ipynb</code>, in the course folder. Run the cells from the top.</p>
+
+  <div class="iff">
+    <span class="lbl">If you are coming back on a new evening</span>
+    <p>Run every cell from the top before you start. Nothing is remembered overnight, and the cells later in this step need names that were made earlier in it.</p>
+    <p>If you see <code>NameError: name 'X' is not defined</code>, that is all this is. Nothing is broken.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If your numbers are different from mine</span>
+    <p>Check that every <code>random_state=0</code> on the page is in your cell too. Without it the rows are shuffled differently every run, so your numbers change every time you press Shift and Enter and no two people in the world can compare notes.</p>
+    <p>If the numbers still differ, run every cell from the top in a fresh kernel: Kernel, then Restart Kernel and Run All Cells.</p>
+  </div>
+
 
   <div class="iff">
     <span class="lbl">If JupyterLab is not open in your browser</span>
@@ -397,7 +416,8 @@ print(((guess == 1) & (y == 0)).sum())</code></pre>
     <span class="lbl">Now the catch, and it is the more useful half</span>
     <p>Go back and look at what you handed over in Part 2. One of those seven columns is <code>said_yes_before</code>, and you built it yourself, out of <code>poutcome</code>, using your Step 1 rule.</p>
     <p>So the tree did not go and find your rule in the raw data. It was given your rule, as a column, along with six others, and it worked out that yours was the best of the seven. That is a real and useful thing to have learned, and it is not the same thing as discovering it.</p>
-    <p>Take that column away and the tree finds nothing at all. Not a worse rule: nothing. It says no to all 4,521 people and scores 0.8848, which is the lazy rule from Step 1. The Silver task at the bottom has you run it.</p>
+    <p>Take that column away and a tree with two questions finds nothing at all. Not a worse rule: nothing. It says no to all 4,521 people and scores 0.8848, which is the lazy rule from Step 1. The Silver task at the bottom has you run it.</p>
+    <p>Two questions is the limit that matters, not the tree. Give the same six columns a third question and it starts finding people the hard way: 66 of them, at 0.8887. It got there without you, and it needed a bigger tree to do it. That trade is the whole of Step 3.</p>
     <p>The reason is the whole of Step 4. The column it needed was <code>poutcome</code>, and <code>poutcome</code> holds words. You did the one piece of work by hand that a tree cannot do at all, in one line, in Part 2, and it looked like nothing.</p>
   </div>
 
@@ -483,7 +503,7 @@ rich = df["balance"] &gt; 10537.5
 print((~yes_before &amp; ~old).sum(), (~yes_before &amp; old).sum())
 print((yes_before &amp; ~rich).sum(), (yes_before &amp; rich).sum())</code></pre>
 
-  <p>Each line of the tree becomes one True and False column, and then <code>&amp;</code> and <code>~</code> combine them into the four boxes, exactly the way you counted catches and bad calls in Step 1.</p>
+  <p>Each line of the tree becomes one True and False column, and then <code>&amp;</code> and <code>~</code> combine them into the four boxes, exactly the way you counted catches and wasted calls in Step 1.</p>
 
   <div class="see">
     <span class="lbl">You should see</span>
@@ -664,7 +684,12 @@ except ValueError as error:
   <div class="note">
     <span class="lbl">Working alone</span>
     <p>Put both drawings away for a day. The object tree from Part 0 and your own tree from this part.</p>
-    <p>Come back and explain one of them out loud to somebody who has never seen it, following the branches with your finger. If they can tell you what would happen to a new person, your drawing is right.</p>
+    <p>Come back to one of them cold and follow the branches with your finger, saying out loud what happens to a new person at each one. If you can get from the top to an answer without stopping, your drawing is right. If you stop, the place you stopped is the thing to fix.</p>
+  </div>
+
+  <div class="note">
+    <span class="lbl">If you have somebody to show it to</span>
+    <p>Explain one of the drawings to a person who has never seen it, the same way. If they can tell you what would happen to a new person, that is the stronger version of the same test.</p>
   </div>
 </section>
 
@@ -717,7 +742,7 @@ except ValueError as error:
     <summary>Open the answers, once all six are written down</summary>
     <ol>
       <li>It turns every True into 1 and every False into 0. The tree needed it because it only works with numbers, and it cannot compare a True to a cut.</li>
-      <li>That the model is not cleverer than you: given those seven columns it tried every cut of every one and arrived where you arrived by thinking. Full marks if you also said what it was <em>given</em>. One of the seven was your Step 1 rule, turned into ones and zeros by you in Part 2, so it confirmed your rule rather than discovering it. Take that column away and it finds nothing at all.</li>
+      <li>That the model is not cleverer than you: given those seven columns it tried every cut of every one and arrived where you arrived by thinking. Full marks if you also said what it was <em>given</em>. One of the seven was your Step 1 rule, turned into ones and zeros by you in Part 2, so it confirmed your rule rather than discovering it. Take that column away and a two-question tree finds nothing at all, though a three-question one starts finding people again.</li>
       <li>Because 38 is fewer than half of 110, and this kind of tree gives each leaf whichever answer is commonest in it. It is only allowed one answer per leaf, so it gives the safer one, even though that group is three times more likely to say yes than the file as a whole.</li>
       <li><strong>Nothing happens. The tree is identical and the score is identical, 0.8938.</strong> The only visible change is that the cut is now written 1053750 instead of 10537.50, which is the same place in the new units. A tree only asks whether a number is below a cut, and multiplying a column by 100 does not change which people are below which. Mark yourself right only if your answer says the order of the people is unchanged. Multiplying by a hundred keeps that order; multiplying by minus a hundred would turn it upside down, which is a different question. Saying "it stays the same" without saying why is half.</li>
       <li>About six people per ending on average, which sounds survivable until you look at the spread. The middle ending holds two people, and 283 of the 709 hold exactly one. A rule built around one person is not a rule, it is a note about that person. That is what should bother you, and it is the whole of Step 3.</li>
@@ -727,7 +752,7 @@ except ValueError as error:
 
   <div class="iff">
     <span class="lbl">If you got the marked one wrong</span>
-    <p>Do not move on. Go back to Part 6 and run it again, and this time write down the two thresholds side by side before you read anything.</p>
+    <p>Go back to Part 6 and run it again, and this time write down the two thresholds side by side before you read anything. Then read the answer, write it out again tomorrow from memory, and go on. That counts.</p>
     <p>Step 10 depends on you knowing this one properly, because it shows you a model where the opposite is true and the contrast is the whole lesson.</p>
   </div>
 </section>

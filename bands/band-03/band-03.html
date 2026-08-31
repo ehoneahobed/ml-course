@@ -180,11 +180,11 @@
   <ol>
     <li>Memorise eight real people on paper, score full marks, then fail on four new ones.</li>
     <li>Cut the file in two and check the two halves.</li>
-    <li>Watch the big tree fall from 0.9997 to 0.7975.</li>
-    <li>Watch the small tree hold at 0.893.</li>
-    <li>Leave the answer in the table and score 1.0 twice.</li>
+    <li>Watch the big tree fall.</li>
+    <li>Watch the small tree hold.</li>
+    <li>Leave the answer in the table, and see what a model does with it.</li>
     <li>Add a column that is not the answer, and score higher than you have ever scored.</li>
-    <li>Enter every person twice, and watch the same broken tree score 0.9447.</li>
+    <li>Enter every person twice, and score the same broken tree again.</li>
     <li>Split your own table and get your first honest number from it.</li>
   </ol>
 
@@ -289,6 +289,13 @@
   <p>Open <code>band-03.ipynb</code>. Every cell on this page is already in it, in this order. You run them; you do not type them. The only typing you do in this step is in Part 8, on your own table.</p>
 
   <div class="iff">
+    <span class="lbl">If you are coming back on a new evening</span>
+    <p>Run every cell from the top before you start. Nothing is remembered overnight, and the cells later in this step need names that were made earlier in it.</p>
+    <p>If you see <code>NameError: name 'X_train' is not defined</code>, that is all this is. Nothing is broken.</p>
+  </div>
+
+
+  <div class="iff">
     <span class="lbl">If JupyterLab is not open in your browser</span>
     <p>It does not stay running between days. Open a terminal, move into the course folder, type <code>jupyter lab</code> and press Enter. Parts 6 and 7 of <a href="../../setup.html">the setup page</a> show you how.</p>
   </div>
@@ -355,7 +362,7 @@ print(y_train.sum(), y_test.sum())</code></pre>
   <div class="see">
     <span class="lbl">You should see</span>
     <p><code>0.878</code></p>
-    <p>Saying no to all 1,131 of them scores 0.878. That is the bar. Anything below it is worse than not bothering.</p>
+    <p>Saying no to all 1,131 of them scores 0.878. That is your baseline, worked out on the test pile rather than on the whole file, and from here on this course calls it <strong>the bar</strong>. Same idea as Step 1, measured where it now has to be measured. Anything below it is worse than not bothering.</p>
   </div>
 </section>
 
@@ -461,6 +468,7 @@ print(((guess_small == 1) & (y_test == 0)).sum())</code></pre>
 
   <p>The big tree finds three more people. It burns 111 extra phone calls to do it.</p>
   <p>If a call costs your bank five euros, the big tree spent 555 euros to find three extra customers. Somebody has to decide whether that was worth it, and that somebody is you, and you cannot decide it from a score alone.</p>
+  <p>One warning about those three, and it is the habit this whole step is for. Three is what this split gave you, and it happens to be the smallest gap of the thirty splits I ran: the usual gap is about thirteen customers for about a hundred wasted calls. The trade is the lesson. The exact price is not.</p>
 
   <div class="note">
     <span class="lbl">Write this in your README before you go on</span>
@@ -521,7 +529,7 @@ print(round(leaky.score(L_test, y_test), 4))</code></pre>
     <p>One question. It asks whether the answer is the answer.</p>
   </div>
 
-  <p>You gave it seven columns of real information and one column of the answer, and it threw the seven away. Of course it did. It tries every cut of every column and keeps the best one, and nothing beats the answer.</p>
+  <p>You gave it seven columns of real information and one column of the answer, and it threw the seven away. Which is what it is built to do. It tries every cut of every column and keeps the best one, and nothing beats the answer.</p>
 
   <div class="note">
     <span class="lbl">This is the lesson, and it is not about this cell</span>
@@ -540,7 +548,7 @@ print(round(leaky.score(L_test, y_test), 4))</code></pre>
   <div class="note">
     <span class="lbl">What a cliff does and does not prove</span>
     <p>If the score collapses when you remove one column, you have learned that the column carries almost everything. That is a reason to look at it. It is not a verdict.</p>
-    <p>A column can be the most useful thing in your table and still be perfectly honest. The strongest column you have is <code>said_yes_before</code>. It is the first question every tree in this course has asked, and there is nothing wrong with it, because you know who said yes to the last campaign long before you pick up the phone today.</p>
+    <p>A column can be the most useful thing in your table and still be perfectly honest. The most useful single question you have is <code>said_yes_before</code>. It is the first question every tree in this course has asked, on all thirty splits I tried, and there is nothing wrong with it, because you know who said yes to the last campaign long before you pick up the phone today.</p>
     <p>So the cliff tells you where to look. The next part tells you what to look for.</p>
   </div>
 </section>
@@ -577,7 +585,8 @@ print(((guess_d == 1) & (y_test == 0)).sum())</code></pre>
   </div>
 
   <p>0.9072 on strangers. That is the best honest-looking number in this course so far. It beats the 0.878 bar properly, and it finds 64 of the 138 instead of 22.</p>
-  <p>It is not free. Wasted calls go from 5 to 31, so by the five-euro arithmetic in Part 4 you spent 130 euros to find 42 more customers. That is a good trade, and you should be able to say so with the numbers in your hand rather than by pointing at the score. In a real job you would be tempted to send this in an email with an exclamation mark in it.</p>
+  <p>Being fair to the thing you are about to disqualify: that is the friendliest of thirty splits for it. Over all thirty it averages 0.8933 and 41 catches, so the honest headline is "about twenty more customers", not forty-two.</p>
+  <p>It is not free. Wasted calls go from 5 to 31, so by the five-euro arithmetic in Part 4 you spent 130 euros to find 42 more customers on this split. That is a good trade, and you should be able to say so with the numbers in your hand rather than by pointing at the score. In a real job you would be tempted to send this in an email with an exclamation mark in it.</p>
 
   <div class="note">
     <span class="lbl">Do not run anything. Answer this.</span>
@@ -694,9 +703,10 @@ print(round(small2.score(X2_test, y2_test), 4))</code></pre>
   <div class="see">
     <span class="lbl">You should see</span>
     <p><code>0.8859</code></p>
-    <p>It went down, from 0.893. Copies did not flatter it at all.</p>
+    <p>It went down, from 0.893.</p>
   </div>
 
+  <p>Do not read too much into that one number, and you already know why. Run the same comparison over thirty splits and the small tree gains nothing on average: it goes up on fifteen of them and down on the other fifteen. The big tree goes up on all thirty, by about fourteen points every time.</p>
   <p>So the rule is not "duplicates raise your score". It is narrower and more useful than that. Copies pay off only for a model that can memorise, because memorising is the only way to profit from seeing the same person twice. The bigger the model, the more it gains. Yours gained fifteen points and went from useless to respectable-looking.</p>
 
   <h3>What happened</h3>
@@ -731,7 +741,7 @@ print(round(small2.score(X2_test, y2_test), 4))</code></pre>
   <h3>It is done when</h3>
   <ul>
     <li>You have four things with sensible names, from one <code>train_test_split</code> with <code>random_state=0</code>, and you have printed the shapes to check the split did what you think.</li>
-    <li>You know the bar on your own test pile: what saying the commonest answer to everybody would score. Not the bar from Step 1. The bar on the test half. You already have the tool for this from Step 0: run <code>value_counts()</code> on your test answers, take the biggest count, and divide it by the number of rows in the test half.</li>
+    <li>You know the bar on your own test pile: what saying the commonest answer to everybody would score. Not Step 1's baseline, which was the whole file. The bar on your test half. You already have the tool for this from Step 0: run <code>value_counts()</code> on your test answers, take the biggest count, and divide it by the number of rows in the test half.</li>
     <li>You have your depth 2 tree scored twice, on the training half and on the test half, and both numbers are written in your README next to each other.</li>
     <li>You have an unlimited tree scored the same two ways, so you can see the gap open up on your own data.</li>
     <li><strong>You have gone through your columns one at a time and asked the Part 6 question of each: would I know this, for a new person, at the moment I have to answer?</strong> Write the list. Mark every column you are not sure about.</li>
@@ -750,8 +760,11 @@ print(round(small2.score(X2_test, y2_test), 4))</code></pre>
   </div>
 
   <h3>Working alone</h3>
-  <p>Take your column list to somebody who works in the area your data comes from. A nurse for hospital data, a shopkeeper for sales, a teacher for school data.</p>
-  <p>Ask one question: for each of these, would you know it before the thing happens? Write down what they say. You are looking for the column they hesitate over.</p>
+  <p>Somebody who works in the area your data comes from is the person to ask: a nurse for hospital data, a pharmacist for prescriptions, a shopkeeper for sales, a teacher for school data. <strong>If your table is about work you do, that person is you</strong>, and this is one of the few advantages you have over somebody who came to this from computing.</p>
+  <p>Go down your column list and ask one question of each: would I know this before the thing happens? Write the answers down in your own hand. You are looking for the one you hesitate over, and the hesitation is the finding.</p>
+
+  <h3>If you know somebody else who works with this data</h3>
+  <p>Ask them the same question, column by column, and write down what they say rather than what you expected them to say.</p>
 </section>
 
 <section class="part">
@@ -817,7 +830,8 @@ print(round(small2.score(X2_test, y2_test), 4))</code></pre>
 
   <div class="note">
     <span class="lbl">If you got the marked one wrong</span>
-    <p>Do not move on. Go back to Part 7 and run it again, and this time write down what the split actually shuffles.</p>
+    <p>Go back to Part 7 and run it again, and this time write down what the split actually shuffles.</p>
+    <p>Then read the answer, write it out again tomorrow from memory, and go on. That counts.</p>
     <p>Every step from here on measures itself on a test pile. If you do not fully believe that a test pile can lie to you, every number in the rest of this course is decoration.</p>
   </div>
 </section>

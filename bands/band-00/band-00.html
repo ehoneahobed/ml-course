@@ -135,7 +135,7 @@
   <div class="kicker">Step 0</div>
   <h1>The table is not the truth</h1>
   <p class="standfirst">No model in this step. Just a table, and everything that is wrong with it.</p>
-  <div class="meta"><span>About 3 hours 20 minutes</span><span>10 parts</span><span>Best over two sittings</span><span>Start here</span></div>
+  <div class="meta"><span>About 3 hours 40 minutes</span><span>10 parts</span><span>Best over two sittings</span><span>Start here</span></div>
 </header>
 
 <section class="part">
@@ -157,11 +157,17 @@
     <li>Sort a pile of paper, away from the screen, and meet the trick this step is about.</li>
     <li>Open a real table of 4,521 bank customers and count what is in it.</li>
     <li>Take an average, believe it, then find out it was nonsense.</li>
-    <li>Watch the standard tool for finding missing values report zero, on a table where one column is 82% missing.</li>
+    <li>Ask the standard tool for finding missing values what is missing, on a table you already know has a hole in it, and read its answer carefully.</li>
     <li>Learn to tell a fault from a fact. This is harder than it sounds and it is mostly judgement.</li>
     <li>Find the thing about this table that can never be fixed by anybody.</li>
     <li>Sign up a table of your own, about something you care about, and carry it through the twenty-six steps after this one.</li>
   </ol>
+
+  <div class="note">
+    <span class="lbl">How the time actually goes</span>
+    <p>Four evenings of about three quarters of an hour: Parts 0 to 2, then Part 3, then Parts 4 to 6, then Part 7 on its own.</p>
+    <p>Part 4 is one idea and wants twenty minutes together, because the middle of it looks like good news and the end of it is not. Part 7 is the one that needs a whole evening, and it does not matter if it takes two.</p>
+  </div>
 
   <h3>What you need before you start</h3>
   <p>Python and JupyterLab, on your own laptop. If you have never installed either, or do not know what they are, stop and do the <a href="../../setup.html">setup page</a> first. It assumes you have never installed anything in your life, and it takes about an hour.</p>
@@ -259,6 +265,19 @@
   </div>
 
   <p>Open <code>band-00.ipynb</code>. It sits in the course folder, in the file list down the left of JupyterLab.</p>
+
+  <div class="iff">
+    <span class="lbl">If you are coming back on a new evening</span>
+    <p>Run every cell from the top before you start. Nothing is remembered overnight, and the cells later in this step need names that were made earlier in it.</p>
+    <p>If you see <code>NameError: name 'df' is not defined</code>, that is all this is. Nothing is broken.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If your numbers are different from mine</span>
+    <p>Check that every <code>random_state=0</code> on the page is in your cell too. Without it the rows are shuffled differently every run, so your numbers change every time you press Shift and Enter and no two people in the world can compare notes.</p>
+    <p>If the numbers still differ, run every cell from the top in a fresh kernel: Kernel, then Restart Kernel and Run All Cells.</p>
+  </div>
+
   <p>If none of that means anything yet, stop and do the <a href="../../setup.html">setup page</a> first. It takes about an hour and twenty minutes and it assumes you have never installed anything in your life.</p>
   <p>Then run the cells from the top. Do not skip any.</p>
   <div class="iff">
@@ -555,7 +574,7 @@ print(sorted(df["month"].unique()))</code></pre>
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>Part 7</span><span class="beat">Make</span><span>45 min</span><span>No answer given</span></div>
+    <div class="part-line"><span>Part 7</span><span class="beat">Make</span><span>60 min</span><span>A sitting of its own</span></div>
     <h2>Sign up your own table</h2>
   </div>
 
@@ -684,7 +703,7 @@ print(sorted(df["month"].unique()))</code></pre>
 
   <div class="iff">
     <span class="lbl">If you got the marked one wrong</span>
-    <p>Do not move on. Go back to Part 3 and do it again with a fresh page.</p>
+    <p>Go back to Part 3 and do it again with a fresh page. Then read the answer, write it out again tomorrow from memory, and go on. That counts.</p>
     <p>Step 1 asks you to trust a score you worked out yourself. You cannot do that until you know how a number can look right and mean nothing.</p>
   </div>
 </section>
@@ -721,7 +740,7 @@ print(sorted(df["month"].unique()))</code></pre>
     <li><strong>It still runs.</strong> In the top menu choose Kernel, then Restart Kernel and Run All Cells. Nothing should turn red except the cell you were told to break.</li>
     <li><strong>Check yourself.</strong> Five of six right against the answers above, and the marked one is one of them.</li>
     <li><strong>Your own table passes.</strong> <code>check_my_table.py</code> prints PASSED. This is the gate into Step 1 and there is no way around it.</li>
-    <li><strong>Explain it out loud.</strong> Record 90 seconds of yourself pointing at one of your three faults and saying why it matters. Do not record it twice. Watch it back tomorrow. Every step ends this way, and after a few of them it stops being frightening.</li>
+    <li><strong>Explain it out loud.</strong> Ninety seconds on one of your three faults and why it matters: recorded if you can, written in one go without editing if the house is asleep. Do not do it twice over. Read or watch it back tomorrow. Every step ends this way, and after a few of them it stops being frightening.</li>
   </ol>
   <p>Then look at your three piles of paper from Part 0. Pile three had a name all along. It is <code>pdays</code>.</p>
 </div>

@@ -146,7 +146,7 @@
   <div class="kicker">Step 4</div>
   <h1>Getting the file into a usable shape</h1>
   <p class="standfirst">Nine of the columns you are allowed to use hold words, and every model in this course refuses them. You turn all nine into numbers, hand the model a table with 47 columns instead of 7, and then find out how hard it is to tell whether that helped.</p>
-  <div class="meta"><span>About 4 hours 30 minutes</span><span>13 parts</span><span>Best over two sittings</span><span>The plumbing step</span></div>
+  <div class="meta"><span>About 4 hours 50 minutes</span><span>13 parts</span><span>Best over two sittings</span><span>The plumbing step</span></div>
 </header>
 
 <section class="part">
@@ -190,7 +190,8 @@
   <div class="note">
     <span class="lbl">How the time actually goes</span>
     <p>Parts 0 and 1 are twenty minutes on paper, away from the screen. You do not open the notebook until Part 2. If you have less than an hour tonight, do Parts 0 and 1 and stop there. They stand on their own.</p>
-    <p>The natural break is the end of Part 6. Parts 0 to 6 are one story and about two hours. Parts 7 to 12 are the other half.</p>
+    <p>Part 5 ends on a shock and Part 5's explanation is the cure, so it wants twenty minutes in one go. If you have less than that left, stop at the end of Part 4.</p>
+    <p>The good places to stop are the end of Part 2, the end of Part 4, the end of Part 6 and the end of Part 9. Part 10 is a sitting of its own. In three-quarter-hour evenings this step is five or six of them, and that is normal for the longest step in the course.</p>
   </div>
 </section>
 
@@ -279,6 +280,19 @@
   </div>
 
   <p>Open <code>band-04.ipynb</code>. Every cell on this page is already in it, in this order. You run them; you do not type them. The only typing you do in this step is in Part 10, on your own table.</p>
+
+  <div class="iff">
+    <span class="lbl">If you are coming back on a new evening</span>
+    <p>Run every cell from the top before you start. Nothing is remembered overnight, and the cells later in this step need names that were made earlier in it.</p>
+    <p>If you see <code>NameError: name 'ready' is not defined</code>, that is all this is. Nothing is broken.</p>
+  </div>
+
+  <div class="iff">
+    <span class="lbl">If your numbers are different from mine</span>
+    <p>Check that every <code>random_state=0</code> on the page is in your cell too. Without it the rows are shuffled differently every run, so your numbers change every time you press Shift and Enter and no two people in the world can compare notes.</p>
+    <p>If the numbers still differ, run every cell from the top in a fresh kernel: Kernel, then Restart Kernel and Run All Cells.</p>
+  </div>
+
 
   <p>Step 2 ended on a refusal. You handed the tree a column of job titles and got <code>ValueError: could not convert string to float: 'unemployed'</code>. Since then you have worked with seven columns: the six that were already numbers, and <code>said_yes_before</code>, which you built by hand in Step 2 because you needed one word column badly enough to do it yourself.</p>
   <p>Here is what you have been leaving out.</p>
@@ -451,9 +465,16 @@ print(((flat_guess == 1) &amp; (y_test == 0)).sum())</code></pre>
     <p>It changed nothing at all. Write down what you think happened, in one line, before you read on.</p>
   </div>
 
-  <p>A depth 2 tree gets two questions. It asks the two best ones it can find and stops. The two best questions in this file were <code>poutcome_success</code> and one about age or money, and they still are, because none of the 40 new columns beats them.</p>
-  <p>The new columns are not useless. They are just not in the top two, and a tree with two questions never gets to the third.</p>
-  <p>This is worth more to you than a win would have been. Most of the work in a real project is like this: correct, necessary, and worth nothing on its own. The columns you just built pay off in Part 6, in Step 5, and in every model from Step 8 on, all of which can hold more than two ideas at once.</p>
+  <p>Here is the part that surprises people, and it is not what you probably wrote down. Print the tree and one of your new columns <em>is</em> in it: with 47 columns to choose from, the second question is <code>month_oct</code>, where the seven-column tree asked about age. Your work did win a place.</p>
+  <p>It bought nothing, because both branches under that question still say no. The tree is different and the answers are not, which is the same thing Part 4 of Step 2 showed you when a split changed nothing.</p>
+  <p>A depth 2 tree gets two questions and stops. Your new columns are not useless. They are just not strong enough to flip an answer inside two questions, and a tree with two questions never gets to the third.</p>
+  <p>One number for scale, since this is the step about not trusting one split: run the two tables against each other over thirty splits and they give identical predictions on sixteen of them. On the other fourteen they differ by a handful of people, in both directions.</p>
+
+  <div class="note">
+    <span class="lbl">The habit this step exists to give you</span>
+    <p>This is worth more to you than a win would have been. Most of the work in a real project is like this: correct, necessary, and worth nothing on its own.</p>
+    <p>The columns you just built pay off in Part 6, in Step 5, and in every model from Step 8 on, all of which can hold more than two ideas at once. Work that pays later still has to be done right now, and nobody claps.</p>
+  </div>
 </section>
 
 <section class="part">
@@ -780,7 +801,7 @@ filler.fit(gaps)
 print(round(filler.statistics_[0], 2))</code></pre>
 
   <p>A second library appears here. <strong>numpy</strong> is what pandas is built on top of, and it is where the plain number-crunching lives. You will not use much of it directly. <code>as np</code> gives it a short name, the same bargain as <code>as pd</code> on the first line of every notebook you have opened.</p>
-  <p><code>.replace(-1, np.nan)</code> turns the sentinel into a real blank. <code>np.nan</code> is the blank pandas understands: the one <code>.isna()</code> counts, and the one that was not there in Step 0 when you ran <code>df.isna().sum().sum()</code> and got zero.</p>
+  <p><code>.replace(-1, np.nan)</code> turns the sentinel into a real blank. <em>Sentinel</em> is the working name for what Step 0 called a stand-in: a value somebody wrote to mean "no value here". Same thing, and from here on the course uses the shorter word. <code>np.nan</code> is the blank pandas understands: the one <code>.isna()</code> counts, and the one that was not there in Step 0 when you ran <code>df.isna().sum().sum()</code> and got zero.</p>
   <p>The double brackets in <code>df[["pdays"]]</code> ask for a table with one column in it, rather than the column on its own. Scikit-learn tools always want a table, because they are built to take many columns at once. Single brackets give you a column; double brackets give you a table. It is worth saying out loud once, because it will bite you.</p>
   <p><code>SimpleImputer(strategy="mean")</code> fills every blank with the average of the ones that are not blank. <code>.statistics_</code> is what it decided to use, one number per column, so <code>[0]</code> takes the first and only one. The trailing underscore is scikit-learn's mark for "this was learned from data, it was not something you set".</p>
 
@@ -907,7 +928,7 @@ print(three.round(4))</code></pre>
 
 <section class="part">
   <div class="part-head">
-    <div class="part-line"><span>Part 10</span><span class="beat">Make</span><span>40 min</span><span>No answer given</span></div>
+    <div class="part-line"><span>Part 10</span><span class="beat">Make</span><span>60 min</span><span>A sitting of its own</span></div>
     <h2>Your own table, in a shape a model takes</h2>
   </div>
 
@@ -927,7 +948,7 @@ print(three.round(4))</code></pre>
     <li><strong>Something else is a real answer.</strong> A column of dates is not a boxes column. Neither is free text, nor an id number that happens to be stored as a word. Leave those out for now and write down that you did. Step 5 is dates and Step 18 is text.</li>
     <li>Your boxes came from an encoder that was <strong>fitted on the training rows only</strong>, and you can say in one line what would have gone wrong if you had fitted it on everything.</li>
     <li>You have a <code>prepare</code> function, or something like it, that takes raw rows and hands back model-shaped rows, and you have run it on five rows of your own to prove it works twice.</li>
-    <li>Every gap and every sentinel in your table is sorted into one of the three kinds from Part 8, in writing, with what you did about each.</li>
+    <li>Every gap and every sentinel in your table is sorted into one of the three kinds from Part 8, in writing, with what you did about each. To find them: <code>value_counts()</code> on every word column and <code>min()</code> and <code>max()</code> on every number column, the Step 0 way. Anything odd goes on the list.</li>
     <li>Your new score sits in your README next to the Step 3 score, and you say in one line whether the extra columns bought anything.</li>
   </ul>
 
@@ -944,8 +965,11 @@ print(three.round(4))</code></pre>
   </div>
 
   <h3>Working alone</h3>
-  <p>Take your list of word columns to somebody who knows the area the data came from, and read them the answers in one column.</p>
-  <p>You are listening for "oh, those two mean the same thing". Real tables are full of <code>N/A</code> and <code>n/a</code> and <code>Not applicable</code> sitting in the same column as three separate answers, and every one of them becomes its own box, and nothing anywhere will tell you.</p>
+  <p>Read the answers in one of your word columns out loud to yourself tomorrow, slowly, off the <code>value_counts()</code> output.</p>
+  <p>You are listening for "those two mean the same thing". Real tables are full of <code>N/A</code> and <code>n/a</code> and <code>Not applicable</code> sitting in one column as three separate answers, and every one of them becomes its own box, and nothing anywhere will tell you. If the data is about work you do, you are the person best placed to hear it.</p>
+
+  <h3>If you know somebody who works with this data</h3>
+  <p>Read them the same list. Two people hear different pairs, and neither of you hears all of them.</p>
 </section>
 
 <section class="part">
